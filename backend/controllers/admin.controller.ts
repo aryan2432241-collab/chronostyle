@@ -1,7 +1,7 @@
 
 import type { Request, Response } from 'express';
-import { getRazorpayClient } from '../clients/razorpayClient.ts';
-import { generateOrdersCSV, generateRefundsCSV } from '../utils/exportUtils.ts';
+import { getRazorpayClient } from '../clients/razorpayClient';
+import { generateOrdersCSV, generateRefundsCSV } from '../utils/exportUtils';
 import { 
     getAllOrders, 
     getOrderById, 
@@ -21,8 +21,8 @@ import {
     updateProductInDB,
     deleteProductFromDB,
     getAnalyticsData
-} from '../services/db.ts';
-import type { AuthRequest } from '../middleware/authMiddleware.ts';
+} from '../services/db';
+import type { AuthRequest } from '../middleware/authMiddleware.js';
 
 // --- DASHBOARD STATS ---
 export const getDashboardStatistics = async (req: Request, res: Response) => {

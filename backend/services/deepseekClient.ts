@@ -1,6 +1,6 @@
 
 // backend/services/deepseekClient.ts
-import { ENV } from '../config/env.ts';
+import { ENV } from '../config/env.js';
 
 interface AIMessage {
   role: 'system' | 'user' | 'assistant';

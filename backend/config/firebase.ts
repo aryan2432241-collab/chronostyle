@@ -1,6 +1,6 @@
 
 import admin from 'firebase-admin';
-import { ENV } from './env.ts';
+import { ENV } from './env.js';
 
 // Construct service account from env vars
 const getServiceAccount = () => {
