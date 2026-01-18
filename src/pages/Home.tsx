@@ -114,6 +114,60 @@ export const Home: React.FC = () => {
     }
   }, []);
 
+  const faqItems = [
+    {
+      question: 'How long does delivery usually take?',
+      answer:
+        'Most orders within India are delivered in 3-7 working days once your lenses are finished and quality-checked.',
+    },
+    {
+      question: 'Can I return or exchange my glasses?',
+      answer:
+        'Yes. You get 14 days for hassle-free returns or exchanges if the fit or prescription is not right.',
+    },
+    {
+      question: 'Do you offer a free eye test before ordering?',
+      answer:
+        'You can use the OptiStyle online eye test for a digital screening, but it does not replace a full clinical refraction.',
+    },
+    {
+      question: 'Are OptiStyle lenses suitable for screen use?',
+      answer:
+        'You can choose blue-cut and anti-glare lens upgrades that are designed to reduce digital eye strain.',
+    },
+  ];
+
+  const businessStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Optician',
+    name: 'OptiStyle',
+    url: 'https://optistyle.com/',
+    telephone: '+91 80053 43226',
+    email: 'optistyle.india@gmail.com',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: 'Eye Care Optical, Near Gahoi Vatika, Peetambra Road',
+      addressLocality: 'Datia',
+      postalCode: '475661',
+      addressRegion: 'Madhya Pradesh',
+      addressCountry: 'IN',
+    },
+    openingHours: ['Mo-Sa 09:00-19:00'],
+  };
+
+  const faqStructuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map(item => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+
   const handleRefreshTrending = () => {
     setRefreshingTrending(true);
     api
@@ -132,6 +186,14 @@ export const Home: React.FC = () => {
 
   return (
     <PageTransition className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessStructuredData) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqStructuredData) }}
+      />
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center bg-slate-50 overflow-hidden">
         {/* Abstract Shapes */}
@@ -343,9 +405,10 @@ export const Home: React.FC = () => {
                   <Link to={`/product/${product.id}`} className="group block h-full">
                     <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 h-full flex flex-col group-hover:-translate-y-1">
                       <div className="aspect-[5/4] bg-slate-100 relative overflow-hidden">
-                        <img 
-                          src={product.image} 
+                        <img
+                          src={product.image}
                           alt={product.name}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         {product.price < 1300 && (
@@ -411,6 +474,7 @@ export const Home: React.FC = () => {
                         <img
                           src={product.image}
                           alt={product.name}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                       </div>

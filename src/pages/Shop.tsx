@@ -230,9 +230,10 @@ export const Shop: React.FC = () => {
                     <Link to={`/product/${product.id}`} className="group block h-full">
                       <div className="bg-white rounded-xl overflow-hidden border border-slate-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
                         <div className="aspect-square bg-slate-50 relative overflow-hidden">
-                          <img 
-                            src={product.image} 
+                          <img
+                            src={product.image}
                             alt={product.name}
+                            loading="lazy"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
                           <button

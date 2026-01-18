@@ -168,6 +168,9 @@ export const ProductDetails: React.FC = () => {
     };
   }, [user, product?.id]);
 
+  const siteOrigin =
+    typeof window !== 'undefined' ? window.location.origin : 'https://optistyle-india.vercel.app';
+
   useEffect(() => {
     if (!product) return;
 
@@ -175,7 +178,7 @@ export const ProductDetails: React.FC = () => {
     const description =
       product.description ||
       'Shop premium eyeglasses and sunglasses from OptiStyle with prescription lenses, free eye test and fast shipping across India.';
-    const url = `https://optistyle.com/product/${product.id}`;
+    const url = `${siteOrigin}/product/${product.id}`;
 
     document.title = title;
 
@@ -255,7 +258,7 @@ export const ProductDetails: React.FC = () => {
           '@type': 'Offer',
           priceCurrency: 'INR',
           price: product.price,
-          url: `https://optistyle.com/product/${product.id}`,
+          url: `${siteOrigin}/product/${product.id}`,
           availability: 'https://schema.org/InStock',
         },
         aggregateRating:
@@ -278,19 +281,19 @@ export const ProductDetails: React.FC = () => {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: 'https://optistyle.com/',
+            item: `${siteOrigin}/`,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Shop',
-            item: 'https://optistyle.com/shop',
+            item: `${siteOrigin}/shop`,
           },
           {
             '@type': 'ListItem',
             position: 3,
             name: product.name,
-            item: `https://optistyle.com/product/${product.id}`,
+            item: `${siteOrigin}/product/${product.id}`,
           },
         ],
       }
@@ -336,7 +339,7 @@ export const ProductDetails: React.FC = () => {
 
   const handleShare = async () => {
     if (!product) return;
-    const url = `${window.location.origin}${window.location.pathname}#/product/${product.id}`;
+    const url = `${siteOrigin}/product/${product.id}`;
     const title = product.name;
     const text = 'Check out this frame on OptiStyle';
 
@@ -410,14 +413,15 @@ export const ProductDetails: React.FC = () => {
                 {product && (
                   <>
                     <div className="aspect-[4/3] bg-slate-100 rounded-2xl overflow-hidden shadow-sm relative">
-                      <motion.img 
+                      <motion.img
                         key={activeImage}
                         src={
                           (product.images && product.images.length > 0
                             ? product.images
                             : [product.image])[activeImage]
                         }
-                        alt={product.name} 
+                        alt={product.name}
+                        loading={activeImage === 0 ? 'eager' : 'lazy'}
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.3 }}
@@ -436,10 +440,11 @@ export const ProductDetails: React.FC = () => {
                               activeImage === index ? 'border-brand-600' : 'border-transparent'
                             }`}
                           >
-                            <img 
-                              src={img} 
-                              alt={product.name} 
-                              className="w-full h-full object-cover" 
+                            <img
+                              src={img}
+                              alt={product.name}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
                             />
                           </motion.div>
                         ))}
