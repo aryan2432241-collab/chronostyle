@@ -1,9 +1,9 @@
 import { jsPDF } from "jspdf";
 import "jspdf-autotable";
 import nodemailer from 'nodemailer';
-import { ENV } from '../config/env';
-import type { VisionEstimation } from "../../src/services/eyeTestLogic";
-import type { CartItem, Order } from "../../src/types";
+import { ENV } from '../config/env.js';
+import type { VisionEstimation } from "../../src/services/eyeTestLogic.js";
+import type { CartItem, Order } from "../../src/types/index.js";
 
 /* =======================
    THEME

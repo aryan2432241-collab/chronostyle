@@ -1,6 +1,6 @@
-import type { Product, Order, User } from '../../src/types';
-import { MOCK_USER } from '../../src/constants';
-import { getAllOrders, getAnalyticsData, getAllProducts, addProductToDB, updateProductInDB, deleteProductFromDB } from './db';
+import type { Product, Order, User } from '../../src/types/index.js';
+import { MOCK_USER } from '../../src/constants.js';
+import { getAllOrders, getAnalyticsData, getAllProducts, addProductToDB, updateProductInDB, deleteProductFromDB } from './db.js';
 
 // --- PRODUCT SERVICES ---
 export const getAdminProducts = async () => {
@@ -31,7 +31,7 @@ export const getAdminOrders = async () => {
 
 export const updateOrderStatus = async (id: string, status: Order['status']) => {
   // Logic handled in controllers usually, but for dashboard direct toggle:
-  const { updateOrderInDB, getOrderById } = await import('./db');
+  const { updateOrderInDB, getOrderById } = await import('./db.js');
   await updateOrderInDB(id, { status });
   return await getOrderById(id);
 };

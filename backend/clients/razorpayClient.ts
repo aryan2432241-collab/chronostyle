@@ -1,6 +1,6 @@
 
 import Razorpay from 'razorpay';
-import { ENV } from '../config/env';
+import { ENV } from '../config/env.js';
 
 let razorpayInstance: Razorpay | null = null;
 

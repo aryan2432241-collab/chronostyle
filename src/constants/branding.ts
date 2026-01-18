@@ -2,7 +2,7 @@
 // DEPRECATED: Please use 'src/config/brand.ts' for Frontend logic.
 // This file is maintained for Backend/PDF Generator compatibility.
 
-import { PDF_VECTOR_PATH, BRAND_COLORS, BRAND_NAME } from '../config/brand.constants';
+import { PDF_VECTOR_PATH, BRAND_COLORS, BRAND_NAME } from '../config/brand.constants.js';
 
 export const BRAND = {
   name: BRAND_NAME,

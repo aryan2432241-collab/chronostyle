@@ -1,4 +1,4 @@
-import { Product, LensOption } from './types/index';
+import { Product, LensOption } from './types/index.js';
 
 // --- HELPER DATA FOR GENERATION ---
 const ADJECTIVES = [
