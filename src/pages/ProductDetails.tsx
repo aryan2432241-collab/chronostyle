@@ -1,25 +1,39 @@
 
 import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { LENS_OPTIONS } from '../constants';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
-import { Star, Check, UploadCloud } from 'lucide-react';
-import { LensOption, Product } from '../types';
+import { Star, Check, UploadCloud, Heart, Share2 } from 'lucide-react';
+import { LensOption, Product, Review } from '../types';
 import { PageTransition } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
-import { api, endpoints } from '../services/api';
+import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<Product | null>(null);
   const { addToCart } = useCart();
+  const { user } = useAuth();
   
   const [selectedLens, setSelectedLens] = useState<LensOption>(LENS_OPTIONS[0]);
   const [prescriptionFile, setPrescriptionFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState(0);
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewRating, setReviewRating] = useState<number>(0);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
+  const [reviewError, setReviewError] = useState<string | null>(null);
+  const [sortOption, setSortOption] = useState<'recent' | 'high' | 'low'>('recent');
+  const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
+  const [relatedLoading, setRelatedLoading] = useState(false);
+  const [inWishlist, setInWishlist] = useState(false);
+  const [wishlistUpdating, setWishlistUpdating] = useState(false);
+  const [shareMessage, setShareMessage] = useState<string | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -72,33 +86,281 @@ export const ProductDetails: React.FC = () => {
     }
   }, [product]);
 
-  if (!loading && !product) return <div>Product not found</div>;
+  useEffect(() => {
+    if (!product?.id) {
+      setReviews([]);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      setReviewsLoading(true);
+      try {
+        const response = await api.get(endpoints.productReviews(product.id));
+        if (cancelled) return;
+        const data = response.data as Review[];
+        setReviews(Array.isArray(data) ? data : []);
+      } catch {
+        if (!cancelled) {
+          setReviews([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setReviewsLoading(false);
+        }
+      }
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [product?.id]);
 
-  const reviews: { id: string; name: string; rating: number; comment: string; tag?: string }[] = product
-    ? [
-        {
-          id: 'r1',
-          name: 'Verified Customer',
-          rating: Math.round(product.rating),
-          comment: 'Lightweight frame and very comfortable for all-day wear.',
-          tag: 'Comfort & Fit',
+  useEffect(() => {
+    if (!product?.id) {
+      setRelatedProducts([]);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      setRelatedLoading(true);
+      try {
+        const response = await api.get(endpoints.products);
+        if (cancelled) return;
+        const all = response.data as Product[];
+        const filtered = all.filter(p => p.id !== product.id && p.category === product.category);
+        setRelatedProducts(filtered.slice(0, 4));
+      } catch {
+        if (!cancelled) {
+          setRelatedProducts([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setRelatedLoading(false);
+        }
+      }
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [product?.id]);
+
+  useEffect(() => {
+    if (!user || !product?.id) {
+      setInWishlist(false);
+      return;
+    }
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const items = await getWishlist();
+        if (cancelled) return;
+        setInWishlist(items.some(p => p.id === product.id));
+      } catch {
+        if (!cancelled) {
+          setInWishlist(false);
+        }
+      }
+    };
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, product?.id]);
+
+  useEffect(() => {
+    if (!product) return;
+
+    const title = `${product.name} | ${product.category} Eyewear Online | OptiStyle`;
+    const description =
+      product.description ||
+      'Shop premium eyeglasses and sunglasses from OptiStyle with prescription lenses, free eye test and fast shipping across India.';
+    const url = `https://optistyle.com/product/${product.id}`;
+
+    document.title = title;
+
+    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
+      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(key, value);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    };
+
+    upsertMetaTag('name', 'description', description);
+    upsertMetaTag('property', 'og:title', title);
+    upsertMetaTag('property', 'og:description', description);
+    upsertMetaTag('property', 'og:type', 'product');
+    upsertMetaTag('property', 'og:url', url);
+    upsertMetaTag('name', 'twitter:title', title);
+    upsertMetaTag('name', 'twitter:description', description);
+
+    const canonicalSelector = 'link[rel="canonical"]';
+    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', url);
+  }, [product]);
+
+  const totalReviews = reviews.length;
+  const averageRating =
+    totalReviews > 0
+      ? reviews.reduce((sum, r) => sum + r.rating, 0) / totalReviews
+      : product?.rating || 0;
+
+  const ratingBreakdown = [5, 4, 3, 2, 1].map(star => ({
+    star,
+    count: reviews.filter(r => r.rating === star).length,
+  }));
+
+  const sortedReviews = (() => {
+    const base = [...reviews];
+    if (sortOption === 'high') {
+      base.sort((a, b) => b.rating - a.rating);
+    } else if (sortOption === 'low') {
+      base.sort((a, b) => a.rating - b.rating);
+    } else {
+      base.sort((a, b) => {
+        const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return bTime - aTime;
+      });
+    }
+    return base;
+  })();
+
+  const productStructuredData = product
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        image:
+          product.images && product.images.length > 0
+            ? product.images
+            : [product.image],
+        description:
+          product.description ||
+          'Premium eyewear from OptiStyle with prescription-ready lenses and honest pricing.',
+        sku: product.id,
+        brand: {
+          '@type': 'Brand',
+          name: 'OptiStyle',
         },
-        {
-          id: 'r2',
-          name: 'Office User',
-          rating: Math.max(4, Math.round(product.rating - 0.2)),
-          comment: 'Looks premium in person and the lenses are crystal clear.',
-          tag: 'Build Quality',
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: product.price,
+          url: `https://optistyle.com/product/${product.id}`,
+          availability: 'https://schema.org/InStock',
         },
-        {
-          id: 'r3',
-          name: 'Online Shopper',
-          rating: Math.max(4, Math.round(product.rating - 0.4)),
-          comment: 'Perfect size for my face, same as shown in the photos.',
-          tag: 'Style & Size',
-        },
-      ]
-    : [];
+        aggregateRating:
+          totalReviews > 0
+            ? {
+                '@type': 'AggregateRating',
+                ratingValue: averageRating.toFixed(1),
+                reviewCount: totalReviews,
+              }
+            : undefined,
+      }
+    : null;
+
+  const breadcrumbStructuredData = product
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: 'https://optistyle.com/',
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Shop',
+            item: 'https://optistyle.com/shop',
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: product.name,
+            item: `https://optistyle.com/product/${product.id}`,
+          },
+        ],
+      }
+    : null;
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!product || !user) return;
+    if (!reviewRating || !reviewComment.trim()) {
+      setReviewError('Please add a rating and review text.');
+      return;
+    }
+    setReviewError(null);
+    setReviewSubmitting(true);
+    try {
+      await api.post(endpoints.productReviews(product.id), {
+        rating: reviewRating,
+        comment: reviewComment,
+      });
+      setReviewRating(0);
+      setReviewComment('');
+      const response = await api.get(endpoints.productReviews(product.id));
+      const data = response.data as Review[];
+      setReviews(Array.isArray(data) ? data : []);
+    } catch {
+      setReviewError('Could not submit your review. Please try again.');
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
+
+  const handleToggleWishlist = async () => {
+    if (!product || !user || wishlistUpdating) return;
+    setWishlistUpdating(true);
+    try {
+      const result = await toggleWishlist(product.id);
+      setInWishlist(result.productIds.includes(product.id));
+    } catch {
+    } finally {
+      setWishlistUpdating(false);
+    }
+  };
+
+  const handleShare = async () => {
+    if (!product) return;
+    const url = `${window.location.origin}${window.location.pathname}#/product/${product.id}`;
+    const title = product.name;
+    const text = 'Check out this frame on OptiStyle';
+
+    try {
+      const navAny = navigator as any;
+      if (navAny.share) {
+        await navAny.share({ title, text, url });
+        setShareMessage('Link shared');
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        setShareMessage('Link copied');
+      } else {
+        setShareMessage('Share not supported on this device');
+      }
+    } catch {
+      setShareMessage('Could not share link');
+    } finally {
+      window.setTimeout(() => {
+        setShareMessage(null);
+      }, 2000);
+    }
+  };
+
+  if (!loading && !product) return <div>Product not found</div>;
 
   const handleAddToCart = () => {
     if (product) addToCart(product, selectedLens);
@@ -106,6 +368,21 @@ export const ProductDetails: React.FC = () => {
 
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      {productStructuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(productStructuredData) }}
+        />
+      )}
+      {breadcrumbStructuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
+        />
+      )}
+      <div aria-live="polite" className="sr-only">
+        {shareMessage}
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24">
         {/* Gallery */}
         <div className="space-y-4">
@@ -199,17 +476,48 @@ export const ProductDetails: React.FC = () => {
             <div className="mb-8">
               <div className="flex items-center gap-2 text-yellow-500 mb-2">
                 <Star className="w-4 h-4 fill-current" />
-                <span className="text-slate-900 font-bold">{product!.rating}</span>
-                <span className="text-slate-400 text-sm">(120 reviews)</span>
+                <span className="text-slate-900 font-bold">
+                  {averageRating.toFixed(1)}
+                </span>
+                <span className="text-slate-400 text-sm">
+                  {totalReviews > 0 ? `(${totalReviews} reviews)` : 'No reviews yet'}
+                </span>
               </div>
               <h1 className="text-4xl font-serif font-bold text-slate-900 mb-2">{product!.name}</h1>
               <div className="flex items-center justify-between mt-3">
                 <p className="text-xl font-bold text-slate-900">
                   ₹{product!.price + selectedLens.price}
                 </p>
-                <Button size="md" className="px-8" onClick={handleAddToCart}>
-                  Add to Bag
-                </Button>
+                <div className="flex items-center gap-3">
+                  <Button size="md" className="px-8" onClick={handleAddToCart}>
+                    Add to Bag
+                  </Button>
+                  <button
+                    type="button"
+                    onClick={handleToggleWishlist}
+                    disabled={!user || wishlistUpdating}
+                    className={`p-2 rounded-full border text-sm flex items-center justify-center transition-colors ${
+                      inWishlist
+                        ? 'border-red-500 text-red-500 bg-red-50'
+                        : 'border-slate-200 text-slate-400 hover:border-brand-500 hover:text-brand-600'
+                    } ${!user ? 'opacity-60 cursor-not-allowed' : ''}`}
+                    aria-label={inWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                  >
+                    <Heart
+                      className={`w-4 h-4 ${
+                        inWishlist ? 'fill-current' : ''
+                      }`}
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleShare}
+                    className="p-2 rounded-full border text-sm flex items-center justify-center transition-colors border-slate-200 text-slate-400 hover:border-brand-500 hover:text-brand-600"
+                    aria-label="Share this product"
+                  >
+                    <Share2 className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
               <p className="text-xs text-slate-500 mt-1">
                 Includes frame and selected lenses.
@@ -309,60 +617,257 @@ export const ProductDetails: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          <div className="border-t border-slate-200 pt-6 mt-6">
-             {loading ? (
-               <div>
-                  <Skeleton className="h-4 w-24 mb-2" />
-                  <Skeleton className="h-10 w-40" />
-               </div>
-             ) : (
-               <div>
-                  <p className="text-sm text-slate-500 mb-1">Total with selected lenses</p>
-                  <motion.p 
-                    key={product!.price + selectedLens.price}
-                    initial={{ scale: 1.05, color: '#2563EB' }}
-                    animate={{ scale: 1, color: '#0F172A' }}
-                    className="text-2xl font-bold text-brand-900"
-                  >
-                     ₹{product!.price + selectedLens.price}
-                  </motion.p>
-               </div>
-             )}
-          </div>
+          <div className="border-t border-slate-200 pt-6 mt-6" />
         </motion.div>
       </div>
 
-      {!loading && product && reviews.length > 0 && (
-        <section className="mt-16 border-t border-slate-200 pt-10">
-          <h3 className="font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <Star className="w-4 h-4 text-yellow-400 fill-current" />
-            <span>Customer reviews</span>
-          </h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {reviews.map(review => (
-              <div
-                key={review.id}
-                className="bg-slate-50 rounded-xl p-4 border border-slate-100"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <p className="text-sm font-semibold text-slate-900">
-                    {review.name}
-                  </p>
-                  <div className="flex items-center gap-1 text-xs text-slate-500">
-                    <Star className="w-3 h-3 text-yellow-400 fill-current" />
-                    <span>{review.rating.toFixed(1)}</span>
+      {!loading && product && (
+        <>
+          {(relatedLoading || relatedProducts.length > 0) && (
+            <section className="mt-16 border-t border-slate-200 pt-10">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-bold text-slate-900 text-lg">
+                  You may also like
+                </h3>
+              </div>
+              {relatedLoading && relatedProducts.length === 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {[1, 2, 3, 4].map(i => (
+                    <div
+                      key={i}
+                      className="bg-white rounded-xl overflow-hidden border border-slate-100"
+                    >
+                      <Skeleton className="aspect-square w-full rounded-none" />
+                      <div className="p-4 space-y-2">
+                        <Skeleton className="h-5 w-3/4" />
+                        <Skeleton className="h-4 w-1/2" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                relatedProducts.length > 0 && (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {relatedProducts.map(item => (
+                      <Link
+                        key={item.id}
+                        to={`/product/${item.id}`}
+                        className="group block"
+                      >
+                        <div className="bg-white rounded-xl overflow-hidden border border-slate-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
+                          <div className="aspect-square bg-slate-50 relative overflow-hidden">
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </div>
+                          <div className="p-4 flex-1 flex flex-col">
+                            <h4 className="font-semibold text-slate-900 group-hover:text-brand-600 transition-colors text-sm">
+                              {item.name}
+                            </h4>
+                            <p className="text-xs text-slate-500 mb-2 capitalize">
+                              {item.shape} · {item.category}
+                            </p>
+                            <p className="mt-auto text-sm font-semibold text-brand-900">
+                              ₹{item.price}
+                            </p>
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )
+              )}
+            </section>
+          )}
+
+          <section className="mt-16 border-t border-slate-200 pt-10">
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 mb-6">
+              <div>
+                <h3 className="font-bold text-slate-900 mb-2 flex items-center gap-2">
+                  <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                  <span>Customer reviews</span>
+                </h3>
+                <p className="text-sm text-slate-500">
+                  {totalReviews > 0
+                    ? `Based on ${totalReviews} review${totalReviews > 1 ? 's' : ''}.`
+                    : 'No reviews yet. Be the first to review this frame.'}
+                </p>
+              </div>
+              {totalReviews > 0 && (
+                <div className="flex items-center gap-4">
+                  <div className="text-3xl font-bold text-slate-900">
+                    {averageRating.toFixed(1)}
+                  </div>
+                  <div className="space-y-1 text-xs text-slate-500 w-40">
+                    {ratingBreakdown.map(row => (
+                      <div
+                        key={row.star}
+                        className="flex items-center gap-2"
+                      >
+                        <span className="w-6 text-right">
+                          {row.star}★
+                        </span>
+                        <div className="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-yellow-400"
+                            style={{
+                              width:
+                                totalReviews > 0
+                                  ? `${(row.count / totalReviews) * 100}%`
+                                  : '0%',
+                            }}
+                          />
+                        </div>
+                        <span className="w-8 text-right text-[11px]">
+                          {row.count}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-                <p className="text-sm text-slate-600">{review.comment}</p>
-                {review.tag && (
-                  <p className="mt-2 inline-flex px-2 py-0.5 rounded-full bg-brand-50 text-[11px] font-medium text-brand-700">
-                    {review.tag}
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)] gap-8">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm font-medium text-slate-700">
+                    {totalReviews > 0 ? 'All reviews' : 'Reviews'}
+                  </p>
+                  {totalReviews > 0 && (
+                    <select
+                      className="text-xs border border-slate-200 rounded-lg px-2 py-1 bg-white text-slate-600"
+                      value={sortOption}
+                      onChange={e =>
+                        setSortOption(e.target.value as 'recent' | 'high' | 'low')
+                      }
+                    >
+                      <option value="recent">Most recent</option>
+                      <option value="high">Highest rating</option>
+                      <option value="low">Lowest rating</option>
+                    </select>
+                  )}
+                </div>
+
+                {reviewsLoading ? (
+                  <div className="space-y-4">
+                    {[1, 2].map(i => (
+                      <div
+                        key={i}
+                        className="bg-slate-50 rounded-xl p-4 border border-slate-100"
+                      >
+                        <div className="flex items-center justify-between mb-2">
+                          <Skeleton className="h-4 w-24" />
+                          <Skeleton className="h-4 w-10" />
+                        </div>
+                        <Skeleton className="h-4 w-full mb-1" />
+                        <Skeleton className="h-4 w-2/3" />
+                      </div>
+                    ))}
+                  </div>
+                ) : totalReviews > 0 ? (
+                  <div className="space-y-4">
+                    {sortedReviews.map(review => (
+                      <div
+                        key={review.id}
+                        className="bg-slate-50 rounded-xl p-4 border border-slate-100"
+                      >
+                        <div className="flex items-center justify-between mb-1">
+                          <div>
+                            <p className="text-sm font-semibold text-slate-900">
+                              {review.userName || 'Customer'}
+                            </p>
+                            {review.verifiedPurchase && (
+                              <p className="text-[11px] text-green-600 font-medium">
+                                Verified purchase
+                              </p>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1 text-xs text-slate-500">
+                            <Star className="w-3 h-3 text-yellow-400 fill-current" />
+                            <span>{review.rating.toFixed(1)}</span>
+                          </div>
+                        </div>
+                        <p className="text-xs text-slate-400 mb-1">
+                          {review.createdAt
+                            ? new Date(review.createdAt).toLocaleDateString('en-IN')
+                            : ''}
+                        </p>
+                        <p className="text-sm text-slate-600">
+                          {review.comment}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-500">
+                    There are no reviews for this product yet.
                   </p>
                 )}
               </div>
-            ))}
-          </div>
-        </section>
+
+              <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                <p className="font-semibold text-slate-900 text-sm mb-2">
+                  {user ? 'Write a review' : 'Login to review this product'}
+                </p>
+                {user ? (
+                  <form className="space-y-3" onSubmit={handleSubmitReview}>
+                    <div>
+                      <p className="text-xs text-slate-600 mb-1">
+                        Rating
+                      </p>
+                      <div className="flex items-center gap-2">
+                        {[1, 2, 3, 4, 5].map(value => (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setReviewRating(value)}
+                            className={
+                              value <= reviewRating
+                                ? 'text-yellow-400'
+                                : 'text-slate-300'
+                            }
+                          >
+                            <Star className="w-5 h-5 fill-current" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-xs text-slate-600 mb-1">
+                        Share your experience
+                      </p>
+                      <textarea
+                        className="w-full text-xs rounded-lg border border-slate-200 px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none min-h-[80px]"
+                        value={reviewComment}
+                        onChange={e => setReviewComment(e.target.value)}
+                        placeholder="How is the fit, comfort and quality?"
+                      />
+                    </div>
+                    {reviewError && (
+                      <p className="text-xs text-red-600">
+                        {reviewError}
+                      </p>
+                    )}
+                    <Button
+                      type="submit"
+                      className="w-full text-sm"
+                      loading={reviewSubmitting}
+                    >
+                      {reviewSubmitting ? 'Submitting...' : 'Submit review'}
+                    </Button>
+                  </form>
+                ) : (
+                  <p className="text-xs text-slate-500">
+                    Please sign in to share your experience with this frame.
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+        </>
       )}
     </PageTransition>
   );

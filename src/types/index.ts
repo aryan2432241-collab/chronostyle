@@ -102,3 +102,15 @@ export interface FilterState {
   priceRange: [number, number];
   shape: string;
 }
+
+export interface Review {
+  id: string;
+  productId: string;
+  userId: string;
+  userName: string;
+  rating: number;
+  comment: string;
+  verifiedPurchase: boolean;
+  createdAt: string;
+  updatedAt: string;
+}

@@ -1,14 +1,16 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal } from 'lucide-react';
+import { SlidersHorizontal, Heart } from 'lucide-react';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
 import { Product } from '../types';
-import { api, endpoints } from '../services/api';
+import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 export const Shop: React.FC = () => {
+  const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
   
@@ -19,6 +21,44 @@ export const Shop: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [sortOption, setSortOption] = useState<'featured' | 'priceAsc' | 'priceDesc'>('featured');
   const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+
+   useEffect(() => {
+     const title = 'Shop Eyeglasses & Sunglasses Online | OptiStyle India';
+     const description =
+       'Browse OptiStyle eyeglasses, sunglasses and computer glasses. Filter by shape, price and category to find your perfect frame.';
+     const url = 'https://optistyle.com/shop';
+
+     document.title = title;
+
+     const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
+       let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
+       if (!element) {
+         element = document.createElement('meta');
+         element.setAttribute(key, value);
+         document.head.appendChild(element);
+       }
+       element.setAttribute('content', content);
+     };
+
+     upsertMetaTag('name', 'description', description);
+     upsertMetaTag('property', 'og:title', title);
+     upsertMetaTag('property', 'og:description', description);
+     upsertMetaTag('property', 'og:type', 'website');
+     upsertMetaTag('property', 'og:url', url);
+     upsertMetaTag('name', 'twitter:title', title);
+     upsertMetaTag('name', 'twitter:description', description);
+
+     const canonicalSelector = 'link[rel="canonical"]';
+     let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
+     if (!canonical) {
+       canonical = document.createElement('link');
+       canonical.setAttribute('rel', 'canonical');
+       document.head.appendChild(canonical);
+     }
+     canonical.setAttribute('href', url);
+   }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -50,6 +90,34 @@ export const Shop: React.FC = () => {
     };
   }, []);
 
+  useEffect(() => {
+    if (!user) {
+      setWishlistIds([]);
+      return;
+    }
+    let active = true;
+    const loadWishlist = async () => {
+      setWishlistLoading(true);
+      try {
+        const items = await getWishlist();
+        if (!active) return;
+        setWishlistIds(items.map(p => p.id));
+      } catch {
+        if (active) {
+          setWishlistIds([]);
+        }
+      } finally {
+        if (active) {
+          setWishlistLoading(false);
+        }
+      }
+    };
+    loadWishlist();
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
   const filteredProducts = useMemo(() => {
     const base = products.filter(p => {
       const catMatch = selectedCategory === 'all' || p.category === selectedCategory || (selectedCategory === 'sunglasses' && p.type === 'sunglasses');
@@ -80,6 +148,19 @@ export const Shop: React.FC = () => {
       const updated = [id, ...prev];
       return updated.slice(0, 4);
     });
+  };
+
+  const handleToggleWishlist = async (
+    e: React.MouseEvent,
+    id: string
+  ) => {
+    e.preventDefault();
+    if (!user) return;
+    try {
+      const result = await toggleWishlist(id);
+      setWishlistIds(result.productIds);
+    } catch {
+    }
   };
 
   return (
@@ -154,6 +235,22 @@ export const Shop: React.FC = () => {
                             alt={product.name}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           />
+                          <button
+                            type="button"
+                            onClick={e => handleToggleWishlist(e, product.id)}
+                            disabled={!user || wishlistLoading}
+                            className={`absolute top-3 right-3 p-2 rounded-full border bg-white/80 backdrop-blur-sm shadow-sm transition-colors ${
+                              wishlistIds.includes(product.id)
+                                ? 'border-red-500 text-red-500'
+                                : 'border-slate-200 text-slate-400 hover:border-brand-500 hover:text-brand-600'
+                            } ${!user ? 'opacity-60 cursor-not-allowed' : ''}`}
+                          >
+                            <Heart
+                              className={`w-4 h-4 ${
+                                wishlistIds.includes(product.id) ? 'fill-current' : ''
+                              }`}
+                            />
+                          </button>
                         </div>
                         <div className="p-4 flex-1 flex flex-col">
                           <h3 className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors">{product.name}</h3>

@@ -17,6 +17,42 @@ export const Home: React.FC = () => {
   const [loadingRecent, setLoadingRecent] = useState(true);
 
   useEffect(() => {
+    const title = 'OptiStyle | Affordable Eyewear & Online Eye Test in India';
+    const description =
+      'Shop prescription glasses, computer glasses and sunglasses online with AI-powered style recommendations, vision screening and fast delivery across India.';
+    const url = 'https://optistyle.com/';
+
+    document.title = title;
+
+    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
+      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
+      if (!element) {
+        element = document.createElement('meta');
+        element.setAttribute(key, value);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', content);
+    };
+
+    upsertMetaTag('name', 'description', description);
+    upsertMetaTag('property', 'og:title', title);
+    upsertMetaTag('property', 'og:description', description);
+    upsertMetaTag('property', 'og:type', 'website');
+    upsertMetaTag('property', 'og:url', url);
+    upsertMetaTag('name', 'twitter:title', title);
+    upsertMetaTag('name', 'twitter:description', description);
+
+    const canonicalSelector = 'link[rel="canonical"]';
+    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', url);
+  }, []);
+
+  useEffect(() => {
     const fetchTrending = async (silent: boolean) => {
       if (silent) {
         setRefreshingTrending(true);
@@ -197,6 +233,7 @@ export const Home: React.FC = () => {
                  <img 
                     src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
                     alt="Man wearing stylish glasses"
+                    loading="eager"
                     className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[1.5s]"
                  />
                  {/* Glass Badge */}

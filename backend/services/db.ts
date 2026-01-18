@@ -1,7 +1,7 @@
 
 import { db } from '../config/firebase.ts';
 import type { Order } from './store.ts';
-import type { Product, User } from '../../src/types/index.ts'; 
+import type { Product, User, Review } from '../../src/types/index.ts'; 
 
 // --- COLLECTIONS (Lazy Access Pattern) ---
 const getOrdersCol = () => db.collection('orders');
@@ -12,6 +12,8 @@ const getUsersCol = () => db.collection('users');
 const getSystemCol = () => db.collection('system');
 const getAuditCol = () => db.collection('audit_logs');
 const getApprovalsCol = () => db.collection('approvals');
+const getWishlistCol = () => db.collection('wishlists');
+const getReviewsCol = () => db.collection('reviews');
 
 // --- TYPES ---
 export interface ApprovalRequest {
@@ -259,4 +261,77 @@ export const getAnalyticsData = async () => {
             online: onlinePayments
         }
     };
+};
+
+// --- WISHLIST ---
+
+export const getUserWishlist = async (uid: string): Promise<string[]> => {
+  const doc = await getWishlistCol().doc(uid).get();
+  if (!doc.exists) return [];
+  const data = doc.data() as any;
+  const items = Array.isArray(data.productIds) ? data.productIds as string[] : [];
+  return items;
+};
+
+export const setUserWishlist = async (uid: string, productIds: string[]) => {
+  await getWishlistCol().doc(uid).set({
+    userId: uid,
+    productIds,
+    updatedAt: new Date().toISOString()
+  });
+};
+
+// --- REVIEWS ---
+
+export const getProductReviews = async (productId: string): Promise<Review[]> => {
+  const snapshot = await getReviewsCol().where('productId', '==', productId).get();
+  if (snapshot.empty) return [];
+  return snapshot.docs.map(doc => {
+    const data = doc.data() as Omit<Review, 'id'>;
+    return { id: doc.id, ...data };
+  });
+};
+
+export const upsertReview = async (
+  productId: string,
+  userId: string,
+  userName: string,
+  rating: number,
+  comment: string,
+  verifiedPurchase: boolean
+): Promise<Review> => {
+  const col = getReviewsCol();
+  const snapshot = await col.where('productId', '==', productId).get();
+  const existing = snapshot.docs.find(doc => {
+    const data = doc.data() as any;
+    return data.userId === userId;
+  });
+
+  const now = new Date().toISOString();
+
+  if (existing) {
+    const updated: Omit<Review, 'id'> = {
+      ...(existing.data() as any),
+      rating,
+      comment,
+      verifiedPurchase: verifiedPurchase || !!(existing.data() as any).verifiedPurchase,
+      updatedAt: now
+    };
+    await col.doc(existing.id).set(updated);
+    return { id: existing.id, ...updated };
+  }
+
+  const payload: Omit<Review, 'id'> = {
+    productId,
+    userId,
+    userName,
+    rating,
+    comment,
+    verifiedPurchase,
+    createdAt: now,
+    updatedAt: now
+  };
+
+  const ref = await col.add(payload);
+  return { id: ref.id, ...payload };
 };

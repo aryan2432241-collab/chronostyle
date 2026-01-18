@@ -1,31 +1,64 @@
 
-import React from 'react';
+import React, { Suspense } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { CartDrawer } from './components/CartDrawer';
-import { Home } from './pages/Home';
-import { Shop } from './pages/Shop';
-import { ProductDetails } from './pages/ProductDetails';
-import { Checkout } from './pages/Checkout';
 import { AIStylist } from './components/AIStylist';
-import { EyeTest } from './pages/EyeTest';
-import { Login } from './pages/Login';
-import { Register } from './pages/Register';
-import { ForgotPassword } from './pages/ForgotPassword';
-import { Profile } from './pages/Profile';
-import { Orders } from './pages/Orders';
-import { AdminDashboard } from './pages/AdminDashboard';
-import { NotFound } from './pages/NotFound';
-import { PrivacyPolicy } from './pages/PrivacyPolicy';
-import { TermsConditions } from './pages/TermsConditions';
-import { ShippingPolicy } from './pages/ShippingPolicy';
-import { Contact } from './pages/Contact';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Footer } from './components/Footer';
 import { FullScreenLoader } from './components/Loader';
 import { AnimatePresence } from 'framer-motion';
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class ErrorBoundary extends React.Component<React.PropsWithChildren, ErrorBoundaryState> {
+  state: ErrorBoundaryState = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: unknown, info: unknown) {
+    console.error('ErrorBoundary caught an error', error, info);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-[50vh] flex flex-col items-center justify-center px-4 text-center">
+          <h1 className="text-2xl font-serif font-bold text-slate-900 mb-3">
+            Something went wrong while loading this page.
+          </h1>
+          <p className="text-slate-500 mb-6 max-w-md">
+            Please refresh the page. If the problem continues, try again in a few minutes or contact support.
+          </p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
+const Home = React.lazy(() => import('./pages/Home').then(m => ({ default: m.Home })));
+const Shop = React.lazy(() => import('./pages/Shop').then(m => ({ default: m.Shop })));
+const ProductDetails = React.lazy(() => import('./pages/ProductDetails').then(m => ({ default: m.ProductDetails })));
+const Checkout = React.lazy(() => import('./pages/Checkout').then(m => ({ default: m.Checkout })));
+const EyeTest = React.lazy(() => import('./pages/EyeTest').then(m => ({ default: m.EyeTest })));
+const Login = React.lazy(() => import('./pages/Login').then(m => ({ default: m.Login })));
+const Register = React.lazy(() => import('./pages/Register').then(m => ({ default: m.Register })));
+const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword').then(m => ({ default: m.ForgotPassword })));
+const Profile = React.lazy(() => import('./pages/Profile').then(m => ({ default: m.Profile })));
+const Orders = React.lazy(() => import('./pages/Orders').then(m => ({ default: m.Orders })));
+const AdminDashboard = React.lazy(() => import('./pages/AdminDashboard').then(m => ({ default: m.AdminDashboard })));
+const NotFound = React.lazy(() => import('./pages/NotFound').then(m => ({ default: m.NotFound })));
+const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy').then(m => ({ default: m.PrivacyPolicy })));
+const TermsConditions = React.lazy(() => import('./pages/TermsConditions').then(m => ({ default: m.TermsConditions })));
+const ShippingPolicy = React.lazy(() => import('./pages/ShippingPolicy').then(m => ({ default: m.ShippingPolicy })));
+const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 
 // Layout component extracts logic requiring useAuth context
 const Layout: React.FC = () => {
@@ -43,40 +76,144 @@ const Layout: React.FC = () => {
       <CartDrawer />
       <main className="flex-grow">
         <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/shop" element={<Shop />} />
-            <Route path="/product/:id" element={<ProductDetails />} />
-            <Route path="/checkout" element={<Checkout />} />
-            <Route path="/eye-test" element={<EyeTest />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/contact" element={<Contact />} />
-            
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/terms-conditions" element={<TermsConditions />} />
-            <Route path="/shipping-policy" element={<ShippingPolicy />} />
-            
-            {/* Protected Routes */}
-            <Route path="/profile" element={
-              <ProtectedRoute>
-                <Profile />
-              </ProtectedRoute>
-            } />
-            <Route path="/orders" element={
-              <ProtectedRoute>
-                <Orders />
-              </ProtectedRoute>
-            } />
-            <Route path="/admin" element={
-              <ProtectedRoute requireAdmin={true}>
-                <AdminDashboard />
-              </ProtectedRoute>
-            } />
-            
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<FullScreenLoader />}>
+            <Routes location={location} key={location.pathname}>
+              <Route
+                path="/"
+                element={
+                  <ErrorBoundary>
+                    <Home />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/shop"
+                element={
+                  <ErrorBoundary>
+                    <Shop />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/product/:id"
+                element={
+                  <ErrorBoundary>
+                    <ProductDetails />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/checkout"
+                element={
+                  <ErrorBoundary>
+                    <Checkout />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/eye-test"
+                element={
+                  <ErrorBoundary>
+                    <EyeTest />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/login"
+                element={
+                  <ErrorBoundary>
+                    <Login />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/register"
+                element={
+                  <ErrorBoundary>
+                    <Register />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/forgot-password"
+                element={
+                  <ErrorBoundary>
+                    <ForgotPassword />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/contact"
+                element={
+                  <ErrorBoundary>
+                    <Contact />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/privacy-policy"
+                element={
+                  <ErrorBoundary>
+                    <PrivacyPolicy />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/terms-conditions"
+                element={
+                  <ErrorBoundary>
+                    <TermsConditions />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/shipping-policy"
+                element={
+                  <ErrorBoundary>
+                    <ShippingPolicy />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <ErrorBoundary>
+                      <Profile />
+                    </ErrorBoundary>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/orders"
+                element={
+                  <ProtectedRoute>
+                    <ErrorBoundary>
+                      <Orders />
+                    </ErrorBoundary>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin"
+                element={
+                  <ProtectedRoute requireAdmin={true}>
+                    <ErrorBoundary>
+                      <AdminDashboard />
+                    </ErrorBoundary>
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="*"
+                element={
+                  <ErrorBoundary>
+                    <NotFound />
+                  </ErrorBoundary>
+                }
+              />
+            </Routes>
+          </Suspense>
         </AnimatePresence>
       </main>
       <AIStylist />

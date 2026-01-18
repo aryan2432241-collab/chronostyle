@@ -1,7 +1,8 @@
 
 import axios from 'axios';
-import { auth } from '../firebase'; // Import client auth
+import { auth } from '../firebase';
 import { ENV } from '../config/env';
+import type { Product } from '../types';
 
 const API_URL = ENV.API_URL;
 
@@ -14,8 +15,14 @@ export const api = axios.create({
 
 // Request Interceptor: Attach ID Token for protected routes
 api.interceptors.request.use(async (config) => {
-    // If request is for admin or secured endpoints, attach token
-    if (config.url?.includes('/admin') || config.url?.includes('/payment') || config.url?.includes('/orders')) {
+    const url = config.url || '';
+    if (
+      url.includes('/admin') ||
+      url.includes('/payment') ||
+      url.includes('/orders') ||
+      url.includes('/wishlist') ||
+      url.includes('/reviews')
+    ) {
         const user = auth?.currentUser;
         if (user) {
             const token = await user.getIdToken();
@@ -42,6 +49,9 @@ export const endpoints = {
   product: (id: string) => `/products/${id}`,
   orders: '/orders',
   ordersMy: '/orders/my-orders',
+   productReviews: (id: string) => `/products/${id}/reviews`,
+   wishlist: '/wishlist',
+   wishlistToggle: '/wishlist/toggle',
   createOrder: '/create-order',
   generateCertificate: '/certificate',
   chat: '/chat',
@@ -140,4 +150,16 @@ export const decideApproval = async (requestId: string, decision: 'APPROVED' | '
 export const getAuditLogs = async () => {
     const res = await api.get('/admin/logs');
     return res.data;
+};
+
+export const getWishlist = async (): Promise<Product[]> => {
+  const res = await api.get(endpoints.wishlist);
+  return res.data as Product[];
+};
+
+export const toggleWishlist = async (
+  productId: string
+): Promise<{ success: boolean; productIds: string[] }> => {
+  const res = await api.post(endpoints.wishlistToggle, { productId });
+  return res.data as { success: boolean; productIds: string[] };
 };

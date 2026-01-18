@@ -13,7 +13,17 @@ import orderRoutes from './routes/order.routes.ts';
 import emailRoutes from './routes/email.routes.ts';
 import './config/firebase.ts'; 
 import { ENV } from './config/env.ts';
-import { getAllProducts, getAllOrders, getSystemSettings } from './services/db.ts';
+import { 
+  getAllProducts, 
+  getAllOrders, 
+  getSystemSettings,
+  getUserOrders,
+  getUserWishlist,
+  setUserWishlist,
+  getProductReviews,
+  upsertReview
+} from './services/db.ts';
+import { verifyUser, type AuthRequest } from './middleware/authMiddleware.ts';
 
 const PORT = parseInt(ENV.PORT) || 5000;
 const app = express();
@@ -46,12 +56,108 @@ app.get('/api/products/:id', async (req, res) => {
   else res.status(404).json({ message: 'Product not found' });
 });
 
+app.get('/api/products/:id/reviews', async (req, res) => {
+  try {
+    const productId = req.params.id;
+    const reviews = await getProductReviews(productId);
+    res.json(reviews);
+  } catch (e) {
+    res.status(500).json({ message: 'Failed to fetch reviews' });
+  }
+});
+
+app.post('/api/products/:id/reviews', verifyUser, async (req, res) => {
+  try {
+    const productId = req.params.id;
+    const authReq = req as AuthRequest;
+    const user = authReq.user;
+
+    if (!user?.uid) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    const { rating, comment } = req.body as { rating?: number; comment?: string };
+
+    if (!rating || rating < 1 || rating > 5 || !comment || !comment.trim()) {
+      return res.status(400).json({ message: 'Invalid review payload' });
+    }
+
+    const orders = await getUserOrders(user.uid);
+    const hasPurchased = orders.some(order =>
+      Array.isArray(order.items) &&
+      order.items.some((item: any) => item.id === productId)
+    );
+
+    await upsertReview(
+      productId,
+      user.uid,
+      user.email || 'Customer',
+      rating,
+      comment.trim(),
+      hasPurchased
+    );
+
+    res.json({ success: true });
+  } catch (e) {
+    res.status(500).json({ message: 'Failed to submit review' });
+  }
+});
+
 app.get('/api/orders', async (req, res) => {
   try {
     const orders = await getAllOrders();
     res.json(orders);
   } catch (e) {
     res.status(500).json({ message: "Failed to fetch orders" });
+  }
+});
+
+app.get('/api/wishlist', verifyUser, async (req, res) => {
+  try {
+    const authReq = req as AuthRequest;
+    const user = authReq.user;
+
+    if (!user?.uid) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    const productIds = await getUserWishlist(user.uid);
+    if (productIds.length === 0) {
+      return res.json([]);
+    }
+
+    const products = await getAllProducts();
+    const wishlistProducts = products.filter(p => productIds.includes(p.id));
+    res.json(wishlistProducts);
+  } catch (e) {
+    res.status(500).json({ message: 'Failed to fetch wishlist' });
+  }
+});
+
+app.post('/api/wishlist/toggle', verifyUser, async (req, res) => {
+  try {
+    const authReq = req as AuthRequest;
+    const user = authReq.user;
+
+    if (!user?.uid) {
+      return res.status(401).json({ message: 'Unauthorized' });
+    }
+
+    const { productId } = req.body as { productId?: string };
+
+    if (!productId) {
+      return res.status(400).json({ message: 'Product ID is required' });
+    }
+
+    const current = await getUserWishlist(user.uid);
+    const exists = current.includes(productId);
+    const updated = exists ? current.filter(id => id !== productId) : [...current, productId];
+
+    await setUserWishlist(user.uid, updated);
+
+    res.json({ success: true, productIds: updated });
+  } catch (e) {
+    res.status(500).json({ message: 'Failed to update wishlist' });
   }
 });
 

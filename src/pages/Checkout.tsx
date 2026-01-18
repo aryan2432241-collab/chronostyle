@@ -380,7 +380,19 @@ export const Checkout: React.FC = () => {
                             userId={uid} 
                             selectedId={selectedSavedAddressId || undefined}
                             onSelect={handleSavedAddressSelect}
-                            onAddNew={() => setSelectedSavedAddressId(null)}
+                            onAddNew={() => {
+                                setSelectedSavedAddressId(null);
+                                setFormData({
+                                  firstName: user?.name?.split(' ')[0] || '',
+                                  lastName: user?.name?.split(' ')[1] || '',
+                                  address: '',
+                                  city: '',
+                                  state: '',
+                                  zip: '',
+                                  email: user?.email || formData.email,
+                                  phone: ''
+                                });
+                            }}
                         />
                     )}
                     

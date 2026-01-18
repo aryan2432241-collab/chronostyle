@@ -1,19 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
-import { User as UserIcon, Package, LogOut, CreditCard, MapPin } from 'lucide-react';
+import { User as UserIcon, Package, LogOut, CreditCard, MapPin, Heart } from 'lucide-react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { api } from '../services/api';
-import { Order } from '../types';
+import { api, getWishlist } from '../services/api';
+import { Order, Product } from '../types';
 import { SavedAddressList } from '../components/SavedAddressList';
 import { db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
+import { saveUserAddress } from '../services/addressService';
 
 export const Profile: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user, uid, logout } = useAuth();
   const [recentOrders, setRecentOrders] = useState<Order[]>([]);
   const [loadingOrders, setLoadingOrders] = useState(true);
   const [showAccountDetails, setShowAccountDetails] = useState(false);
+  const [showWishlist, setShowWishlist] = useState(false);
   const [editingProfile, setEditingProfile] = useState(false);
   const [profileForm, setProfileForm] = useState({
     age: user?.age || '',
@@ -23,6 +25,22 @@ export const Profile: React.FC = () => {
   const [savingProfile, setSavingProfile] = useState(false);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [profileMessage, setProfileMessage] = useState<string | null>(null);
+  const [wishlistItems, setWishlistItems] = useState<Product[]>([]);
+  const [wishlistLoading, setWishlistLoading] = useState(false);
+  const [addressFormVisible, setAddressFormVisible] = useState(false);
+  const [addressSaving, setAddressSaving] = useState(false);
+  const [addressError, setAddressError] = useState<string | null>(null);
+  const [addressSuccess, setAddressSuccess] = useState<string | null>(null);
+  const [addressRefreshKey, setAddressRefreshKey] = useState(0);
+  const [addressForm, setAddressForm] = useState({
+    name: user?.name || '',
+    phone: '',
+    street: '',
+    city: '',
+    state: '',
+    zip: '',
+    isDefault: false as boolean
+  });
   const location = useLocation();
   const fromSignup = (location.state as any)?.fromSignup;
 
@@ -41,10 +59,110 @@ export const Profile: React.FC = () => {
       });
   }, []);
 
+  useEffect(() => {
+    if (!user) {
+      setWishlistItems([]);
+      return;
+    }
+    let active = true;
+    const loadWishlist = async () => {
+      setWishlistLoading(true);
+      try {
+        const items = await getWishlist();
+        if (!active) return;
+        setWishlistItems(items);
+      } catch {
+        if (active) {
+          setWishlistItems([]);
+        }
+      } finally {
+        if (active) {
+          setWishlistLoading(false);
+        }
+      }
+    };
+    loadWishlist();
+    return () => {
+      active = false;
+    };
+  }, [user]);
+
   if (!user) return <Navigate to="/login" />;
 
   const handleProfileChange = (field: 'age' | 'gender' | 'dob', value: string) => {
     setProfileForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleAddressFieldChange = (field: 'name' | 'phone' | 'street' | 'city' | 'state' | 'zip', value: string) => {
+    setAddressForm(prev => ({ ...prev, [field]: value }));
+    setAddressError(null);
+    setAddressSuccess(null);
+  };
+
+  const openNewAddressForm = () => {
+    setAddressForm({
+      name: user?.name || '',
+      phone: '',
+      street: '',
+      city: '',
+      state: '',
+      zip: '',
+      isDefault: false
+    });
+    setAddressError(null);
+    setAddressSuccess(null);
+    setAddressFormVisible(true);
+  };
+
+  const handleAddressSave = async () => {
+    if (!uid) {
+      setAddressError('You need to be logged in to add an address.');
+      return;
+    }
+
+    if (
+      !addressForm.name.trim() ||
+      !addressForm.phone.trim() ||
+      !addressForm.street.trim() ||
+      !addressForm.city.trim() ||
+      !addressForm.state.trim() ||
+      !addressForm.zip.trim()
+    ) {
+      setAddressError('Please fill in all address fields.');
+      return;
+    }
+
+    if (addressForm.phone.replace(/\D/g, '').length < 10) {
+      setAddressError('Please enter a valid 10-digit phone number.');
+      return;
+    }
+
+    if (addressForm.zip.replace(/\D/g, '').length !== 6) {
+      setAddressError('Please enter a valid 6-digit PIN code.');
+      return;
+    }
+
+    setAddressSaving(true);
+    setAddressError(null);
+    setAddressSuccess(null);
+    try {
+      await saveUserAddress(uid, {
+        name: addressForm.name.trim(),
+        phone: addressForm.phone.replace(/\D/g, '').slice(0, 10),
+        street: addressForm.street.trim(),
+        city: addressForm.city.trim(),
+        state: addressForm.state.trim(),
+        zip: addressForm.zip.replace(/\D/g, '').slice(0, 6),
+        isDefault: addressForm.isDefault
+      });
+      setAddressSuccess('New address added.');
+      setAddressFormVisible(false);
+      setAddressRefreshKey(k => k + 1);
+    } catch (e) {
+      setAddressError('Could not save address. Please try again.');
+    } finally {
+      setAddressSaving(false);
+    }
   };
 
   const handleProfileSave = async () => {
@@ -116,6 +234,16 @@ export const Profile: React.FC = () => {
             </Link>
             <button
               type="button"
+              onClick={() => {
+                setShowWishlist(true);
+                setShowAccountDetails(false);
+              }}
+              className="w-full flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg text-slate-700"
+            >
+              <Heart className="w-5 h-5 text-rose-500" /> My Wishlist
+            </button>
+            <button
+              type="button"
               onClick={() => setShowAccountDetails(!showAccountDetails)}
               className="w-full flex items-center gap-3 p-3 hover:bg-slate-50 rounded-lg text-slate-700"
             >
@@ -130,6 +258,60 @@ export const Profile: React.FC = () => {
         </div>
 
         <div className="col-span-2 space-y-6">
+          {showWishlist && (
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <Heart className="w-5 h-5 text-rose-500" />
+                  <h3 className="font-bold text-lg">My Wishlist</h3>
+                </div>
+              </div>
+              {wishlistLoading ? (
+                <p className="text-sm text-slate-500">Loading wishlist...</p>
+              ) : wishlistItems.length === 0 ? (
+                <>
+                  <p className="text-sm text-slate-500">
+                    You have not added any products to your wishlist yet.
+                  </p>
+                  <div className="mt-4">
+                    <Link to="/shop">
+                      <Button size="sm">Browse products</Button>
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {wishlistItems.map(item => (
+                    <Link
+                      key={item.id}
+                      to={`/product/${item.id}`}
+                      className="group border border-slate-100 rounded-lg p-3 flex gap-3 hover:border-brand-200 transition-colors"
+                    >
+                      <div className="w-20 h-20 rounded-lg bg-slate-50 overflow-hidden flex-shrink-0">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        />
+                      </div>
+                      <div className="flex-1 flex flex-col">
+                        <p className="text-sm font-semibold text-slate-900 mb-1">
+                          {item.name}
+                        </p>
+                        <p className="text-xs text-slate-500 mb-2 capitalize">
+                          {item.shape} · {item.category}
+                        </p>
+                        <p className="text-sm font-semibold text-brand-900 mt-auto">
+                          ₹{item.price}
+                        </p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+
           {showAccountDetails && (
             <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
               <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
@@ -139,19 +321,157 @@ export const Profile: React.FC = () => {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <div className="flex items-center gap-2 mb-3 text-sm font-semibold text-slate-700 uppercase tracking-wide">
-                    <MapPin className="w-4 h-4 text-brand-600" />
-                    Saved addresses
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-slate-700 uppercase tracking-wide">
+                      <MapPin className="w-4 h-4 text-brand-600" />
+                      Saved addresses
+                    </div>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={openNewAddressForm}
+                    >
+                      Add new
+                    </Button>
                   </div>
                   <SavedAddressList
+                    key={addressRefreshKey}
                     userId={user.id}
                     selectedId={undefined}
                     onSelect={() => {}}
-                    onAddNew={() => {}}
+                    onAddNew={openNewAddressForm}
                   />
-                  <p className="text-xs text-slate-400 mt-1">
-                    Addresses added at checkout will appear here.
-                  </p>
+                  {addressError && (
+                    <p className="text-xs text-red-600 mt-1">{addressError}</p>
+                  )}
+                  {addressSuccess && (
+                    <p className="text-xs text-green-600 mt-1">{addressSuccess}</p>
+                  )}
+                  {addressFormVisible && (
+                    <div className="mt-4 space-y-3">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">
+                            Full Name
+                          </label>
+                          <input
+                            type="text"
+                            value={addressForm.name}
+                            onChange={e => handleAddressFieldChange('name', e.target.value)}
+                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">
+                            Phone
+                          </label>
+                          <input
+                            type="tel"
+                            value={addressForm.phone}
+                            onChange={e =>
+                              handleAddressFieldChange(
+                                'phone',
+                                e.target.value.replace(/\D/g, '').slice(0, 10)
+                              )
+                            }
+                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                          />
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">
+                          Street address
+                        </label>
+                        <input
+                          type="text"
+                          value={addressForm.street}
+                          onChange={e => handleAddressFieldChange('street', e.target.value)}
+                          className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">
+                            City
+                          </label>
+                          <input
+                            type="text"
+                            value={addressForm.city}
+                            onChange={e => handleAddressFieldChange('city', e.target.value)}
+                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">
+                            State
+                          </label>
+                          <input
+                            type="text"
+                            value={addressForm.state}
+                            onChange={e => handleAddressFieldChange('state', e.target.value)}
+                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-500 uppercase mb-1">
+                            PIN code
+                          </label>
+                          <input
+                            type="tel"
+                            value={addressForm.zip}
+                            onChange={e =>
+                              handleAddressFieldChange(
+                                'zip',
+                                e.target.value.replace(/\D/g, '').slice(0, 6)
+                              )
+                            }
+                            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                          />
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between mt-2">
+                        <label className="flex items-center gap-2 text-xs text-slate-600">
+                          <input
+                            type="checkbox"
+                            checked={addressForm.isDefault}
+                            onChange={e =>
+                              setAddressForm(prev => ({
+                                ...prev,
+                                isDefault: e.target.checked
+                              }))
+                            }
+                            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                          />
+                          Set as default address
+                        </label>
+                        <div className="flex gap-2">
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => {
+                              setAddressFormVisible(false);
+                              setAddressError(null);
+                              setAddressSuccess(null);
+                            }}
+                          >
+                            Cancel
+                          </Button>
+                          <Button
+                            size="sm"
+                            onClick={handleAddressSave}
+                            loading={addressSaving}
+                          >
+                            Save address
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  {!addressFormVisible && (
+                    <p className="text-xs text-slate-400 mt-1">
+                      Addresses added here or during checkout will appear in your saved list.
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-4">
