@@ -5,14 +5,14 @@ import express from 'express';
 import cors from 'cors';
 import path from 'path';
 import PDFDocument from 'pdfkit';
-import { generateAIResponse } from './services/deepseekClient.ts';
-import paymentRoutes from './routes/payment.routes.ts';
-import adminRoutes from './routes/admin.routes.ts';
-import addressRoutes from './routes/address.routes.ts';
-import orderRoutes from './routes/order.routes.ts';
-import emailRoutes from './routes/email.routes.ts';
-import './config/firebase.ts'; 
-import { ENV } from './config/env.ts';
+import { generateAIResponse } from './services/deepseekClient.js';
+import paymentRoutes from './routes/payment.routes.js';
+import adminRoutes from './routes/admin.routes.js';
+import addressRoutes from './routes/address.routes.js';
+import orderRoutes from './routes/order.routes.js';
+import emailRoutes from './routes/email.routes.js';
+import './config/firebase.js'; 
+import { ENV } from './config/env.js';
 import { 
   getAllProducts, 
   getAllOrders, 
@@ -22,8 +22,8 @@ import {
   setUserWishlist,
   getProductReviews,
   upsertReview
-} from './services/db.ts';
-import { verifyUser, type AuthRequest } from './middleware/authMiddleware.ts';
+} from './services/db.js';
+import { verifyUser, type AuthRequest } from './middleware/authMiddleware.js';
 
 const PORT = parseInt(ENV.PORT) || 5000;
 const app = express();
@@ -206,5 +206,4 @@ app.get('/', (req, res) => {
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Backend running on port ${PORT}`);
 });
-
 

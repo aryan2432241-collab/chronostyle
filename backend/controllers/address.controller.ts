@@ -1,7 +1,7 @@
 
 import type { Request, Response } from 'express';
 import axios from 'axios';
-import { ENV } from '../config/env.ts';
+import { ENV } from '../config/env';
 
 // Mock data for fallback to ensure system works without API key
 const MOCK_ADDRESSES = [

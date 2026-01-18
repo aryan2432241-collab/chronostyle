@@ -1,9 +1,9 @@
 
 import PDFDocument from 'pdfkit';
 import { Buffer } from 'buffer';
-import type { Order } from '../../src/types/index.ts';
-import { GST_CONFIG, formatCurrency } from '../utils/gstUtils.ts';
-import { BRAND, LOGO_ASSET } from '../../src/constants/branding.ts'; // Now imports from backend-safe constants
+import type { Order } from '../../src/types/index.js';
+import { GST_CONFIG, formatCurrency } from '../utils/gstUtils.js';
+import { BRAND, LOGO_ASSET } from '../../src/constants/branding.js'; // Now imports from backend-safe constants
 
 /**
  * Generates a GST-Compliant Tax Invoice

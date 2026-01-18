@@ -1,6 +1,6 @@
 
 import type { Request, Response, NextFunction } from 'express';
-import { auth, db } from '../config/firebase.ts';
+import { auth, db } from '../config/firebase.js';
 
 // Extend Express Request to include user info
 export interface AuthRequest extends Request {

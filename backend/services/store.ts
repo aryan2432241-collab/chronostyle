@@ -1,4 +1,4 @@
-import type { TaxBreakdown } from '../utils/gstUtils.ts';
+import type { TaxBreakdown } from '../utils/gstUtils';
 
 // Kept for type compatibility
 export interface Order {
