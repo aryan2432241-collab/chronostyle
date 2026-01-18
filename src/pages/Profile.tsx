@@ -327,7 +327,7 @@ export const Profile: React.FC = () => {
                       Saved addresses
                     </div>
                     <Button
-                      size="xs"
+                      size="sm"
                       variant="outline"
                       onClick={openNewAddressForm}
                     >
