@@ -1,5 +1,5 @@
 import express from 'express';
-import { sendWelcome, sendEyeTestCertificate } from '../controllers/email.controller';
+import { sendWelcome, sendEyeTestCertificate } from '../controllers/email.controller.js';
 
 const router = express.Router();
 
