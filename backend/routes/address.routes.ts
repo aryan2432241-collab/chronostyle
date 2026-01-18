@@ -1,5 +1,5 @@
 import express from 'express';
-import { autocompleteAddress, checkDeliveryAvailability } from '../controllers/address.controller';
+import { autocompleteAddress, checkDeliveryAvailability } from '../controllers/address.controller.js';
 
 const router = express.Router();
 
