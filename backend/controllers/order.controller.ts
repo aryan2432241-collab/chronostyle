@@ -1,6 +1,6 @@
 import type { Response } from 'express';
-import type { AuthRequest } from '../middleware/authMiddleware.js';
-import { getUserOrders } from '../services/db.js';
+import type { AuthRequest } from '../middleware/authMiddleware.ts';
+import { getUserOrders } from '../services/db.ts';
 
 export const getMyOrders = async (req: AuthRequest, res: Response) => {
   try {

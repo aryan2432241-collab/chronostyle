@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express';
-import { sendWelcomeEmail, sendEyeTestCertificateEmail } from '../services/emailService';
+import { sendWelcomeEmail, sendEyeTestCertificateEmail } from '../services/emailService.ts';
 
 export const sendWelcome = async (req: Request, res: Response) => {
   try {
@@ -43,3 +43,4 @@ export const sendEyeTestCertificate = async (req: Request, res: Response) => {
     res.status(500).json({ message: 'Failed to send eye test email' });
   }
 };
+

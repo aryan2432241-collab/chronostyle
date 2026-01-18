@@ -1,19 +1,19 @@
 
 import type { Request, Response } from 'express';
-import { getRazorpayClient, RAZORPAY_CONFIG } from '../clients/razorpayClient.js';
-import { verifyRazorpaySignature } from '../utils/paymentVerify.js';
-import { sendOrderEmails } from '../services/emailService.js';
-import { generateInvoiceBuffer } from '../services/pdfGenerator.js';
-import { calculateGST } from '../utils/gstUtils.js';
+import { getRazorpayClient, RAZORPAY_CONFIG } from '../clients/razorpayClient.ts';
+import { verifyRazorpaySignature } from '../utils/paymentVerify.ts';
+import { sendOrderEmails } from '../services/emailService.ts';
+import { generateInvoiceBuffer } from '../services/pdfGenerator.ts';
+import { calculateGST } from '../utils/gstUtils.ts';
 import { 
   createOrderInDB, 
   getOrderByRazorpayId, 
   updateOrderInDB, 
   getOrderById, 
   updateAnalytics 
-} from '../services/db.js';
-import type { AuthRequest } from '../middleware/authMiddleware.js';
-import type { Order } from '../../src/types/index';
+} from '../services/db.ts';
+import type { AuthRequest } from '../middleware/authMiddleware.ts';
+import type { Order } from '../../src/types/index.ts';
 
 interface CreateOrderBody {
   items: Order['items'];

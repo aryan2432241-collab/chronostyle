@@ -1,4 +1,4 @@
-import type { Order } from '../services/store';
+import type { Order } from '../services/store.ts';
 
 /**
  * Escapes CSV fields to handle commas and quotes

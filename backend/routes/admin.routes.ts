@@ -17,8 +17,8 @@ import {
     removeProduct,
     manageOrderStatus,
     getDashboardStatistics
-} from '../controllers/admin.controller.js';
-import { verifyAdmin } from '../middleware/authMiddleware.js';
+} from '../controllers/admin.controller.ts';
+import { verifyAdmin } from '../middleware/authMiddleware.ts';
 
 const router = express.Router();
 

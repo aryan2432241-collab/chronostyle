@@ -1,6 +1,6 @@
 import express from 'express';
-import { verifyUser } from '../middleware/authMiddleware.js';
-import { getMyOrders } from '../controllers/order.controller.js';
+import { verifyUser } from '../middleware/authMiddleware.ts';
+import { getMyOrders } from '../controllers/order.controller.ts';
 
 const router = express.Router();
 
