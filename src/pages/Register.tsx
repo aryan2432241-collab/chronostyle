@@ -30,13 +30,13 @@ export const Register: React.FC = () => {
   };
 
   return (
-    <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 px-4">
-      <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
-        <h2 className="text-3xl font-serif font-bold text-center mb-2">Join OptiStyle</h2>
-        <p className="text-center text-slate-500 mb-8">Create an account to track orders and save prescriptions.</p>
+    <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4 transition-colors duration-300">
+      <div className="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
+        <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Join OptiStyle</h2>
+        <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Create an account to track orders and save prescriptions.</p>
         
         {error && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg flex items-center gap-2 text-sm animate-pulse">
+          <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-lg flex items-center gap-2 text-sm animate-pulse">
             <AlertCircle className="w-4 h-4" />
             {error}
           </div>
@@ -44,32 +44,32 @@ export const Register: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
             <input 
               required
-              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
+              className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400"
               value={form.name}
               onChange={(e) => setForm({...form, name: e.target.value})}
               placeholder="John Doe"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email</label>
             <input 
               type="email"
               required
-              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
+              className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400"
               value={form.email}
               onChange={(e) => setForm({...form, email: e.target.value})}
               placeholder="john@example.com"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Password</label>
             <input 
               type="password"
               required
-              className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none"
+              className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400"
               value={form.password}
               onChange={(e) => setForm({...form, password: e.target.value})}
               placeholder="Min 6 characters"
@@ -77,8 +77,8 @@ export const Register: React.FC = () => {
           </div>
           <Button type="submit" className="w-full" size="lg" loading={isLoading}>Create Account</Button>
         </form>
-        <p className="mt-6 text-center text-slate-600">
-          Already have an account? <Link to="/login" className="text-brand-600 font-medium hover:underline">Sign In</Link>
+        <p className="mt-6 text-center text-slate-600 dark:text-slate-400">
+          Already have an account? <Link to="/login" className="text-brand-600 dark:text-brand-400 font-medium hover:underline">Sign In</Link>
         </p>
       </div>
     </PageTransition>

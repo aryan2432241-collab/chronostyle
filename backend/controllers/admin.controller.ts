@@ -22,6 +22,7 @@ import {
     deleteProductFromDB,
     getAnalyticsData
 } from '../services/db.js';
+import { sendDeliveryEmail } from '../services/emailService.js';
 import type { AuthRequest } from '../middleware/authMiddleware.js';
 
 export const getDashboardStatistics = async (req: Request, res: Response) => {
@@ -91,6 +92,13 @@ export const manageOrderStatus = async (req: Request, res: Response) => {
         await updateOrderInDB(orderId, { status });
         await logAdminAction(adminId, 'UPDATE_ORDER_STATUS', `Order: ${orderId} -> ${status}`);
         
+        if (status === 'delivered') {
+            const updatedOrder = await getOrderById(orderId);
+            if (updatedOrder) {
+                await sendDeliveryEmail(updatedOrder);
+            }
+        }
+
         res.json({ success: true, message: 'Order status updated' });
     } catch (error) {
         res.status(500).json({ message: 'Failed to update order status' });

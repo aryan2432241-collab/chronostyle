@@ -166,11 +166,95 @@ export const Shop: React.FC = () => {
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="flex flex-col md:flex-row gap-12">
+        {/* Sidebar Filters */}
+        <div className="w-full md:w-64 shrink-0 space-y-8">
+            {/* Categories */}
+            <div>
+                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Categories</h3>
+                <div className="space-y-2">
+                    {['all', 'eyeglasses', 'sunglasses', 'computer-glasses'].map(cat => (
+                        <label key={cat} className="flex items-center gap-2 cursor-pointer group">
+                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedCategory === cat ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
+                                {selectedCategory === cat && <div className="w-2 h-2 rounded-full bg-white" />}
+                            </div>
+                            <input 
+                                type="radio" 
+                                name="category" 
+                                className="hidden" 
+                                checked={selectedCategory === cat} 
+                                onChange={() => setSelectedCategory(cat)} 
+                            />
+                            <span className={`text-sm capitalize ${selectedCategory === cat ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
+                                {cat.replace('-', ' ')}
+                            </span>
+                        </label>
+                    ))}
+                </div>
+            </div>
+
+            {/* Price Range */}
+            <div>
+                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Price Range</h3>
+                <div className="space-y-2">
+                    {[
+                        { label: 'All Prices', value: [0, Infinity] },
+                        { label: 'Under ₹1000', value: [0, 1000] },
+                        { label: '₹1000 - ₹3000', value: [1000, 3000] },
+                        { label: '₹3000 - ₹5000', value: [3000, 5000] },
+                        { label: 'Above ₹5000', value: [5000, Infinity] }
+                    ].map((range, idx) => (
+                         <label key={idx} className="flex items-center gap-2 cursor-pointer group">
+                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${
+                                priceRange[0] === range.value[0] && priceRange[1] === range.value[1] 
+                                ? 'border-brand-600 bg-brand-600' 
+                                : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'
+                            }`}>
+                                {priceRange[0] === range.value[0] && priceRange[1] === range.value[1] && <div className="w-2 h-2 rounded-full bg-white" />}
+                            </div>
+                            <input 
+                                type="radio" 
+                                name="price" 
+                                className="hidden" 
+                                checked={priceRange[0] === range.value[0] && priceRange[1] === range.value[1]} 
+                                onChange={() => setPriceRange(range.value as [number, number])} 
+                            />
+                            <span className={`text-sm ${
+                                priceRange[0] === range.value[0] && priceRange[1] === range.value[1]
+                                ? 'font-semibold text-brand-600 dark:text-brand-400' 
+                                : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'
+                            }`}>
+                                {range.label}
+                            </span>
+                        </label>
+                    ))}
+                </div>
+            </div>
+
+            {/* Shape */}
+            <div>
+                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Shape</h3>
+                <div className="flex flex-wrap gap-2">
+                    {['all', 'rectangle', 'round', 'cat-eye', 'aviator', 'square'].map(shape => (
+                        <button
+                            key={shape}
+                            onClick={() => setSelectedShape(shape)}
+                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                                selectedShape === shape
+                                ? 'bg-brand-600 border-brand-600 text-white'
+                                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-300 dark:hover:border-brand-700'
+                            }`}
+                        >
+                            <span className="capitalize">{shape.replace('-', ' ')}</span>
+                        </button>
+                    ))}
+                </div>
+            </div>
+        </div>
 
         {/* Product Grid */}
         <div className="flex-1">
           <div className="flex justify-between items-center mb-6 gap-3">
-            <div className="text-slate-500 text-sm font-medium">
+            <div className="text-slate-500 dark:text-slate-400 text-sm font-medium">
               {loading ? (
                 <Skeleton className="h-4 w-24" />
               ) : (
@@ -178,18 +262,18 @@ export const Shop: React.FC = () => {
               )}
             </div>
             <div className="flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-slate-500" />
+              <SlidersHorizontal className="w-4 h-4 text-slate-500 dark:text-slate-400" />
               <select
-                className="bg-transparent text-sm border-none focus:ring-0 text-slate-700 font-medium cursor-pointer"
+                className="bg-transparent text-sm border-none focus:ring-0 text-slate-700 dark:text-slate-200 font-medium cursor-pointer"
                 value={sortOption}
                 onChange={e => {
                   const value = e.target.value as 'featured' | 'priceAsc' | 'priceDesc';
                   setSortOption(value);
                 }}
               >
-                <option value="featured">Sort by: Featured</option>
-                <option value="priceAsc">Price: Low to High</option>
-                <option value="priceDesc">Price: High to Low</option>
+                <option value="featured" className="dark:bg-slate-800">Sort by: Featured</option>
+                <option value="priceAsc" className="dark:bg-slate-800">Price: Low to High</option>
+                <option value="priceDesc" className="dark:bg-slate-800">Price: High to Low</option>
               </select>
             </div>
           </div>
@@ -205,7 +289,7 @@ export const Shop: React.FC = () => {
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {[...Array(6)].map((_, i) => (
-                  <motion.div variants={staggerItem} key={i} className="bg-white rounded-xl overflow-hidden border border-slate-100 p-0">
+                  <motion.div variants={staggerItem} key={i} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 p-0">
                     <Skeleton className="aspect-square w-full rounded-none" />
                     <div className="p-4 space-y-3">
                       <Skeleton className="h-6 w-3/4" />
@@ -228,8 +312,8 @@ export const Shop: React.FC = () => {
                 {filteredProducts.map((product) => (
                   <motion.div variants={staggerItem} key={product.id}>
                     <Link to={`/product/${product.id}`} className="group block h-full">
-                      <div className="bg-white rounded-xl overflow-hidden border border-slate-100 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
-                        <div className="aspect-square bg-slate-50 relative overflow-hidden">
+                      <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
+                        <div className="aspect-square bg-slate-50 dark:bg-slate-700 relative overflow-hidden">
                           <img 
                             src={product.image} 
                             alt={product.name}
@@ -239,10 +323,10 @@ export const Shop: React.FC = () => {
                             type="button"
                             onClick={e => handleToggleWishlist(e, product.id)}
                             disabled={!user || wishlistLoading}
-                            className={`absolute top-3 right-3 p-2 rounded-full border bg-white/80 backdrop-blur-sm shadow-sm transition-colors ${
+                            className={`absolute top-3 right-3 p-2 rounded-full border bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm transition-colors ${
                               wishlistIds.includes(product.id)
                                 ? 'border-red-500 text-red-500'
-                                : 'border-slate-200 text-slate-400 hover:border-brand-500 hover:text-brand-600'
+                                : 'border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-400 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400'
                             } ${!user ? 'opacity-60 cursor-not-allowed' : ''}`}
                           >
                             <Heart
@@ -253,10 +337,10 @@ export const Shop: React.FC = () => {
                           </button>
                         </div>
                         <div className="p-4 flex-1 flex flex-col">
-                          <h3 className="font-bold text-slate-900 group-hover:text-brand-600 transition-colors">{product.name}</h3>
-                          <p className="text-sm text-slate-500 mb-2 capitalize">{product.shape} · {product.category}</p>
+                          <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">{product.name}</h3>
+                          <p className="text-sm text-slate-500 dark:text-slate-400 mb-2 capitalize">{product.shape} · {product.category}</p>
                           <div className="flex items-center gap-2 mt-auto">
-                             <span className="text-brand-900 font-semibold">₹{product.price}</span>
+                             <span className="text-brand-900 dark:text-brand-400 font-semibold">₹{product.price}</span>
                           </div>
                           <button
                             type="button"
@@ -264,7 +348,7 @@ export const Shop: React.FC = () => {
                               e.preventDefault();
                               toggleCompare(product.id);
                             }}
-                            className="mt-2 text-[11px] font-medium text-slate-500 hover:text-brand-600 self-start"
+                            className="mt-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 self-start"
                           >
                             {compareIds.includes(product.id) ? 'Remove from compare' : 'Add to compare'}
                           </button>
@@ -281,30 +365,30 @@ export const Shop: React.FC = () => {
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-20 bg-slate-50 rounded-xl"
+              className="text-center py-20 bg-slate-50 dark:bg-slate-800 rounded-xl"
             >
-              <p className="text-slate-500">
+              <p className="text-slate-500 dark:text-slate-400">
                 {products.length === 0 ? 'No products available yet. Please check back soon.' : 'No products match your filters.'}
               </p>
             </motion.div>
           )}
 
           {compareProducts.length >= 2 && (
-            <div className="mt-12 border-t border-slate-200 pt-8">
-              <h2 className="text-lg font-bold text-slate-900 mb-4">
+            <div className="mt-12 border-t border-slate-200 dark:border-slate-700 pt-8">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
                 Compare selected frames
               </h2>
               <div className="overflow-x-auto">
-                <table className="min-w-full text-sm text-slate-700">
+                <table className="min-w-full text-sm text-slate-700 dark:text-slate-300">
                   <thead>
                     <tr>
-                      <th className="p-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">
+                      <th className="p-3 text-left text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wide">
                         Feature
                       </th>
                       {compareProducts.map(p => (
                         <th
                           key={p.id}
-                          className="p-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide"
+                          className="p-3 text-left text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wide"
                         >
                           {p.name}
                         </th>
@@ -312,8 +396,8 @@ export const Shop: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="border-t border-slate-100">
-                      <td className="p-3 text-xs font-semibold text-slate-500">
+                    <tr className="border-t border-slate-100 dark:border-slate-800">
+                      <td className="p-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Price
                       </td>
                       {compareProducts.map(p => (
@@ -322,8 +406,8 @@ export const Shop: React.FC = () => {
                         </td>
                       ))}
                     </tr>
-                    <tr className="border-t border-slate-100">
-                      <td className="p-3 text-xs font-semibold text-slate-500">
+                    <tr className="border-t border-slate-100 dark:border-slate-800">
+                      <td className="p-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Frame shape
                       </td>
                       {compareProducts.map(p => (
@@ -332,8 +416,8 @@ export const Shop: React.FC = () => {
                         </td>
                       ))}
                     </tr>
-                    <tr className="border-t border-slate-100">
-                      <td className="p-3 text-xs font-semibold text-slate-500">
+                    <tr className="border-t border-slate-100 dark:border-slate-800">
+                      <td className="p-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Type
                       </td>
                       {compareProducts.map(p => (
@@ -342,8 +426,8 @@ export const Shop: React.FC = () => {
                         </td>
                       ))}
                     </tr>
-                    <tr className="border-t border-slate-100">
-                      <td className="p-3 text-xs font-semibold text-slate-500">
+                    <tr className="border-t border-slate-100 dark:border-slate-800">
+                      <td className="p-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
                         Rating
                       </td>
                       {compareProducts.map(p => (

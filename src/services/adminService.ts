@@ -54,6 +54,21 @@ export const getAdminUsers = async () => {
   }
 };
 
+export const updateUser = async (id: string, updates: Partial<User>) => {
+  // Mock implementation if backend endpoint missing
+  // const response = await api.put(`${endpoints.admin.users}/${id}`, updates);
+  // return response.data;
+  console.log(`Updating user ${id} with`, updates);
+  return { id, ...updates }; 
+};
+
+export const deleteUser = async (id: string) => {
+  // Mock implementation
+  // await api.delete(`${endpoints.admin.users}/${id}`);
+  console.log(`Deleting user ${id}`);
+  return true;
+};
+
 export const toggleUserStatus = async (id: string) => {
   // TODO: Implement user toggle logic in backend
   console.log("Toggle user status not yet implemented on backend for:", id);

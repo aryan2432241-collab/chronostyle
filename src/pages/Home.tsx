@@ -133,16 +133,16 @@ export const Home: React.FC = () => {
   return (
     <PageTransition className="w-full">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center bg-slate-50 overflow-hidden">
+      <section className="relative min-h-[90vh] flex items-center bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
         {/* Abstract Shapes */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
             <motion.div 
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.6 }}
               transition={{ duration: 2 }}
-              className="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-blue-100/50 rounded-full blur-3xl"
+              className="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl"
             ></motion.div>
-            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-white to-transparent"></div>
+            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col-reverse md:flex-row items-center gap-12">
@@ -153,27 +153,27 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center gap-2 bg-white px-4 py-1.5 rounded-full shadow-sm border border-slate-200 mb-8"
+              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-1.5 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-8"
             >
                 <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                <span className="text-xs font-bold text-slate-600 uppercase tracking-widest">Premium Eyewear</span>
+                <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Premium Eyewear</span>
             </motion.div>
             
             <motion.h1 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-5xl md:text-7xl font-extrabold text-slate-900 mb-6 leading-[1.1] font-heading"
+              className="text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-[1.1] font-heading"
             >
               Vision,<br />
-              <span className="text-brand-600">Refined.</span>
+              <span className="text-brand-600 dark:text-brand-400">Refined.</span>
             </motion.h1>
             
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg text-slate-600 mb-10 leading-relaxed max-w-lg font-light"
+              className="text-lg text-slate-600 dark:text-slate-300 mb-10 leading-relaxed max-w-lg font-light"
             >
               Experience the perfect blend of style and clarity. Precision-crafted lenses, premium Italian acetate frames, and honest Indian prices.
             </motion.p>
@@ -190,7 +190,7 @@ export const Home: React.FC = () => {
                 </Button>
               </Link>
               <Link to="/eye-test">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white hover:bg-slate-50">
+                <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white dark:bg-slate-800 dark:text-white dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700">
                   Take Vision Test
                 </Button>
               </Link>
@@ -200,12 +200,12 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="mt-12 flex items-center gap-4 text-sm text-slate-500 font-medium"
+              className="mt-12 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 font-medium"
             >
                 <div className="flex -space-x-3">
                     {[1,2,3].map(i => (
-                        <div key={i} className="w-10 h-10 rounded-full bg-slate-200 border-2 border-white flex items-center justify-center overflow-hidden shadow-sm">
-                           <User className="w-5 h-5 text-slate-400" />
+                        <div key={i} className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 border-2 border-white dark:border-slate-800 flex items-center justify-center overflow-hidden shadow-sm">
+                           <User className="w-5 h-5 text-slate-400 dark:text-slate-500" />
                         </div>
                     ))}
                 </div>
@@ -228,7 +228,7 @@ export const Home: React.FC = () => {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-                className="relative z-10 w-full max-w-md aspect-[3/4] bg-slate-200 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200"
+                className="relative z-10 w-full max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
              >
                  <img 
                     src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
@@ -241,7 +241,7 @@ export const Home: React.FC = () => {
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 1, duration: 0.5 }}
-                    className="absolute bottom-8 left-8 right-8 bg-white/10 backdrop-blur-xl border border-white/20 p-5 rounded-2xl shadow-xl"
+                    className="absolute bottom-8 left-8 right-8 bg-white/10 dark:bg-black/20 backdrop-blur-xl border border-white/20 dark:border-white/10 p-5 rounded-2xl shadow-xl"
                  >
                     <p className="text-sm font-medium text-white/90">"The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer."</p>
                     <div className="mt-3 flex items-center gap-2">
@@ -255,7 +255,7 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Value Props - Minimalist */}
-      <section className="py-24 bg-white">
+      <section className="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div 
             variants={staggerContainer}
@@ -269,12 +269,12 @@ export const Home: React.FC = () => {
               { icon: Zap, title: "Express Delivery", desc: "Priority shipping partners ensure your glasses arrive in 3-5 days." },
               { icon: Truck, title: "14-Day Returns", desc: "No questions asked. If it doesn't fit perfectly, send it back." }
             ].map((feature, i) => (
-              <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 transition-colors">
-                <div className="w-12 h-12 bg-slate-900 text-white rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20">
+              <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                <div className="w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20 dark:shadow-white/10">
                   <feature.icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2 font-heading">{feature.title}</h3>
-                <p className="text-slate-500 leading-relaxed">{feature.desc}</p>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading">{feature.title}</h3>
+                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">{feature.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -282,18 +282,18 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Featured Products */}
-      <section className="py-24 bg-slate-50 border-t border-slate-200">
+      <section className="py-24 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-end mb-12">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-2 font-heading">Trending Now</h2>
-              <p className="text-slate-500">Curated selections for the modern individual.</p>
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 font-heading">Trending Now</h2>
+              <p className="text-slate-500 dark:text-slate-400">Curated selections for the modern individual.</p>
             </div>
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={handleRefreshTrending}
-                className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-400 hover:text-slate-600"
+                className="hidden sm:inline-flex items-center gap-1 text-xs text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300"
               >
                 <RefreshCcw
                   className={`w-3 h-3 ${refreshingTrending ? 'animate-spin' : ''}`}
@@ -319,7 +319,7 @@ export const Home: React.FC = () => {
           >
             {loadingTrending ? (
               [...Array(3)].map((_, index) => (
-                <motion.div variants={staggerItem} key={index} className="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200 h-full flex flex-col">
+                <motion.div variants={staggerItem} key={index} className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 h-full flex flex-col">
                   <Skeleton className="aspect-[5/4] w-full" variant="rectangular" />
                   <div className="p-6 space-y-4">
                     <Skeleton className="h-5 w-3/4" />
@@ -331,9 +331,9 @@ export const Home: React.FC = () => {
             ) : trendingProducts.length === 0 ? (
               <motion.div
                 variants={staggerItem}
-                className="col-span-1 md:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-dashed border-slate-300 p-8 flex items-center justify-center text-center"
+                className="col-span-1 md:col-span-2 lg:col-span-3 bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-8 flex items-center justify-center text-center"
               >
-                <p className="text-slate-500 text-sm">
+                <p className="text-slate-500 dark:text-slate-400 text-sm">
                   No products available yet. Please check back soon.
                 </p>
               </motion.div>
@@ -341,27 +341,27 @@ export const Home: React.FC = () => {
               trendingProducts.map((product) => (
                 <motion.div variants={staggerItem} key={product.id}>
                   <Link to={`/product/${product.id}`} className="group block h-full">
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 h-full flex flex-col group-hover:-translate-y-1">
-                      <div className="aspect-[5/4] bg-slate-100 relative overflow-hidden">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 dark:border-slate-700 h-full flex flex-col group-hover:-translate-y-1">
+                      <div className="aspect-[5/4] bg-slate-100 dark:bg-slate-700 relative overflow-hidden">
                         <img 
                           src={product.image} 
                           alt={product.name}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         {product.price < 1300 && (
-                            <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-slate-900 text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
+                            <div className="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-slate-900 dark:text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
                                 Best Seller
                             </div>
                         )}
                       </div>
                       <div className="p-6 flex-1 flex flex-col">
                         <div className="flex justify-between items-start mb-2">
-                            <h3 className="text-lg font-bold text-slate-900 font-heading group-hover:text-brand-600 transition-colors">{product.name}</h3>
-                            <span className="text-lg font-bold text-slate-900">₹{product.price}</span>
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">{product.name}</h3>
+                            <span className="text-lg font-bold text-slate-900 dark:text-white">₹{product.price}</span>
                         </div>
-                        <p className="text-slate-400 text-xs mb-6 uppercase tracking-wider">{product.shape} · {product.category}</p>
+                        <p className="text-slate-400 dark:text-slate-500 text-xs mb-6 uppercase tracking-wider">{product.shape} · {product.category}</p>
                         
-                        <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-sm font-medium text-brand-600 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
+                        <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-sm font-medium text-brand-600 dark:text-brand-400 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
                           <span>View Details</span>
                           <ArrowRight className="w-4 h-4" />
                         </div>
@@ -376,20 +376,20 @@ export const Home: React.FC = () => {
       </section>
 
       {recentProducts.length > 0 && !loadingRecent && (
-        <section className="py-24 bg-white border-t border-slate-200">
+        <section className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-end mb-12">
               <div>
-                <h2 className="text-3xl font-bold text-slate-900 mb-2 font-heading">
+                <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 font-heading">
                   Recently viewed
                 </h2>
-                <p className="text-slate-500 text-sm">
+                <p className="text-slate-500 dark:text-slate-400 text-sm">
                   Pick up where you left off. Frames you recently explored.
                 </p>
               </div>
               <Link
                 to="/shop"
-                className="text-brand-600 font-bold text-sm hover:text-brand-800 flex items-center group transition-colors"
+                className="text-brand-600 dark:text-brand-400 font-bold text-sm hover:text-brand-800 dark:hover:text-brand-300 flex items-center group transition-colors"
               >
                 Continue shopping
                 <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
@@ -406,8 +406,8 @@ export const Home: React.FC = () => {
               {recentProducts.map(product => (
                 <motion.div variants={staggerItem} key={product.id}>
                   <Link to={`/product/${product.id}`} className="group block h-full">
-                    <div className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 h-full flex flex-col group-hover:-translate-y-1">
-                      <div className="aspect-[5/4] bg-slate-100 relative overflow-hidden">
+                    <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 dark:border-slate-700 h-full flex flex-col group-hover:-translate-y-1">
+                      <div className="aspect-[5/4] bg-slate-100 dark:bg-slate-700 relative overflow-hidden">
                         <img
                           src={product.image}
                           alt={product.name}
@@ -415,13 +415,13 @@ export const Home: React.FC = () => {
                         />
                       </div>
                       <div className="p-5 flex-1 flex flex-col">
-                        <h3 className="text-sm font-bold text-slate-900 font-heading mb-1 group-hover:text-brand-600 transition-colors">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                           {product.name}
                         </h3>
-                        <p className="text-[11px] text-slate-400 uppercase tracking-wider mb-4">
+                        <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-4">
                           {product.shape} · {product.category}
                         </p>
-                        <span className="mt-auto text-base font-bold text-slate-900">
+                        <span className="mt-auto text-base font-bold text-slate-900 dark:text-white">
                           ₹{product.price}
                         </span>
                       </div>
@@ -434,7 +434,7 @@ export const Home: React.FC = () => {
         </section>
       )}
 
-      <section className="py-24 bg-slate-900">
+      <section className="py-24 bg-slate-900 dark:bg-black transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div>
@@ -473,7 +473,7 @@ export const Home: React.FC = () => {
             ].map(post => (
               <article
                 key={post.id}
-                className="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 flex flex-col h-full"
+                className="bg-slate-800/60 dark:bg-slate-800/40 border border-slate-700 dark:border-slate-800 rounded-2xl p-6 flex flex-col h-full"
               >
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-sky-300 mb-2">
                   {post.tag}

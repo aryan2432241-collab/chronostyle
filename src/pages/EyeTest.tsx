@@ -221,18 +221,18 @@ export const EyeTest: React.FC = () => {
 
   // --- RENDER ---
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-blue-100 selection:text-blue-900">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 font-sans text-slate-900 dark:text-white selection:bg-blue-100 selection:text-blue-900 transition-colors duration-300">
       
       {/* CLINICAL HEADER */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 h-16">
+      <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 h-16 transition-colors duration-300">
         <div className="max-w-5xl mx-auto px-4 h-full flex items-center justify-between">
             <div className="flex items-center gap-3">
                 <div className="bg-blue-600 text-white p-1.5 rounded-md">
                     <Scan className="w-5 h-5" />
                 </div>
                 <div>
-                    <h1 className="text-sm font-bold text-slate-900 tracking-wide uppercase">OptiStyle Clinical</h1>
-                    <p className="text-[10px] text-slate-500 font-mono">DIGITAL VISION SCREENING V2.4</p>
+                    <h1 className="text-sm font-bold text-slate-900 dark:text-white tracking-wide uppercase">OptiStyle Clinical</h1>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">DIGITAL VISION SCREENING V2.4</p>
                 </div>
             </div>
             
@@ -260,16 +260,16 @@ export const EyeTest: React.FC = () => {
             {step === 'intro' && (
                 <ClinicalCard key="intro">
                     <div className="text-center space-y-6 max-w-lg mx-auto">
-                        <div className="w-20 h-20 mx-auto bg-blue-50 rounded-full flex items-center justify-center text-blue-600 mb-4 ring-1 ring-blue-100">
+                        <div className="w-20 h-20 mx-auto bg-blue-50 dark:bg-blue-900/20 rounded-full flex items-center justify-center text-blue-600 dark:text-blue-400 mb-4 ring-1 ring-blue-100 dark:ring-blue-800">
                             <Focus className="w-10 h-10" />
                         </div>
-                        <h2 className="text-3xl font-serif font-medium text-slate-900">Comprehensive Vision Analysis</h2>
-                        <p className="text-slate-600 leading-relaxed">
+                        <h2 className="text-3xl font-serif font-medium text-slate-900 dark:text-white">Comprehensive Vision Analysis</h2>
+                        <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                             You are about to begin a 10-minute digital eye examination inspired by clinical standards. 
                             We will assess your visual acuity, astigmatism, contrast sensitivity, and binocular function.
                         </p>
                         
-                        <div className="bg-amber-50 border border-amber-200 p-4 rounded-lg text-left text-sm text-amber-800 flex gap-3">
+                        <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 p-4 rounded-lg text-left text-sm text-amber-800 dark:text-amber-200 flex gap-3">
                             <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
                             <div>
                                 <strong className="font-bold block mb-1">Medical Disclaimer</strong>
@@ -277,11 +277,11 @@ export const EyeTest: React.FC = () => {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4 text-left bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <div className="grid grid-cols-2 gap-4 text-left bg-slate-50 dark:bg-slate-700/50 p-4 rounded-xl border border-slate-200 dark:border-slate-600">
                             <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-500 uppercase">Patient Name</label>
+                                <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Patient Name</label>
                                 <input 
-                                    className="w-full bg-white border border-slate-300 rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none disabled:bg-slate-100 disabled:text-slate-500"
+                                    className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none disabled:bg-slate-100 dark:disabled:bg-slate-700 disabled:text-slate-500 dark:disabled:text-slate-400 text-slate-900 dark:text-white"
                                     value={profile.name}
                                     onChange={e => updateProfile('name', e.target.value)}
                                     placeholder="Enter Name"
@@ -289,10 +289,10 @@ export const EyeTest: React.FC = () => {
                                 />
                             </div>
                             <div className="space-y-1">
-                                <label className="text-xs font-bold text-slate-500 uppercase">Age</label>
+                                <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Age</label>
                                 <input 
                                     type="number"
-                                    className="w-full bg-white border border-slate-300 rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none"
+                                    className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 outline-none text-slate-900 dark:text-white"
                                     value={profile.age}
                                     onChange={e => updateProfile('age', e.target.value)}
                                     placeholder="Years"
@@ -316,12 +316,12 @@ export const EyeTest: React.FC = () => {
             {step === 'calibration' && (
                 <ClinicalCard key="calib" title="System Calibration">
                     <div className="max-w-lg mx-auto space-y-8 text-center">
-                        <p className="text-slate-600">
+                        <p className="text-slate-600 dark:text-slate-300">
                             To ensure clinical accuracy, we must calibrate your screen size.
                             <br/>Place a standard credit card against the screen below.
                         </p>
                         
-                        <div className="flex justify-center py-4 bg-slate-100 rounded-xl border border-slate-200">
+                        <div className="flex justify-center py-4 bg-slate-100 dark:bg-slate-700 rounded-xl border border-slate-200 dark:border-slate-600">
                             <div 
                                 className="bg-slate-800 rounded-lg shadow-xl relative transition-all duration-100"
                                 style={{ height: '150px', width: `${250 + (sliderValue * 3)}px` }}
@@ -335,12 +335,12 @@ export const EyeTest: React.FC = () => {
                             <input 
                                 type="range" min="0" max="100" value={sliderValue} 
                                 onChange={(e) => setSliderValue(Number(e.target.value))} 
-                                className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" 
+                                className="w-full h-2 bg-slate-200 dark:bg-slate-600 rounded-lg appearance-none cursor-pointer accent-blue-600" 
                             />
                             <p className="text-xs text-slate-400">Slide to match width</p>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-4 text-left text-xs text-slate-500 border-t border-slate-100 pt-4">
+                        <div className="grid grid-cols-2 gap-4 text-left text-xs text-slate-500 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700 pt-4">
                             <div className="flex items-center gap-2">
                                 <Sun className="w-4 h-4" /> Ensure brightness is 100%
                             </div>
@@ -360,14 +360,14 @@ export const EyeTest: React.FC = () => {
             {step === 'dominance_intro' && (
                 <ClinicalCard key="dom_intro" title="Ocular Dominance">
                     <div className="max-w-lg mx-auto space-y-6 text-center">
-                        <div className="w-24 h-24 bg-slate-50 rounded-full mx-auto flex items-center justify-center">
-                            <Crosshair className="w-12 h-12 text-slate-400" />
+                        <div className="w-24 h-24 bg-slate-50 dark:bg-slate-700 rounded-full mx-auto flex items-center justify-center">
+                            <Crosshair className="w-12 h-12 text-slate-400 dark:text-slate-300" />
                         </div>
-                        <p className="text-slate-600 text-lg">
+                        <p className="text-slate-600 dark:text-slate-300 text-lg">
                             Just like you are left or right-handed, one of your eyes is dominant.
                             Identifying this helps us understand how your brain processes visual info.
                         </p>
-                        <ul className="text-left bg-blue-50 p-6 rounded-xl space-y-3 text-sm text-blue-900">
+                        <ul className="text-left bg-blue-50 dark:bg-blue-900/30 p-6 rounded-xl space-y-3 text-sm text-blue-900 dark:text-blue-100">
                             <li className="flex gap-2">
                                 <span className="font-bold">1.</span> Extend your arms fully in front of you.
                             </li>
@@ -387,7 +387,7 @@ export const EyeTest: React.FC = () => {
             {step === 'dominance_test' && (
                 <ClinicalCard key="dom_test" title="Target Alignment">
                     <div className="max-w-lg mx-auto space-y-12 text-center">
-                        <p className="text-slate-500 text-sm font-medium uppercase tracking-widest">
+                        <p className="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-widest">
                             Keep both eyes open. Center the target in your hand triangle.
                         </p>
                         
@@ -395,12 +395,12 @@ export const EyeTest: React.FC = () => {
                             <motion.div 
                                 animate={{ scale: [1, 1.1, 1] }}
                                 transition={{ repeat: Infinity, duration: 2 }}
-                                className="w-8 h-8 bg-red-500 rounded-full shadow-lg shadow-red-200"
+                                className="w-8 h-8 bg-red-500 rounded-full shadow-lg shadow-red-200 dark:shadow-red-900/50"
                             />
                         </div>
 
                         <div className="space-y-4">
-                            <p className="font-bold text-slate-900">Now, close your LEFT eye. Did the red dot move?</p>
+                            <p className="font-bold text-slate-900 dark:text-white">Now, close your LEFT eye. Did the red dot move?</p>
                             <div className="grid grid-cols-2 gap-4">
                                 <Button variant="outline" onClick={() => { updateProfile('dominance', 'left'); handleNext('acuity_intro'); }}>
                                     Yes, it moved / disappeared
@@ -431,9 +431,9 @@ export const EyeTest: React.FC = () => {
 
             {step === 'acuity_left' && ( 
                  <div className="space-y-6">
-                    <div className="bg-white p-8 rounded-2xl shadow-sm text-center">
-                        <h2 className="text-2xl font-serif font-bold mb-4">Switch Eyes</h2>
-                        <p className="text-slate-600 mb-6">Now cover your RIGHT eye and test your LEFT eye.</p>
+                    <div className="bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-sm text-center">
+                        <h2 className="text-2xl font-serif font-bold mb-4 text-slate-900 dark:text-white">Switch Eyes</h2>
+                        <p className="text-slate-600 dark:text-slate-300 mb-6">Now cover your RIGHT eye and test your LEFT eye.</p>
                         <Button onClick={() => setStep('acuity_left_test' as any)} size="lg">Ready</Button>
                     </div>
                  </div>
@@ -455,9 +455,9 @@ export const EyeTest: React.FC = () => {
             {step === 'astigmatism' && (
                 <ClinicalCard key="astig" title="Astigmatism Assessment">
                     <div className="max-w-lg mx-auto text-center space-y-8">
-                        <p className="text-slate-600">Look at the center of the dial with <strong>both eyes</strong>. Do any lines appear darker or sharper than others?</p>
+                        <p className="text-slate-600 dark:text-slate-300">Look at the center of the dial with <strong>both eyes</strong>. Do any lines appear darker or sharper than others?</p>
                         
-                        <div className="relative w-64 h-64 mx-auto border-4 border-slate-900 rounded-full bg-white shadow-xl flex items-center justify-center">
+                        <div className="relative w-64 h-64 mx-auto border-4 border-slate-900 dark:border-white rounded-full bg-white shadow-xl flex items-center justify-center">
                              {[...Array(12)].map((_, i) => (
                                 <div key={i} className="absolute w-full h-1 bg-transparent flex justify-between" style={{ transform: `rotate(${i * 15}deg)` }}>
                                     <div className="w-3 h-full bg-slate-900"></div>
@@ -484,7 +484,7 @@ export const EyeTest: React.FC = () => {
             {step === 'binocular' && (
                 <ClinicalCard key="bino" title="Binocular Fusion">
                     <div className="max-w-lg mx-auto text-center space-y-8">
-                        <p className="text-slate-600">
+                        <p className="text-slate-600 dark:text-slate-300">
                             Focus on the image below. Do you see <strong>one fused image</strong> or do the shapes drift apart?
                         </p>
                         
@@ -510,17 +510,17 @@ export const EyeTest: React.FC = () => {
             {step === 'near_vision' && (
                 <ClinicalCard key="near" title="Near Vision Accommodation">
                     <div className="max-w-lg mx-auto text-center space-y-8">
-                        <p className="text-slate-600">Hold your device at a comfortable reading distance (approx 40cm).</p>
+                        <p className="text-slate-600 dark:text-slate-300">Hold your device at a comfortable reading distance (approx 40cm).</p>
                         
-                        <div className="bg-white border border-slate-200 p-8 rounded-lg shadow-inner select-none space-y-6">
-                            <p className="text-lg text-slate-800">1. This line should be easy to read.</p>
-                            <p className="text-sm text-slate-600">2. This line is smaller, standard newsprint size.</p>
-                            <p className="text-xs text-slate-500">3. Can you read this fine print without squinting?</p>
-                            <p className="text-[10px] text-slate-400">4. This is micro-text for detailed near vision assessment.</p>
+                        <div className="bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 p-8 rounded-lg shadow-inner select-none space-y-6">
+                            <p className="text-lg text-slate-800 dark:text-white">1. This line should be easy to read.</p>
+                            <p className="text-sm text-slate-600 dark:text-slate-200">2. This line is smaller, standard newsprint size.</p>
+                            <p className="text-xs text-slate-500 dark:text-slate-300">3. Can you read this fine print without squinting?</p>
+                            <p className="text-[10px] text-slate-400 dark:text-slate-400">4. This is micro-text for detailed near vision assessment.</p>
                         </div>
 
                         <div className="space-y-3">
-                            <p className="font-bold">Which was the smallest line you could read comfortably?</p>
+                            <p className="font-bold text-slate-900 dark:text-white">Which was the smallest line you could read comfortably?</p>
                             <div className="flex gap-2 justify-center">
                                 <Button size="sm" variant="outline" onClick={() => { updateProfile('nearIssue', false); handleNext('digital_analysis'); }}>Line 4 (Excellent)</Button>
                                 <Button size="sm" variant="outline" onClick={() => { updateProfile('nearIssue', false); handleNext('digital_analysis'); }}>Line 3 (Good)</Button>
@@ -664,17 +664,17 @@ const ClinicalCard: React.FC<{ title?: string, children: React.ReactNode }> = ({
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -10 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-slate-100 overflow-hidden"
+        className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl shadow-slate-200/50 dark:shadow-slate-900/50 border border-slate-100 dark:border-slate-700 overflow-hidden"
     >
         {title && (
-            <div className="bg-slate-50 border-b border-slate-100 px-6 py-4 flex justify-between items-center">
-                <h3 className="font-bold text-slate-800 flex items-center gap-2">
+            <div className="bg-slate-50 dark:bg-slate-700 border-b border-slate-100 dark:border-slate-600 px-6 py-4 flex justify-between items-center">
+                <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
                     <Activity className="w-4 h-4 text-blue-600" /> {title}
                 </h3>
                 <div className="flex gap-1">
                     <div className="w-1.5 h-1.5 rounded-full bg-red-400 animate-pulse" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-slate-300" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-500" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-500" />
                 </div>
             </div>
         )}
@@ -687,12 +687,12 @@ const ClinicalCard: React.FC<{ title?: string, children: React.ReactNode }> = ({
 const PreTestInstruction: React.FC<{ eye: string, onNext: () => void }> = ({ eye, onNext }) => (
     <ClinicalCard title={`${eye} Eye Preparation`}>
         <div className="text-center space-y-8 max-w-md mx-auto">
-            <div className="w-32 h-32 mx-auto bg-slate-100 rounded-full flex items-center justify-center border-4 border-white shadow-inner">
-                <Eye className="w-16 h-16 text-slate-400" />
+            <div className="w-32 h-32 mx-auto bg-slate-100 dark:bg-slate-700 rounded-full flex items-center justify-center border-4 border-white dark:border-slate-600 shadow-inner">
+                <Eye className="w-16 h-16 text-slate-400 dark:text-slate-300" />
             </div>
             <div>
-                <h2 className="text-2xl font-bold text-slate-900 mb-2">Test Your {eye} Eye</h2>
-                <p className="text-slate-600">
+                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Test Your {eye} Eye</h2>
+                <p className="text-slate-600 dark:text-slate-300">
                     Please cover your <strong>{eye === 'Right' ? 'LEFT' : 'RIGHT'}</strong> eye completely.
                     <br/>Keep both eyes open, but block vision to one.
                 </p>
@@ -745,7 +745,7 @@ const AcuityTestBlock: React.FC<{ eye: string, onComplete: (score: number) => vo
                     transition={{ type: "spring", stiffness: 300, damping: 20 }}
                     style={{ rotate: direction }}
                 >
-                    <svg width={SIZES[level]} height={SIZES[level]} viewBox="0 0 100 100" fill="black">
+                    <svg width={SIZES[level]} height={SIZES[level]} viewBox="0 0 100 100" className="fill-black dark:fill-white">
                         <path d="M0 0h100v20H20v20h60v20H20v20h80v20H0z" />
                     </svg>
                 </motion.div>
@@ -756,7 +756,7 @@ const AcuityTestBlock: React.FC<{ eye: string, onComplete: (score: number) => vo
                 <Button variant="outline" className="h-16" onClick={() => handleInput(270)}><ArrowUp /></Button>
                 <div />
                 <Button variant="outline" className="h-16" onClick={() => handleInput(180)}><ArrowLeft /></Button>
-                <div className="flex items-center justify-center"><Grid3X3 className="text-slate-200" /></div>
+                <div className="flex items-center justify-center"><Grid3X3 className="text-slate-200 dark:text-slate-600" /></div>
                 <Button variant="outline" className="h-16" onClick={() => handleInput(0)}><ArrowRight /></Button>
                 <div />
                 <Button variant="outline" className="h-16" onClick={() => handleInput(90)}><ArrowDown /></Button>
@@ -770,15 +770,15 @@ const ContrastTestBlock: React.FC<{ onComplete: (score: number) => void }> = ({ 
     return (
         <ClinicalCard title="Contrast Sensitivity">
             <div className="text-center space-y-8">
-                <p className="text-slate-600">Select the circle containing the faint letter.</p>
+                <p className="text-slate-600 dark:text-slate-300">Select the circle containing the faint letter.</p>
                 <div className="flex justify-center gap-6">
                     {[0.05, 0.02, 0.01].map((opacity, i) => (
                         <button 
                             key={i}
                             onClick={() => onComplete(1 - (i * 0.2))} 
-                            className="w-24 h-24 rounded-full bg-slate-50 border hover:border-blue-500 flex items-center justify-center transition-all"
+                            className="w-24 h-24 rounded-full bg-slate-50 dark:bg-slate-700 border dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-500 flex items-center justify-center transition-all"
                         >
-                            <span style={{ opacity }} className="text-4xl font-bold font-sans">C</span>
+                            <span style={{ opacity }} className="text-4xl font-bold font-sans dark:text-white">C</span>
                         </button>
                     ))}
                 </div>
@@ -800,32 +800,32 @@ const DigitalAnalysis: React.FC<{ onComplete: (hours: number, symptoms: string[]
         <ClinicalCard title="Digital Strain Analysis">
             <div className="max-w-lg mx-auto space-y-8">
                 <div className="text-center">
-                    <Monitor className="w-10 h-10 text-slate-400 mx-auto mb-2" />
-                    <h3 className="text-lg font-bold text-slate-900">Daily Screen Time</h3>
-                    <p className="text-sm text-slate-500">How many hours do you spend on devices?</p>
+                    <Monitor className="w-10 h-10 text-slate-400 dark:text-slate-500 mx-auto mb-2" />
+                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">Daily Screen Time</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">How many hours do you spend on devices?</p>
                     <div className="mt-6 flex items-center gap-4">
-                        <span className="text-sm font-bold text-slate-400">0h</span>
+                        <span className="text-sm font-bold text-slate-400 dark:text-slate-500">0h</span>
                         <input 
                             type="range" min="0" max="16" value={hours} 
                             onChange={(e) => setHours(Number(e.target.value))}
-                            className="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600"
+                            className="flex-1 h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600"
                         />
-                        <span className="text-xl font-bold text-blue-600 min-w-[3ch]">{hours}h</span>
+                        <span className="text-xl font-bold text-blue-600 dark:text-blue-400 min-w-[3ch]">{hours}h</span>
                     </div>
                 </div>
 
                 <div className="space-y-3">
-                    <p className="text-sm font-bold text-slate-700 uppercase">Do you experience any of these?</p>
+                    <p className="text-sm font-bold text-slate-700 dark:text-slate-300 uppercase">Do you experience any of these?</p>
                     {['Headaches', 'Dry or watery eyes', 'Neck/Shoulder pain', 'Blurred vision at end of day', 'Light sensitivity'].map(sym => (
                         <button 
                             key={sym}
                             onClick={() => toggle(sym)}
                             className={`p-4 rounded-lg text-left border w-full transition-all flex justify-between items-center ${
-                                selected.includes(sym) ? 'border-blue-600 bg-blue-50 text-blue-900 font-medium' : 'border-slate-200 hover:bg-slate-50'
+                                selected.includes(sym) ? 'border-blue-600 bg-blue-50 dark:bg-blue-900/40 text-blue-900 dark:text-blue-200 font-medium' : 'border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 dark:text-slate-300'
                             }`}
                         >
                             {sym}
-                            {selected.includes(sym) && <CheckCircle className="w-5 h-5 text-blue-600" />}
+                            {selected.includes(sym) && <CheckCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />}
                         </button>
                     ))}
                 </div>
@@ -869,17 +869,17 @@ const StrainEducation: React.FC<{ onNext: () => void }> = ({ onNext }) => (
             </div>
             
             <div className="text-left space-y-4">
-                <h4 className="font-bold text-slate-900">Other Healthy Habits:</h4>
+                <h4 className="font-bold text-slate-900 dark:text-white">Other Healthy Habits:</h4>
                 <ul className="space-y-3">
-                    <li className="flex gap-3 text-sm text-slate-600">
+                    <li className="flex gap-3 text-sm text-slate-600 dark:text-slate-300">
                         <CheckCircle className="w-5 h-5 text-green-500 shrink-0" />
                         <span>Blink more often to keep eyes moist.</span>
                     </li>
-                    <li className="flex gap-3 text-sm text-slate-600">
+                    <li className="flex gap-3 text-sm text-slate-600 dark:text-slate-300">
                         <CheckCircle className="w-5 h-5 text-green-500 shrink-0" />
                         <span>Adjust screen brightness to match room lighting.</span>
                     </li>
-                    <li className="flex gap-3 text-sm text-slate-600">
+                    <li className="flex gap-3 text-sm text-slate-600 dark:text-slate-300">
                         <CheckCircle className="w-5 h-5 text-green-500 shrink-0" />
                         <span>Position screen slightly below eye level.</span>
                     </li>
@@ -894,41 +894,41 @@ const StrainEducation: React.FC<{ onNext: () => void }> = ({ onNext }) => (
 );
 
 const VisionGlossary: React.FC = () => (
-    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
-        <div className="bg-slate-50 px-6 py-4 border-b border-slate-100 flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-slate-500" />
-            <h3 className="font-bold text-slate-800">Understanding Your Results</h3>
+    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+        <div className="bg-slate-50 dark:bg-slate-700/50 px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-slate-500 dark:text-slate-400" />
+            <h3 className="font-bold text-slate-800 dark:text-white">Understanding Your Results</h3>
         </div>
         <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
             <div>
-                <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-blue-500"></span> Visual Acuity (20/20)
                 </h4>
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                     This measures how sharp your vision is. "20/20" is normal. "20/40" means you must be 20 feet away to see what a normal person sees at 40 feet.
                 </p>
             </div>
             <div>
-                <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-red-500"></span> Astigmatism
                 </h4>
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                     Caused by an irregularly shaped cornea (like a football). It causes blurry vision at all distances and can lead to eye strain.
                 </p>
             </div>
             <div>
-                <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-purple-500"></span> Contrast Sensitivity
                 </h4>
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                     The ability to distinguish objects from their background. Low contrast sensitivity makes driving at night difficult.
                 </p>
             </div>
             <div>
-                <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1 flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-orange-500"></span> Binocular Fusion
                 </h4>
-                <p className="text-slate-600 leading-relaxed">
+                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
                     How well your two eyes work together. Poor fusion can result in double vision, headaches, and depth perception issues.
                 </p>
             </div>
@@ -937,21 +937,21 @@ const VisionGlossary: React.FC = () => (
 );
 
 const ResultMetricCard: React.FC<{ title: string, score: number, detail: string }> = ({ title, score, detail }) => (
-    <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm relative group">
+    <div className="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm relative group">
         <div className="flex justify-between items-start mb-4">
-            <h4 className="font-bold text-slate-900">{title}</h4>
-            <div className={`px-2 py-1 rounded text-xs font-bold ${score > 0.8 ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}`}>
+            <h4 className="font-bold text-slate-900 dark:text-white">{title}</h4>
+            <div className={`px-2 py-1 rounded text-xs font-bold ${score > 0.8 ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300' : 'bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300'}`}>
                 {Math.round(score * 100)}/100
             </div>
         </div>
-        <div className="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-2">
+        <div className="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden mb-2">
             <div className="h-full bg-blue-600 rounded-full" style={{ width: `${score * 100}%` }} />
         </div>
-        <p className="text-xs text-slate-500 font-mono">{detail}</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">{detail}</p>
         
         {/* Tooltip hint */}
         <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-            <HelpCircle className="w-4 h-4 text-slate-300" />
+            <HelpCircle className="w-4 h-4 text-slate-300 dark:text-slate-500" />
         </div>
     </div>
 );

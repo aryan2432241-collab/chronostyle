@@ -89,7 +89,7 @@ export const AdminProducts: React.FC = () => {
         <div className="relative w-full sm:w-96">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
           <input 
-            className="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none text-sm"
+            className="w-full pl-10 pr-4 py-2 border border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500/50 outline-none text-sm bg-slate-800 text-slate-200 placeholder-slate-500 transition-all focus:border-brand-500"
             placeholder="Search products..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
@@ -100,40 +100,40 @@ export const AdminProducts: React.FC = () => {
         </Button>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-hidden">
         <table className="w-full text-left text-sm">
-           <thead className="bg-slate-50 border-b border-slate-100 text-slate-500">
+           <thead className="bg-slate-950/50 border-b border-slate-800 text-slate-400">
               <tr>
-                 <th className="p-4 w-12 text-center">#</th>
-                 <th className="p-4">Product</th>
-                 <th className="p-4">Category</th>
-                 <th className="p-4">Price</th>
-                 <th className="p-4">Shape</th>
-                 <th className="p-4 text-right">Actions</th>
+                 <th className="p-4 w-12 text-center font-medium">#</th>
+                 <th className="p-4 font-medium">Product Details</th>
+                 <th className="p-4 font-medium">Category</th>
+                 <th className="p-4 font-medium">Price</th>
+                 <th className="p-4 font-medium">Shape</th>
+                 <th className="p-4 text-right font-medium">Actions</th>
               </tr>
            </thead>
-           <tbody className="divide-y divide-slate-100">
+           <tbody className="divide-y divide-slate-800">
               {loading ? (
-                 <tr><td colSpan={6} className="p-8 text-center text-slate-400">Loading inventory...</td></tr>
+                 <tr><td colSpan={6} className="p-8 text-center text-slate-500">Loading products...</td></tr>
               ) : filteredProducts.length === 0 ? (
-                 <tr><td colSpan={6} className="p-8 text-center text-slate-400">No products found.</td></tr>
+                 <tr><td colSpan={6} className="p-8 text-center text-slate-500">No products found.</td></tr>
               ) : (
                  filteredProducts.map((p, index) => (
-                    <tr key={p.id} className="hover:bg-slate-50 group">
-                       <td className="p-4 text-center text-slate-500 text-xs font-mono">
+                    <tr key={p.id} className="hover:bg-slate-800/50 group transition-colors">
+                       <td className="p-4 text-center text-slate-500 text-xs">
                           {index + 1}
                        </td>
                        <td className="p-4 flex items-center gap-3">
-                          <img src={(p.images && p.images[0]) || p.image} className="w-10 h-10 rounded-md object-cover bg-slate-100" alt="" />
-                          <span className="font-bold text-slate-900">{p.name}</span>
+                          <img src={(p.images && p.images[0]) || p.image} className="w-10 h-10 rounded object-cover bg-slate-800 border border-slate-700" alt="" />
+                          <span className="font-medium text-slate-200">{p.name}</span>
                        </td>
-                       <td className="p-4 capitalize text-slate-600">{p.category}</td>
-                       <td className="p-4 font-medium text-slate-900">₹{p.price}</td>
-                       <td className="p-4 capitalize text-slate-600">{p.shape}</td>
+                       <td className="p-4 capitalize text-slate-400 text-xs">{p.category}</td>
+                       <td className="p-4 font-semibold text-slate-200">₹{p.price}</td>
+                       <td className="p-4 capitalize text-slate-400 text-xs">{p.shape}</td>
                        <td className="p-4 text-right">
                           <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                             <button onClick={() => handleOpenModal(p)} className="p-1 text-blue-600 hover:bg-blue-50 rounded"><Edit2 className="w-4 h-4" /></button>
-                             <button onClick={() => handleDelete(p.id)} className="p-1 text-red-600 hover:bg-red-50 rounded"><Trash2 className="w-4 h-4" /></button>
+                             <button onClick={() => handleOpenModal(p)} className="p-1.5 text-blue-400 hover:bg-blue-900/20 rounded-md transition-all"><Edit2 className="w-4 h-4" /></button>
+                             <button onClick={() => handleDelete(p.id)} className="p-1.5 text-red-400 hover:bg-red-900/20 rounded-md transition-all"><Trash2 className="w-4 h-4" /></button>
                           </div>
                        </td>
                     </tr>
@@ -146,24 +146,24 @@ export const AdminProducts: React.FC = () => {
       {/* Add/Edit Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-           <div className="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
-              <div className="p-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
-                 <h3 className="font-bold text-lg">{editingProduct ? 'Edit Product' : 'New Product'}</h3>
-                 <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-700"><X className="w-5 h-5" /></button>
+           <div className="bg-slate-900 rounded-xl shadow-xl border border-slate-800 w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh]">
+              <div className="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-950/30">
+                 <h3 className="font-semibold text-lg text-slate-100">{editingProduct ? 'Edit Product' : 'Add New Product'}</h3>
+                 <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-white transition-colors"><X className="w-5 h-5" /></button>
               </div>
               <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4">
                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Product Name</label>
-                    <input required className="w-full p-2 border rounded-md" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                    <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Product Name</label>
+                    <input required className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all placeholder-slate-500" placeholder="e.g. Classic Aviator" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                  </div>
                  <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Price (₹)</label>
-                        <input type="number" required className="w-full p-2 border rounded-md" value={formData.price} onChange={e => setFormData({...formData, price: Number(e.target.value)})} />
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Price (₹)</label>
+                        <input type="number" required className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.price} onChange={e => setFormData({...formData, price: Number(e.target.value)})} />
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Shape</label>
-                        <select className="w-full p-2 border rounded-md" value={formData.shape} onChange={e => setFormData({...formData, shape: e.target.value as any})}>
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Shape</label>
+                        <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.shape} onChange={e => setFormData({...formData, shape: e.target.value as any})}>
                             <option value="rectangle">Rectangle</option>
                             <option value="round">Round</option>
                             <option value="square">Square</option>
@@ -174,8 +174,8 @@ export const AdminProducts: React.FC = () => {
                  </div>
                  <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Category</label>
-                        <select className="w-full p-2 border rounded-md" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value as any})}>
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Category</label>
+                        <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.category} onChange={e => setFormData({...formData, category: e.target.value as any})}>
                             <option value="men">Men</option>
                             <option value="women">Women</option>
                             <option value="unisex">Unisex</option>
@@ -183,31 +183,32 @@ export const AdminProducts: React.FC = () => {
                         </select>
                     </div>
                     <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Type</label>
-                        <select className="w-full p-2 border rounded-md" value={formData.type} onChange={e => setFormData({...formData, type: e.target.value as any})}>
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Type</label>
+                        <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.type} onChange={e => setFormData({...formData, type: e.target.value as any})}>
                             <option value="eyeglasses">Eyeglasses</option>
                             <option value="sunglasses">Sunglasses</option>
                         </select>
                     </div>
                  </div>
                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Primary Image URL</label>
+                    <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Primary Image URL</label>
                     <div className="flex gap-2">
                         <input
                           required
-                          className="w-full p-2 border rounded-md"
+                          className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all placeholder-slate-500"
+                          placeholder="https://..."
                           value={formData.image || ''}
                           onChange={e => setFormData({...formData, image: e.target.value})}
                         />
-                        <div className="w-10 h-10 bg-slate-100 rounded border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
-                           {formData.image ? <img src={formData.image} className="w-full h-full object-cover" /> : <ImageIcon className="w-5 h-5 text-slate-400" />}
+                        <div className="w-11 h-11 bg-slate-800 rounded-lg border border-slate-700 flex items-center justify-center shrink-0 overflow-hidden">
+                           {formData.image ? <img src={formData.image} className="w-full h-full object-cover" /> : <ImageIcon className="w-5 h-5 text-slate-500" />}
                         </div>
                     </div>
                  </div>
                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Gallery Image URLs</label>
+                    <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Gallery Image URLs</label>
                     <textarea
-                      className="w-full p-2 border rounded-md h-20 text-xs"
+                      className="w-full p-2.5 border border-slate-700 rounded-lg h-20 text-xs bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all placeholder-slate-500"
                       value={(formData.images || []).join('\n')}
                       onChange={e =>
                         setFormData({
@@ -222,8 +223,8 @@ export const AdminProducts: React.FC = () => {
                     />
                  </div>
                  <div>
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Description</label>
-                    <textarea required className="w-full p-2 border rounded-md h-24 text-sm" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} />
+                    <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Description</label>
+                    <textarea required className="w-full p-2.5 border border-slate-700 rounded-lg h-24 text-sm bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all placeholder-slate-500" value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})} />
                  </div>
                  
                  <div className="pt-4">

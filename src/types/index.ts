@@ -114,3 +114,11 @@ export interface Review {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface SystemSettings {
+  maintenanceMode: boolean;
+  allowCheckout: boolean;
+  aiEnabled: boolean;
+  gstEnabled: boolean;
+  bannerMessage: string;
+}

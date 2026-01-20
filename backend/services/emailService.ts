@@ -527,6 +527,65 @@ export const sendOrderEmails = async (order: Order) => {
   await sendMail(mailOptions);
 };
 
+export const sendDeliveryEmail = async (order: Order) => {
+  if (!order.user.email) return;
+
+  const textColor = '#0f172a';
+  const mutedText = '#64748b';
+  const accentColor = '#2563EB';
+  const successColor = '#22c55e';
+
+  const safeName = order.user.name && order.user.name.trim().length > 0 ? order.user.name.trim() : 'there';
+
+  const html = `
+    <div style="background:#f8fafc;padding:24px 0;">
+      <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:8px;border:1px solid #e2e8f0;font-family:Arial,Helvetica,sans-serif;color:${textColor};">
+        <div style="padding:18px 20px;border-bottom:2px solid ${accentColor};display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:22px;font-weight:bold;letter-spacing:0.03em;">OptiStyle</div>
+          <div style="font-size:11px;color:${mutedText};text-align:right;line-height:1.4;">
+            <div>Order Delivered</div>
+            <div>${new Date().toLocaleString('en-IN')}</div>
+          </div>
+        </div>
+
+        <div style="padding:20px 22px 10px 22px;font-size:14px;line-height:1.7;">
+          <p style="margin:0 0 10px 0;">Hi <strong>${safeName}</strong>,</p>
+          <p style="margin:0 0 10px 0;color:${textColor};">
+            Great news! Your order <strong>#${order.id}</strong> has been successfully delivered.
+          </p>
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;color:${successColor};padding:12px;border-radius:6px;margin-bottom:16px;text-align:center;font-weight:bold;">
+             Item(s) Delivered
+          </div>
+          <p style="margin:0 0 10px 0;color:${mutedText};">
+            We hope you love your new eyewear! Thank you for choosing OptiStyle.
+          </p>
+          <p style="margin:0 0 10px 0;color:${mutedText};">
+            If you have any feedback or need assistance, feel free to reply to this email or contact our support.
+          </p>
+        </div>
+
+        <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
+          <div>
+            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
+            Customer Hotline: +91-80053 43226
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:bold;color:${textColor};margin-bottom:4px;">OptiStyle</div>
+            <div>Eyewear • Eye Care • Everyday Comfort</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  await sendMail({
+    from: `"OptiStyle" <${ENV.EMAIL.SENDER || 'optistyle.india@gmail.com'}>`,
+    to: order.user.email,
+    subject: `Order Delivered - #${order.id}`,
+    html
+  });
+};
+
 export const sendWelcomeEmail = async (name: string, email: string) => {
   if (!email) return;
 

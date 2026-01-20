@@ -26,7 +26,7 @@ export const Logo: React.FC<LogoProps> = ({
   }[size];
 
   const textColorClass = {
-    dark: 'text-slate-900',
+    dark: 'text-slate-900 dark:text-white',
     light: 'text-white',
     brand: 'text-brand-600'
   }[color];

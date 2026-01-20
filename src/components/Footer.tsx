@@ -21,14 +21,14 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-white text-slate-800 border-t border-slate-100 font-sans pt-16 pb-8">
+    <footer className="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-200 border-t border-slate-100 dark:border-slate-800 font-sans pt-16 pb-8 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           
           {/* 1. Brand & Trust - SINGLE LOGO SOURCE */}
           <div className="space-y-6">
             <Logo variant="full" size="lg" />
-            <p className="text-sm text-slate-500 leading-relaxed max-w-xs">
+            <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
               India's favorite online optical store. We provide high-quality eyewear at honest prices, delivered directly to your doorstep.
             </p>
             <div className="flex gap-4">
@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
 
           {/* 2. Quick Links */}
           <div>
-            <h4 className="font-bold text-slate-900 mb-6 uppercase tracking-wider text-xs">Shop</h4>
+            <h4 className="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-xs">Shop</h4>
             <ul className="space-y-4 text-sm">
               <li><FooterLink to="/shop">All Eyeglasses</FooterLink></li>
               <li><FooterLink to="/shop?category=sunglasses">Sunglasses</FooterLink></li>
@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
 
           {/* 3. Customer Service */}
           <div>
-            <h4 className="font-bold text-slate-900 mb-6 uppercase tracking-wider text-xs">Support</h4>
+            <h4 className="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-xs">Support</h4>
             <ul className="space-y-4 text-sm">
               <li><FooterLink to="/orders">Track Order</FooterLink></li>
               <li><FooterLink to="/contact">Contact & Feedback</FooterLink></li>
@@ -65,12 +65,12 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
 
           {/* 4. Contact Us */}
           <div className="space-y-6">
-            <h4 className="font-bold text-slate-900 mb-6 uppercase tracking-wider text-xs">Contact</h4>
+            <h4 className="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-xs">Contact</h4>
             
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-brand-600 mt-0.5 shrink-0" />
-                <p className="text-sm text-slate-500">
+                <p className="text-sm text-slate-500 dark:text-slate-400">
                   Eye Care Optical, Near Gahoi Vatika, Peetambra Road,<br/>
                   Gahoi Colony, Datia-475661, Madhya Pradesh
                 </p>
@@ -78,19 +78,19 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
 
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-brand-600 shrink-0" />
-                <p className="text-sm font-bold text-slate-800">+91 80053 43226</p>
+                <p className="text-sm font-bold text-slate-800 dark:text-slate-200">+91 80053 43226</p>
               </div>
 
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-brand-600 shrink-0" />
-                <p className="text-sm text-slate-600">optistyle.india@gmail.com
+                <p className="text-sm text-slate-600 dark:text-slate-400">optistyle.india@gmail.com
 </p>
               </div>
             </div>
             
             <Link 
               to="/contact"
-              className="inline-flex items-center gap-2 bg-slate-50 text-slate-700 px-5 py-2.5 rounded-full border border-slate-200 hover:bg-brand-50 hover:text-brand-700 hover:border-brand-200 transition-all text-xs font-bold"
+              className="inline-flex items-center gap-2 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-5 py-2.5 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-brand-50 dark:hover:bg-slate-700 hover:text-brand-700 hover:border-brand-200 transition-all text-xs font-bold"
             >
               <MessageCircle className="w-4 h-4" /> Live Chat
             </Link>
@@ -99,15 +99,15 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
         </div>
 
         {/* Footer Bottom */}
-        <div className="mt-16 pt-8 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-xs text-slate-400">
+        <div className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-xs text-slate-400 dark:text-slate-500">
             © {currentYear} OptiStyle India Pvt Ltd. All rights reserved.
           </p>
           
           <div className="flex items-center gap-4">
-             <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-full">
+             <div className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-full">
                 <ShieldCheck className="w-3 h-3 text-green-600" />
-                <span className="text-[10px] font-semibold text-slate-600 uppercase tracking-wide">100% Secure Payments</span>
+                <span className="text-[10px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wide">100% Secure Payments</span>
              </div>
              <img src="https://cdn-icons-png.flaticon.com/512/196/196566.png" alt="UPI" className="h-5 opacity-60 grayscale hover:grayscale-0 transition-all" />
              <img src="https://cdn-icons-png.flaticon.com/512/196/196578.png" alt="Visa" className="h-5 opacity-60 grayscale hover:grayscale-0 transition-all" />
@@ -123,14 +123,14 @@ const SocialIcon: React.FC<{ icon: any; href?: string }> = ({ icon: Icon, href =
     href={href}
     target="_blank"
     rel="noreferrer"
-    className="p-2.5 bg-slate-50 rounded-full hover:bg-brand-600 hover:text-white transition-all text-slate-400 group"
+    className="p-2.5 bg-slate-50 dark:bg-slate-800 rounded-full hover:bg-brand-600 dark:hover:bg-brand-600 hover:text-white transition-all text-slate-400 dark:text-slate-500 group"
   >
     <Icon className="w-5 h-5 transition-transform group-hover:scale-110" />
   </a>
 );
 
 const FooterLink: React.FC<{ to: string; children: React.ReactNode }> = ({ to, children }) => (
-  <Link to={to} className="text-slate-500 hover:text-brand-600 hover:translate-x-1 transition-all inline-block">
+  <Link to={to} className="text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-500 hover:translate-x-1 transition-all inline-block">
     {children}
   </Link>
 );

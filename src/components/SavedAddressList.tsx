@@ -40,15 +40,15 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
         }
     };
 
-    if (loading) return <div className="p-4 text-center text-slate-500"><Loader className="w-5 h-5 animate-spin mx-auto" /> Loading addresses...</div>;
+    if (loading) return <div className="p-4 text-center text-slate-500 dark:text-slate-400"><Loader className="w-5 h-5 animate-spin mx-auto" /> Loading addresses...</div>;
 
     if (addresses.length === 0) return null;
 
     return (
         <div className="space-y-3 mb-6 animate-in fade-in slide-in-from-top-2">
-            <h3 className="font-bold text-slate-700 text-sm uppercase tracking-wide flex items-center justify-between">
+            <h3 className="font-bold text-slate-700 dark:text-slate-300 text-sm uppercase tracking-wide flex items-center justify-between">
                 Saved Addresses
-                <button onClick={onAddNew} className="text-brand-600 text-xs flex items-center gap-1 hover:underline lowercase font-medium normal-case">
+                <button onClick={onAddNew} className="text-brand-600 dark:text-brand-400 text-xs flex items-center gap-1 hover:underline lowercase font-medium normal-case">
                     <Plus className="w-3 h-3" /> Add new
                 </button>
             </h3>
@@ -60,27 +60,27 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                         onClick={() => onSelect(addr)}
                         className={`p-4 rounded-xl border-2 cursor-pointer transition-all relative group ${
                             selectedId === addr.id 
-                            ? 'border-brand-600 bg-brand-50 shadow-sm' 
-                            : 'border-slate-200 hover:border-brand-200 bg-white'
+                            ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm' 
+                            : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
                         }`}
                     >
                         <div className="flex items-start gap-3">
-                            <MapPin className={`w-5 h-5 mt-0.5 ${selectedId === addr.id ? 'text-brand-600' : 'text-slate-400'}`} />
+                            <MapPin className={`w-5 h-5 mt-0.5 ${selectedId === addr.id ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-500'}`} />
                             <div className="flex-1">
                                 <div className="flex items-center gap-2 mb-1">
-                                    <span className="font-bold text-slate-900">{addr.name}</span>
-                                    {addr.isDefault && <span className="bg-brand-100 text-brand-700 text-[10px] px-2 py-0.5 rounded-full font-bold">DEFAULT</span>}
+                                    <span className="font-bold text-slate-900 dark:text-white">{addr.name}</span>
+                                    {addr.isDefault && <span className="bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-[10px] px-2 py-0.5 rounded-full font-bold">DEFAULT</span>}
                                 </div>
-                                <p className="text-sm text-slate-600 leading-snug">{addr.street}</p>
-                                <p className="text-sm text-slate-600">{addr.city}, {addr.state} - {addr.zip}</p>
-                                <p className="text-xs text-slate-500 mt-1">Phone: {addr.phone}</p>
+                                <p className="text-sm text-slate-600 dark:text-slate-300 leading-snug">{addr.street}</p>
+                                <p className="text-sm text-slate-600 dark:text-slate-300">{addr.city}, {addr.state} - {addr.zip}</p>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Phone: {addr.phone}</p>
                             </div>
-                            {selectedId === addr.id && <CheckCircle className="w-5 h-5 text-brand-600" />}
+                            {selectedId === addr.id && <CheckCircle className="w-5 h-5 text-brand-600 dark:text-brand-400" />}
                         </div>
 
                         <button 
                             onClick={(e) => handleDelete(e, addr.id)}
-                            className="absolute top-2 right-2 p-1.5 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
+                            className="absolute top-2 right-2 p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
                         >
                             <Trash2 className="w-4 h-4" />
                         </button>
@@ -89,9 +89,9 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
             </div>
             
             <div className="flex items-center gap-2 my-4">
-                <div className="h-px bg-slate-200 flex-1"></div>
-                <span className="text-xs text-slate-400 font-medium">OR</span>
-                <div className="h-px bg-slate-200 flex-1"></div>
+                <div className="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
+                <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">OR</span>
+                <div className="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
             </div>
         </div>
     );

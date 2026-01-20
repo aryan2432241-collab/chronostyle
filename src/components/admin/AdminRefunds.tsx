@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { getAdminRefundRequests, processAdminRefund } from '../../services/api';
 import { Order } from '../../types';
-import { CheckCircle, XCircle, AlertTriangle, RefreshCw } from 'lucide-react';
+import { CheckCircle, XCircle, AlertTriangle, RefreshCw, CreditCard, Banknote } from 'lucide-react';
 import { Button } from '../Button';
 
 export const AdminRefunds: React.FC = () => {
@@ -31,59 +31,64 @@ export const AdminRefunds: React.FC = () => {
 
   return (
     <div className="space-y-6">
-       <div className="bg-amber-50 rounded-xl shadow-sm border border-amber-200 p-6 flex items-center gap-4">
-         <div className="p-3 bg-amber-100 rounded-full text-amber-600">
+       <div className="bg-amber-950/20 rounded-xl shadow-sm border border-amber-900/50 p-6 flex items-center gap-4">
+         <div className="p-3 bg-amber-900/40 rounded-full text-amber-400">
             <AlertTriangle className="w-6 h-6" />
          </div>
          <div>
-            <h3 className="font-bold text-amber-900">Refund Requests</h3>
-            <p className="text-sm text-amber-700">Approving a refund will instantly trigger the payment reversal.</p>
+            <h3 className="font-bold text-amber-400">Refund Requests</h3>
+            <p className="text-sm text-amber-300/80">Approving a refund will instantly trigger the payment reversal process.</p>
          </div>
-         <Button variant="outline" size="sm" onClick={fetchRefunds} className="ml-auto bg-white border-amber-200 text-amber-800">
+         <Button variant="outline" size="sm" onClick={fetchRefunds} className="ml-auto bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white">
             <RefreshCw className="w-4 h-4 mr-2" /> Refresh
          </Button>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-hidden">
         <table className="w-full text-left text-sm">
-           <thead className="bg-slate-50 border-b border-slate-100 text-slate-500">
+           <thead className="bg-slate-950/50 border-b border-slate-800 text-slate-400">
               <tr>
-                 <th className="p-4">Order ID</th>
-                 <th className="p-4">Amount</th>
-                 <th className="p-4">Method</th>
-                 <th className="p-4">Status</th>
-                 <th className="p-4 text-right">Actions</th>
+                 <th className="p-4 font-medium">Order ID</th>
+                 <th className="p-4 font-medium">Amount</th>
+                 <th className="p-4 font-medium">Method</th>
+                 <th className="p-4 font-medium">Status</th>
+                 <th className="p-4 text-right font-medium">Actions</th>
               </tr>
            </thead>
-           <tbody className="divide-y divide-slate-100">
+           <tbody className="divide-y divide-slate-800">
               {loading ? (
-                   <tr><td colSpan={5} className="p-8 text-center text-slate-400">Loading...</td></tr>
+                   <tr><td colSpan={5} className="p-8 text-center text-slate-500">Loading requests...</td></tr>
               ) : refunds.length === 0 ? (
-                 <tr><td colSpan={5} className="p-8 text-center text-slate-400">No pending refund requests.</td></tr>
+                 <tr><td colSpan={5} className="p-8 text-center text-slate-500">No pending refund requests.</td></tr>
               ) : (
                  refunds.map(order => (
-                    <tr key={order.id} className="hover:bg-slate-50">
+                    <tr key={order.id} className="hover:bg-slate-800/50 group transition-colors">
                        <td className="p-4">
-                           <p className="font-bold text-slate-900">{order.id}</p>
-                           <p className="text-xs text-slate-500">{new Date(order.date).toLocaleDateString()}</p>
+                           <p className="font-mono text-slate-200">{order.id}</p>
+                           <p className="text-xs text-slate-500 mt-1">{new Date(order.date).toLocaleDateString()}</p>
                        </td>
-                       <td className="p-4 font-bold text-slate-900">₹{order.total}</td>
+                       <td className="p-4 font-bold text-slate-100">₹{order.total.toLocaleString()}</td>
                        <td className="p-4">
-                           <span className={`text-xs font-bold px-2 py-1 rounded ${order.paymentMethod === 'COD' ? 'bg-orange-100 text-orange-700' : 'bg-blue-100 text-blue-700'}`}>
+                           <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium border ${
+                               order.paymentMethod === 'COD' 
+                               ? 'bg-orange-950/30 border-orange-900 text-orange-400' 
+                               : 'bg-blue-950/30 border-blue-900 text-blue-400'
+                           }`}>
+                               {order.paymentMethod === 'COD' ? <Banknote className="w-3 h-3" /> : <CreditCard className="w-3 h-3" />}
                                {order.paymentMethod}
                            </span>
                        </td>
                        <td className="p-4">
-                          <span className="bg-red-50 text-red-600 px-2 py-1 rounded text-xs font-bold border border-red-100">
-                              REQUESTED
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-red-950/30 border border-red-900 text-red-400 animate-pulse">
+                              Requested
                           </span>
                        </td>
                        <td className="p-4 text-right">
-                          <div className="flex justify-end gap-2">
-                             <Button size="sm" onClick={() => handleDecision(order.id, 'APPROVE')} className="bg-green-600 hover:bg-green-700 px-3">
+                          <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                             <Button size="sm" onClick={() => handleDecision(order.id, 'APPROVE')} className="bg-emerald-600 hover:bg-emerald-700 text-white border-none">
                                  <CheckCircle className="w-4 h-4 mr-1" /> Approve
                              </Button>
-                             <Button size="sm" variant="outline" onClick={() => handleDecision(order.id, 'REJECT')} className="text-red-600 border-red-200 hover:bg-red-50 px-3">
+                             <Button size="sm" variant="outline" onClick={() => handleDecision(order.id, 'REJECT')} className="text-red-400 border-red-900/50 hover:bg-red-950/30 hover:text-red-300">
                                  <XCircle className="w-4 h-4 mr-1" /> Reject
                              </Button>
                           </div>
