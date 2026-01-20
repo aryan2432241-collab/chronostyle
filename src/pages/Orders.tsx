@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, Navigate } from 'react-router-dom';
 import { Package, Clock, Download, Undo2, AlertTriangle, CheckCircle, MapPin, ArrowRight } from 'lucide-react';
 import { api, requestOrderRefund, downloadOrderInvoice } from '../services/api';
 import { Order } from '../types';

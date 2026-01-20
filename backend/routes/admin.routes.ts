@@ -53,7 +53,6 @@ router.get('/users', getUsers);
 router.post('/users/modify', modifyUser);
 
 // System Configuration
-router.get('/system', getSettings);
 router.post('/system', updateSettings);
 
 // Audit Logs
