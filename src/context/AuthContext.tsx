@@ -219,7 +219,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           }
         })();
       }
-      setIsLoading(false);
+      // Do NOT set isLoading(false) here. 
+      // Rely on onAuthStateChanged to handle the state update and loading status.
+      // setIsLoading(false); 
     } catch (err: any) {
       let msg = "Failed to login with Google.";
       if (err.code === 'auth/popup-closed-by-user') msg = "Login cancelled.";
