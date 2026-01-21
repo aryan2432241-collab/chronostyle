@@ -25,6 +25,7 @@
     "firebase-admin": "^13.6.0",
     "framer-motion": "^12.24.10",
     "google-auth-library": "^9.15.1",
+    "googleapis": "^170.1.0",
     "jspdf": "^2.5.2",
     "jspdf-autotable": "^3.8.2",
     "lucide-react": "^0.562.0",

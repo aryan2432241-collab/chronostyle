@@ -1,6 +1,10 @@
 import { jsPDF } from "jspdf";
 import "jspdf-autotable";
-import nodemailer from 'nodemailer';
+import { createRequire } from 'module';
+const require = createRequire(import.meta.url);
+const { google } = require('googleapis');
+const MailComposer = require('nodemailer/lib/mail-composer');
+
 import { ENV } from '../config/env.js';
 import type { VisionEstimation } from "../../src/services/eyeTestLogic.js";
 import type { CartItem, Order } from "../../src/types/index.js";
@@ -313,66 +317,54 @@ const emailConfig = ENV.EMAIL;
 
 const hasSendGridApiKey = !!emailConfig.SENDGRID_API_KEY;
 
-const hasSmtpConfig =
-  !!emailConfig.SMTP_HOST &&
-  !!emailConfig.SMTP_USER &&
-  !!emailConfig.SMTP_PASS;
-
 const hasOAuthCredentials =
   !!emailConfig.CLIENT_ID &&
   !!emailConfig.CLIENT_SECRET &&
   !!emailConfig.REFRESH_TOKEN &&
   !!emailConfig.SENDER;
 
-const transporter = hasSmtpConfig
-  ? nodemailer.createTransport({
-      host: emailConfig.SMTP_HOST,
-      port: Number(emailConfig.SMTP_PORT) || 587,
-      secure:
-        emailConfig.SMTP_SECURE === 'true' ||
-        emailConfig.SMTP_PORT === '465',
-      auth: {
-        user: emailConfig.SMTP_USER,
-        pass: emailConfig.SMTP_PASS,
-      },
-    })
-  : hasOAuthCredentials
-  ? nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        type: 'OAuth2',
-        user: emailConfig.SENDER,
-        clientId: emailConfig.CLIENT_ID,
-        clientSecret: emailConfig.CLIENT_SECRET,
-        refreshToken: emailConfig.REFRESH_TOKEN,
-      },
-    })
-  : nodemailer.createTransport({
-      jsonTransport: true,
-    });
+const getGmailClient = () => {
+  if (!hasOAuthCredentials) return null;
+
+  const oAuth2Client = new google.auth.OAuth2(
+    emailConfig.CLIENT_ID,
+    emailConfig.CLIENT_SECRET,
+    'https://developers.google.com/oauthplayground' // Redirect URI
+  );
+
+  oAuth2Client.setCredentials({ refresh_token: emailConfig.REFRESH_TOKEN });
+
+  return google.gmail({ version: 'v1', auth: oAuth2Client });
+};
 
 export const verifyEmailConnection = async () => {
-  if (!hasSmtpConfig && !hasOAuthCredentials && !hasSendGridApiKey) {
-     console.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only (JSON Transport).');
+  if (hasSendGridApiKey) {
+    console.log('✅ [Email Service] SendGrid configured.');
+    return true;
+  }
+
+  if (!hasOAuthCredentials) {
+     console.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only.');
      return false;
   }
+
   try {
-    if (transporter.verify) {
-        await transporter.verify();
-        console.log('✅ [Email Service] Connection verified successfully.');
-    } else {
-        // SendGrid or JSON transport might not have verify
-        console.log('✅ [Email Service] Transport configured (No verify method available).');
+    const gmail = getGmailClient();
+    if (gmail) {
+      await gmail.users.getProfile({ userId: 'me' });
+      console.log('✅ [Email Service] Gmail API connection verified successfully via OAuth2.');
+      return true;
     }
-    return true;
+    return false;
   } catch (error) {
     console.error('❌ [Email Service] Connection verification failed:', error);
     return false;
   }
 };
 
-const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string }) => {
+const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string; attachments?: any[] }) => {
   if (hasSendGridApiKey && emailConfig.SENDGRID_API_KEY) {
+    // ... (SendGrid logic remains unchanged) ...
     const fromEmail = mailOptions.from || emailConfig.SENDER || 'optistyle.india@gmail.com';
 
     const payload = {
@@ -416,20 +408,39 @@ const sendMail = async (mailOptions: { from?: string; to: string; subject: strin
     return;
   }
 
+  // Gmail API Logic
   try {
-    const finalMailOptions = {
-        ...mailOptions,
-        from: mailOptions.from || `"OptiStyle" <${emailConfig.SENDER || 'optistyle.india@gmail.com'}>`
-    };
-    
-    const info = await transporter.sendMail(finalMailOptions);
-    console.log(`Email sent via ${hasOAuthCredentials ? 'OAuth2' : 'SMTP'} to ${mailOptions.to}. MessageId: ${info.messageId}`);
+    const gmail = getGmailClient();
+    if (!gmail) {
+      console.log(`[Mock Email] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
+      return true;
+    }
+
+    const composer = new MailComposer({
+      to: mailOptions.to,
+      from: mailOptions.from || `"OptiStyle" <${emailConfig.SENDER || 'optistyle.india@gmail.com'}>`,
+      subject: mailOptions.subject,
+      html: mailOptions.html,
+      attachments: mailOptions.attachments
+    });
+
+    const message = await composer.compile().build();
+    const rawMessage = Buffer.from(message).toString('base64')
+      .replace(/\+/g, '-')
+      .replace(/\//g, '_')
+      .replace(/=+$/, '');
+
+    const res = await gmail.users.messages.send({
+      userId: 'me',
+      requestBody: {
+        raw: rawMessage,
+      },
+    });
+
+    console.log(`Email sent via Gmail API to ${mailOptions.to}. ID: ${res.data.id}`);
     return true;
   } catch (error) {
-    console.error('Error sending email via SMTP/OAuth:', error);
-    // Don't throw, just return false so the order flow doesn't break? 
-    // Or throw if critical? User asked to "Handle failures gracefully".
-    // Logging is graceful. We might want to return false.
+    console.error('Error sending email via Gmail API:', error);
     return false;
   }
 };
