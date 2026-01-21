@@ -25,6 +25,7 @@ import {
   getProductReviews,
   upsertReview
 } from './services/db.js';
+import { verifyEmailConnection } from './services/emailService.js';
 import { verifyUser, type AuthRequest } from './middleware/authMiddleware.js';
 import { optionalAuth } from './middleware/optionalAuth.js';
 import { maintenanceMiddleware } from './middleware/maintenanceMiddleware.js';
