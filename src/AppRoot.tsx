@@ -251,7 +251,7 @@ const Layout: React.FC = () => {
           </Suspense>
         </AnimatePresence>
       </main>
-      {/* <AIStylist /> */}
+      <AIStylist />
       {!isAdminRoute && <Footer isAdmin={isAdmin} />}
     </div>
   );
