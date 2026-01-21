@@ -14,13 +14,21 @@ export const AdminOrders: React.FC = () => {
 
   useEffect(() => {
     fetchOrders();
+    // Auto-refresh every 30 seconds
+    const interval = setInterval(() => fetchOrders(true), 30000);
+    return () => clearInterval(interval);
   }, []);
 
-  const fetchOrders = async () => {
-    setLoading(true);
-    const data = await getAdminOrders();
-    setOrders(data);
-    setLoading(false);
+  const fetchOrders = async (isBackground = false) => {
+    if (!isBackground) setLoading(true);
+    try {
+        const data = await getAdminOrders();
+        setOrders(data);
+    } catch (e) {
+        console.error("Failed to fetch admin orders", e);
+    } finally {
+        if (!isBackground) setLoading(false);
+    }
   };
 
   const handleStatusChange = async (id: string, newStatus: Order['status']) => {

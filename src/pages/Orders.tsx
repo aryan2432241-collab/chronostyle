@@ -13,17 +13,25 @@ export const Orders: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const location = useLocation();
 
-  useEffect(() => {
-    api.get('/orders/my-orders')
-      .then(res => {
+  const fetchOrders = async (isBackground = false) => {
+    if (!isBackground) setLoading(true);
+    try {
+        const res = await api.get('/orders/my-orders');
         setOrders(res.data);
-      })
-      .catch(() => {
-        setError("Could not load orders. Please check your connection or try again.");
-      })
-      .finally(() => {
-        setLoading(false);
-      });
+        setError(null);
+    } catch (err) {
+        if (!isBackground) setError("Could not load orders. Please check your connection or try again.");
+    } finally {
+        if (!isBackground) setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchOrders();
+
+    // Optional: Auto-refresh every 30 seconds
+    const interval = setInterval(() => fetchOrders(true), 30000);
+    return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
@@ -47,7 +55,7 @@ export const Orders: React.FC = () => {
     try {
         await requestOrderRefund(orderId, reason);
         alert("Refund request submitted for approval.");
-        window.location.reload();
+        fetchOrders(true); // Refresh data without full reload
     } catch (e) {
         alert("Failed to request refund.");
     }

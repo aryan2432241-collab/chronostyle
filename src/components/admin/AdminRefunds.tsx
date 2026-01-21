@@ -8,20 +8,23 @@ export const AdminRefunds: React.FC = () => {
   const [refunds, setRefunds] = useState<Order[]>([]);
   const [loading, setLoading] = useState(false);
 
-  const fetchRefunds = async () => {
-    setLoading(true);
+  useEffect(() => {
+    fetchRefunds();
+    const interval = setInterval(() => fetchRefunds(true), 30000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const fetchRefunds = async (isBackground = false) => {
+    if (!isBackground) setLoading(true);
     try {
         const data = await getAdminRefundRequests();
         setRefunds(data);
     } catch (e) {
         console.error(e);
+    } finally {
+        if (!isBackground) setLoading(false);
     }
-    setLoading(false);
   };
-
-  useEffect(() => {
-    fetchRefunds();
-  }, []);
 
   const handleDecision = async (id: string, decision: 'APPROVE' | 'REJECT') => {
       if(!window.confirm(`Are you sure you want to ${decision} this refund?`)) return;
