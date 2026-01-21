@@ -174,40 +174,6 @@ export const Home: React.FC = () => {
               Experience the perfect blend of style and clarity. Precision-crafted lenses, premium Italian acetate frames, and honest Indian prices.
             </motion.p>
             
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
-              className="w-full"
-            >
-              <p className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Shop By Category</p>
-              
-              <div className="space-y-4">
-                {/* Spectacles */}
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white w-20">Eyeglasses</span>
-                    <Link to="/shop?category=eyeglasses&gender=men" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Men</Link>
-                    <Link to="/shop?category=eyeglasses&gender=women" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Women</Link>
-                    <Link to="/shop?category=eyeglasses&gender=kids" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Kids</Link>
-                    <Link to="/shop?category=eyeglasses&gender=unisex" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Unisex</Link>
-                </div>
-
-                {/* Sunglasses */}
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white w-20">Sunglasses</span>
-                    <Link to="/shop?category=sunglasses&gender=men" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Men</Link>
-                    <Link to="/shop?category=sunglasses&gender=women" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Women</Link>
-                    <Link to="/shop?category=sunglasses&gender=kids" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Kids</Link>
-                    <Link to="/shop?category=sunglasses&gender=unisex" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Unisex</Link>
-                </div>
-
-                {/* Contact Lenses */}
-                <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white w-20">Contacts</span>
-                    <Link to="/shop?category=contact-lenses" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">All Contact Lenses</Link>
-                </div>
-              </div>
-            </motion.div>
 
             <motion.div 
               initial={{ opacity: 0, y: 20 }}

@@ -315,8 +315,6 @@ export const generateInvoice = (
 
 const emailConfig = ENV.EMAIL;
 
-const hasSendGridApiKey = !!emailConfig.SENDGRID_API_KEY;
-
 const hasOAuthCredentials =
   !!emailConfig.CLIENT_ID &&
   !!emailConfig.CLIENT_SECRET &&
@@ -338,11 +336,6 @@ const getGmailClient = () => {
 };
 
 export const verifyEmailConnection = async () => {
-  if (hasSendGridApiKey) {
-    console.log('✅ [Email Service] SendGrid configured.');
-    return true;
-  }
-
   if (!hasOAuthCredentials) {
      console.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only.');
      return false;
@@ -363,51 +356,6 @@ export const verifyEmailConnection = async () => {
 };
 
 const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string; attachments?: any[] }) => {
-  if (hasSendGridApiKey && emailConfig.SENDGRID_API_KEY) {
-    // ... (SendGrid logic remains unchanged) ...
-    const fromEmail = mailOptions.from || emailConfig.SENDER || 'optistyle.india@gmail.com';
-
-    const payload = {
-      personalizations: [
-        {
-          to: [{ email: mailOptions.to }],
-          subject: mailOptions.subject,
-        },
-      ],
-      from: {
-        email: fromEmail,
-        name: 'OptiStyle',
-      },
-      content: [
-        {
-          type: 'text/html',
-          value: mailOptions.html,
-        },
-      ],
-    };
-
-    try {
-      const response = await fetch('https://api.sendgrid.com/v3/mail/send', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${emailConfig.SENDGRID_API_KEY}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-      });
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.error('SendGrid error:', response.status, errorText);
-      } else {
-        console.log(`Email sent via SendGrid to ${mailOptions.to}`);
-      }
-    } catch (error) {
-      console.error('Error sending email via SendGrid:', error);
-    }
-    return;
-  }
-
   // Gmail API Logic
   try {
     const gmail = getGmailClient();
