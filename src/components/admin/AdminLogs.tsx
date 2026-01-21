@@ -33,7 +33,7 @@ export const AdminLogs: React.FC = () => {
              <div className="p-8 text-center text-slate-400">Loading logs...</div>
          ) : (
              <div className="overflow-x-auto">
-                 <table className="w-full text-left text-sm">
+                 <table className="w-full text-left text-sm min-w-[800px]">
                      <thead className="bg-slate-50 dark:bg-slate-700 border-b border-slate-100 dark:border-slate-600 text-slate-500 dark:text-slate-400 font-medium">
                          <tr>
                              <th className="p-4">Timestamp</th>

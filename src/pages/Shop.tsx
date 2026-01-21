@@ -56,6 +56,7 @@ export const Shop: React.FC = () => {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistLoading, setWishlistLoading] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState(false);
 
   useEffect(() => {
     setSelectedCategory(getInitialCategory());
@@ -371,7 +372,7 @@ export const Shop: React.FC = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.3 }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
               >
                 {filteredProducts.map((product) => (
                   <div key={product.id}>
@@ -390,27 +391,27 @@ export const Shop: React.FC = () => {
                             type="button"
                             onClick={e => handleToggleWishlist(e, product.id)}
                             disabled={!user || wishlistLoading}
-                            className={`absolute top-3 right-3 p-2 rounded-full border bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm transition-colors ${
+                            className={`absolute top-2 right-2 p-1.5 md:top-3 md:right-3 md:p-2 rounded-full border bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm transition-colors ${
                               wishlistIds.includes(product.id)
                                 ? 'border-red-500 text-red-500'
                                 : 'border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-400 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400'
                             } ${!user ? 'opacity-60 cursor-not-allowed' : ''}`}
                           >
                             <Heart
-                              className={`w-4 h-4 ${
+                              className={`w-3.5 h-3.5 md:w-4 md:h-4 ${
                                 wishlistIds.includes(product.id) ? 'fill-current' : ''
                               }`}
                             />
                           </button>
                         </div>
-                        <div className="p-4 flex-1 flex flex-col">
-                          <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">{product.name || 'Unknown Product'}</h3>
-                          <p className="text-sm text-slate-500 dark:text-slate-400 mb-2 capitalize">{product.shape || 'Standard'} · {product.category || 'General'}</p>
+                        <div className="p-3 md:p-4 flex-1 flex flex-col">
+                          <h3 className="font-bold text-sm md:text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">{product.name || 'Unknown Product'}</h3>
+                          <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mb-2 capitalize line-clamp-1">{product.shape || 'Standard'} · {product.category || 'General'}</p>
                           <div className="flex items-center gap-2 mt-auto">
-                             <span className="text-brand-900 dark:text-brand-400 font-semibold">₹{product.price || 0}</span>
+                             <span className="text-brand-900 dark:text-brand-400 font-semibold text-sm md:text-base">₹{product.price || 0}</span>
                           </div>
                           <button
-                            className="mt-4 w-full bg-slate-900 dark:bg-slate-700 text-white py-2 rounded-lg font-medium hover:bg-brand-600 dark:hover:bg-brand-600 transition-colors flex items-center justify-center gap-2"
+                            className="mt-3 md:mt-4 w-full bg-slate-900 dark:bg-slate-700 text-white py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium hover:bg-brand-600 dark:hover:bg-brand-600 transition-colors flex items-center justify-center gap-1.5 md:gap-2"
                             onClick={(e) => {
                               e.preventDefault();
                               if (product.type === 'contact-lenses') {
@@ -422,13 +423,15 @@ export const Shop: React.FC = () => {
                           >
                             {product.type === 'contact-lenses' ? (
                                 <>
-                                    <Eye className="w-4 h-4" />
-                                    Select Power
+                                    <Eye className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                                    <span className="hidden sm:inline">Select Power</span>
+                                    <span className="sm:hidden">Select</span>
                                 </>
                             ) : (
                                 <>
-                                    <ShoppingBag className="w-4 h-4" />
-                                    Add to Cart
+                                    <ShoppingBag className="w-3.5 h-3.5 md:w-4 md:h-4" />
+                                    <span className="hidden sm:inline">Add to Cart</span>
+                                    <span className="sm:hidden">Add</span>
                                 </>
                             )}
                           </button>

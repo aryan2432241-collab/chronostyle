@@ -32,6 +32,9 @@ import { maintenanceMiddleware } from './middleware/maintenanceMiddleware.js';
 const PORT = parseInt(ENV.PORT) || 5000;
 const app = express();
 
+// Verify Email Connection on Startup
+verifyEmailConnection();
+
 // Enable CORS for all origins (Simplest for production separation)
 app.use(cors());
 app.use(express.json());

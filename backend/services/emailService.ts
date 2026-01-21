@@ -351,9 +351,29 @@ const transporter = hasSmtpConfig
       jsonTransport: true,
     });
 
-const sendMail = async (mailOptions: { from: string; to: string; subject: string; html: string }) => {
+export const verifyEmailConnection = async () => {
+  if (!hasSmtpConfig && !hasOAuthCredentials && !hasSendGridApiKey) {
+     console.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only (JSON Transport).');
+     return false;
+  }
+  try {
+    if (transporter.verify) {
+        await transporter.verify();
+        console.log('✅ [Email Service] Connection verified successfully.');
+    } else {
+        // SendGrid or JSON transport might not have verify
+        console.log('✅ [Email Service] Transport configured (No verify method available).');
+    }
+    return true;
+  } catch (error) {
+    console.error('❌ [Email Service] Connection verification failed:', error);
+    return false;
+  }
+};
+
+const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string }) => {
   if (hasSendGridApiKey && emailConfig.SENDGRID_API_KEY) {
-    const fromEmail = emailConfig.SENDER || 'optistyle.india@gmail.com';
+    const fromEmail = mailOptions.from || emailConfig.SENDER || 'optistyle.india@gmail.com';
 
     const payload = {
       personalizations: [
@@ -397,10 +417,20 @@ const sendMail = async (mailOptions: { from: string; to: string; subject: string
   }
 
   try {
-    await transporter.sendMail(mailOptions as any);
-    console.log(`Email sent via SMTP/OAuth to ${mailOptions.to}`);
+    const finalMailOptions = {
+        ...mailOptions,
+        from: mailOptions.from || `"OptiStyle" <${emailConfig.SENDER || 'optistyle.india@gmail.com'}>`
+    };
+    
+    const info = await transporter.sendMail(finalMailOptions);
+    console.log(`Email sent via ${hasOAuthCredentials ? 'OAuth2' : 'SMTP'} to ${mailOptions.to}. MessageId: ${info.messageId}`);
+    return true;
   } catch (error) {
     console.error('Error sending email via SMTP/OAuth:', error);
+    // Don't throw, just return false so the order flow doesn't break? 
+    // Or throw if critical? User asked to "Handle failures gracefully".
+    // Logging is graceful. We might want to return false.
+    return false;
   }
 };
 
@@ -441,7 +471,7 @@ export const sendOrderEmails = async (order: Order) => {
   const hasMoreItems = order.items.length > 3;
 
   const mailOptions = {
-    from: `"OptiStyle" <${emailConfig.SENDER || 'optistyle.india@gmail.com'}>`,
+    // from is optional now, handled in sendMail
     to: order.user.email,
     subject: `Order Confirmation - ${order.id}`,
     html: `

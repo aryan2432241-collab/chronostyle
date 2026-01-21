@@ -50,8 +50,8 @@ export const AdminRefunds: React.FC = () => {
          </div>
       </div>
 
-      <div className="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-hidden">
-        <table className="w-full text-left text-sm">
+      <div className="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-x-auto">
+        <table className="w-full text-left text-sm min-w-[800px]">
            <thead className="bg-slate-950/50 border-b border-slate-800 text-slate-400">
               <tr>
                  <th className="p-4 font-medium">Order ID</th>

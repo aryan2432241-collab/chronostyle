@@ -64,7 +64,7 @@ export const AdminOverview: React.FC<{ onViewChange: (view: any) => void }> = ({
             <button onClick={() => onViewChange('orders')} className="text-sm text-brand-400 font-medium hover:text-brand-300 hover:underline">View All</button>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full text-left text-sm min-w-[600px]">
               <thead className="bg-slate-950/50 text-slate-400 border-b border-slate-800">
                 <tr>
                   <th className="p-3 font-medium">Order ID</th>

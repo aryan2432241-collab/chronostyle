@@ -394,7 +394,7 @@ export const ProductDetails: React.FC = () => {
   };
 
   return (
-    <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32 md:pb-12">
       {productStructuredData && (
         <script
           type="application/ld+json"
@@ -775,6 +775,21 @@ export const ProductDetails: React.FC = () => {
           <div className="border-t border-slate-200 dark:border-slate-700 pt-6 mt-6" />
         </motion.div>
       </div>
+
+      {/* Sticky Mobile Action Bar */}
+      {!loading && product && (
+        <div className="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 p-4 md:hidden z-40 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] pb-safe">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col">
+              <span className="text-xs text-slate-500 dark:text-slate-400">Total Price</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-white">₹{product.price + selectedLens.price}</span>
+            </div>
+            <Button size="lg" className="flex-1 shadow-lg" onClick={handleAddToCart} disabled={product.stock === 0}>
+              {product.stock === 0 ? 'Out of Stock' : 'Add to Bag'}
+            </Button>
+          </div>
+        </div>
+      )}
 
       {!loading && product && (
         <>

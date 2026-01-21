@@ -100,7 +100,7 @@ export const AdminCoupons: React.FC = () => {
 
       <div className="bg-slate-800/50 rounded-xl border border-slate-700 overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left">
+          <table className="w-full text-left min-w-[800px]">
             <thead>
               <tr className="bg-slate-800 border-b border-slate-700">
                 <th className="p-4 font-semibold text-slate-300">Code</th>

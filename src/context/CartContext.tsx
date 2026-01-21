@@ -1,6 +1,7 @@
 
 import React, { createContext, useContext, useReducer, useEffect } from 'react';
 import { CartItem, Product, LensOption, ManualPrescription } from '../types';
+import { useAuth } from './AuthContext';
 
 interface CartState {
   items: CartItem[];
@@ -13,7 +14,8 @@ type Action =
   | { type: 'REMOVE_ITEM'; payload: string }
   | { type: 'UPDATE_QUANTITY'; payload: { id: string; quantity: number } }
   | { type: 'TOGGLE_CART' }
-  | { type: 'CLEAR_CART' };
+  | { type: 'CLEAR_CART' }
+  | { type: 'LOAD_CART'; payload: CartState };
 
 const CartContext = createContext<{
   state: CartState;
@@ -56,6 +58,8 @@ const cartReducer = (state: CartState, action: Action): CartState => {
       return { ...state, isOpen: !state.isOpen };
     case 'CLEAR_CART':
       return { ...state, items: [], total: 0 };
+    case 'LOAD_CART':
+      return action.payload;
     default:
       return state;
   }
@@ -66,18 +70,44 @@ const calculateTotal = (items: CartItem[]) => {
 };
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { user } = useAuth();
+  
+  // Helper to get storage key
+  const getStorageKey = (uid?: string | null) => `optistyle_cart_${uid || 'guest'}`;
+
   const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false, total: 0 }, (initial) => {
     try {
-      const stored = localStorage.getItem('optistyle_cart');
+      // Initial load: Try to load guest cart first if no user, or user cart if user exists (though user might be null initially)
+      // Since useAuth might take a moment, we default to 'guest' initially, and the Effect will handle the switch.
+      const stored = localStorage.getItem('optistyle_cart_guest'); 
       return stored ? JSON.parse(stored) : initial;
     } catch (e) {
       return initial;
     }
   });
 
+  // Effect: Switch cart when user changes
   useEffect(() => {
-    localStorage.setItem('optistyle_cart', JSON.stringify(state));
-  }, [state]);
+    const key = getStorageKey(user?.uid);
+    try {
+      const stored = localStorage.getItem(key);
+      if (stored) {
+        dispatch({ type: 'LOAD_CART', payload: JSON.parse(stored) });
+      } else {
+        // If no saved cart for this user, start empty (or optionally merge guest cart?)
+        // For now, let's keep them separate to avoid confusion.
+        dispatch({ type: 'CLEAR_CART' });
+      }
+    } catch (e) {
+      console.error("Failed to load cart", e);
+    }
+  }, [user]); // Runs when user logs in/out
+
+  // Effect: Save cart to localStorage whenever state changes
+  useEffect(() => {
+    const key = getStorageKey(user?.uid);
+    localStorage.setItem(key, JSON.stringify(state));
+  }, [state, user]);
 
   const addToCart = (product: Product, lens: LensOption, prescriptionFile?: File | null, manualPrescription?: ManualPrescription | null) => {
     dispatch({ 
