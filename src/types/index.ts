@@ -6,13 +6,14 @@ export interface Product {
   name: string;
   price: number;
   category: 'men' | 'women' | 'kids' | 'unisex';
-  type: 'eyeglasses' | 'sunglasses';
-  shape: 'round' | 'square' | 'aviator' | 'cat-eye' | 'rectangle';
+  type: 'eyeglasses' | 'sunglasses' | 'contact-lenses' | 'computer-glasses';
+  shape: 'round' | 'square' | 'aviator' | 'cat-eye' | 'rectangle' | 'oval' | 'wayfarer' | 'none';
   rating: number;
   image: string;
   images?: string[];
   description: string;
   colors: string[];
+  stock: number;
 }
 
 export interface LensOption {
@@ -22,12 +23,37 @@ export interface LensOption {
   description: string;
 }
 
+export interface ManualPrescription {
+  rightEye: {
+    sph: string;
+    cyl?: string;
+    axis?: string;
+    add?: string;
+  };
+  leftEye: {
+    sph: string;
+    cyl?: string;
+    axis?: string;
+    add?: string;
+  };
+  pd?: string;
+}
+
+export interface HomeCategory {
+  id: string;
+  title: string;
+  image: string;
+  link: string;
+  active: boolean;
+}
+
 // Separate CartItem (Frontend state) vs OrderItem (Backend persistence)
 export interface CartItem extends Product {
   quantity: number;
   selectedLens?: LensOption;
   // File object cannot be sent to backend directly via JSON, so we handle it separately in upload logic
-  prescriptionFile?: File | null; 
+  prescriptionFile?: File | null;
+  manualPrescription?: ManualPrescription | null;
 }
 
 export interface User {
@@ -121,4 +147,18 @@ export interface SystemSettings {
   aiEnabled: boolean;
   gstEnabled: boolean;
   bannerMessage: string;
+}
+
+export interface Coupon {
+  id: string;
+  code: string;
+  type: 'fixed' | 'percentage';
+  value: number;
+  minOrderValue: number;
+  maxDiscount?: number;
+  isActive: boolean;
+  usageCount: number;
+  maxUsage?: number;
+  createdAt: string;
+  expiresAt?: string;
 }

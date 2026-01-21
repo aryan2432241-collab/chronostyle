@@ -16,11 +16,12 @@ export const Navbar: React.FC = () => {
   const location = useLocation();
 
   const navLinks = [
-    { name: 'All Frames', path: '/shop' },
+    { name: 'Home', path: '/' },
+    { name: 'Shop', path: '/shop' },
     { name: 'Men', path: '/shop?category=men' },
     { name: 'Women', path: '/shop?category=women' },
-    { name: 'Eye Test', path: '/eye-test' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Sunglasses', path: '/shop?category=sunglasses' },
+    { name: 'Contact Lenses', path: '/shop?category=contact-lenses' },
   ];
 
   useEffect(() => {

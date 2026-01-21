@@ -11,7 +11,9 @@ import adminRoutes from './routes/admin.routes.js';
 import addressRoutes from './routes/address.routes.js';
 import orderRoutes from './routes/order.routes.js';
 import emailRoutes from './routes/email.routes.js';
-import './config/firebase.js'; 
+import contentRoutes from './routes/content.routes.js';
+import couponRoutes from './routes/coupon.routes.js';
+import './config/firebase.js';
 import { ENV } from './config/env.js';
 import { 
   getAllProducts, 
@@ -38,6 +40,18 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/address', addressRoutes);
 app.use('/api/orders', orderRoutes);
 app.use('/api/email', emailRoutes);
+app.use('/api/content', contentRoutes);
+app.use('/api/coupons', couponRoutes);
+
+// Public System Settings
+app.get('/api/system/settings', async (req, res) => {
+  try {
+    const settings = await getSystemSettings();
+    res.json(settings);
+  } catch (e) {
+    res.status(500).json({ message: "Failed to fetch system settings" });
+  }
+});
 
 // Public Routes
 app.get('/api/products', async (req, res) => {
@@ -45,6 +59,7 @@ app.get('/api/products', async (req, res) => {
     const products = await getAllProducts();
     res.json(products);
   } catch (e) {
+    console.error("Error fetching products:", e);
     res.status(500).json({ message: "Failed to fetch products" });
   }
 });

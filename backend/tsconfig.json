@@ -18,7 +18,9 @@
     "./**/*.ts",
     "../types.ts",
     "../src/config/brand.constants.ts",
-    "../src/constants/branding.ts"
+    "../src/constants/branding.ts",
+    "../src/constants.ts",
+    "../src/types/index.ts"
   ],
   "exclude": [
     "../node_modules",

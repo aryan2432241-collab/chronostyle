@@ -1,7 +1,8 @@
 
 import { db } from '../config/firebase.js';
 import type { Order } from './store.js';
-import type { Product, User, Review } from '../../src/types/index.js'; 
+import type { Product, User, Review, Coupon } from '../../src/types/index.js'; 
+import { generateProducts } from '../../src/constants.js'; 
 
 // --- COLLECTIONS (Lazy Access Pattern) ---
 const getOrdersCol = () => db.collection('orders');
@@ -14,8 +15,18 @@ const getAuditCol = () => db.collection('audit_logs');
 const getApprovalsCol = () => db.collection('approvals');
 const getWishlistCol = () => db.collection('wishlists');
 const getReviewsCol = () => db.collection('reviews');
+const getContentCol = () => db.collection('content');
+const getCouponsCol = () => db.collection('coupons');
 
 // --- TYPES ---
+export interface HomeCategory {
+  id: string;
+  title: string;
+  image: string;
+  link: string;
+  active: boolean;
+}
+
 export interface ApprovalRequest {
   id: string;
   type: 'MAINTENANCE_TOGGLE' | 'REFUND_LARGE' | 'SENSITIVE_UPDATE';
@@ -79,9 +90,21 @@ export const getUserOrders = async (uid: string): Promise<Order[]> => {
 // --- PRODUCTS ---
 
 export const getAllProducts = async (): Promise<any[]> => {
-  const snapshot = await getProductsCol().get();
-  if (snapshot.empty) return [];
-  return snapshot.docs.map(doc => doc.data());
+  try {
+    const snapshot = await getProductsCol().get();
+    if (snapshot.empty) {
+      console.log("No products in DB, generating...");
+      return generateProducts(50);
+    }
+    return snapshot.docs.map(doc => doc.data());
+  } catch (error: any) {
+    console.error("Firebase Error (getAllProducts):", error.message || error);
+    if (error.code === 8 || error.message?.includes('Quota exceeded')) {
+      console.warn("⚠️ Quota Exceeded. Falling back to Mock Data.");
+      return generateProducts(50);
+    }
+    throw error;
+  }
 };
 
 export const addProductToDB = async (product: any) => {
@@ -94,6 +117,31 @@ export const updateProductInDB = async (id: string, updates: any) => {
 
 export const deleteProductFromDB = async (id: string) => {
   await getProductsCol().doc(id).delete();
+};
+
+// --- CONTENT ---
+
+export const getHomeCategories = async (): Promise<HomeCategory[]> => {
+  const doc = await getContentCol().doc('home_categories').get();
+  if (!doc.exists) {
+    // Return default structure if not exists
+    return [
+        { id: 'specs_men', title: "Men's Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=men', active: true },
+        { id: 'specs_women', title: "Women's Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=women', active: true },
+        { id: 'specs_kids', title: "Kids' Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=kids', active: true },
+        { id: 'specs_unisex', title: "Unisex Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=unisex', active: true },
+        { id: 'sun_men', title: "Men's Sunglasses", image: '', link: '/shop?category=sunglasses&gender=men', active: true },
+        { id: 'sun_women', title: "Women's Sunglasses", image: '', link: '/shop?category=sunglasses&gender=women', active: true },
+        { id: 'sun_kids', title: "Kids' Sunglasses", image: '', link: '/shop?category=sunglasses&gender=kids', active: true },
+        { id: 'sun_unisex', title: "Unisex Sunglasses", image: '', link: '/shop?category=sunglasses&gender=unisex', active: true },
+        { id: 'contacts', title: "Contact Lenses", image: '', link: '/shop?category=contact-lenses', active: true },
+    ];
+  }
+  return (doc.data()?.categories || []) as HomeCategory[];
+};
+
+export const updateHomeCategories = async (categories: HomeCategory[]) => {
+  await getContentCol().doc('home_categories').set({ categories }, { merge: true });
 };
 
 // --- USERS ---
@@ -334,4 +382,35 @@ export const upsertReview = async (
 
   const ref = await col.add(payload);
   return { id: ref.id, ...payload };
+};
+
+// --- COUPONS ---
+
+export const getAllCoupons = async (): Promise<Coupon[]> => {
+  const snapshot = await getCouponsCol().get();
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Coupon));
+};
+
+export const createCouponInDB = async (coupon: Omit<Coupon, 'id'>) => {
+  const ref = await getCouponsCol().add(coupon);
+  return { id: ref.id, ...coupon };
+};
+
+export const deleteCouponFromDB = async (id: string) => {
+  await getCouponsCol().doc(id).delete();
+};
+
+export const getCouponByCode = async (code: string): Promise<Coupon | null> => {
+  const snapshot = await getCouponsCol().where('code', '==', code).limit(1).get();
+  if (snapshot.empty) return null;
+  const doc = snapshot.docs[0];
+  return { id: doc.id, ...doc.data() } as Coupon;
+};
+
+export const updateCouponUsage = async (id: string) => {
+  const ref = getCouponsCol().doc(id);
+  const doc = await ref.get();
+  if (!doc.exists) return;
+  const data = doc.data();
+  await ref.update({ usageCount: (data?.usageCount || 0) + 1 });
 };

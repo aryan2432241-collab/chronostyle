@@ -62,7 +62,17 @@ export const CartDrawer: React.FC = () => {
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mb-2">{item.selectedLens?.name}</p>
+                      <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">{item.selectedLens?.name}</p>
+                      {item.prescriptionFile && (
+                        <p className="text-xs text-green-600 dark:text-green-400 mb-2 flex items-center gap-1">
+                          ✓ Prescription Uploaded
+                        </p>
+                      )}
+                      {item.manualPrescription && (
+                        <p className="text-xs text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-1">
+                          ✓ Manual Prescription
+                        </p>
+                      )}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center border border-slate-200 dark:border-slate-700 rounded-lg">
                           <button 

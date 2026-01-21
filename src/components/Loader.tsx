@@ -3,6 +3,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Logo } from './Logo';
 
+export const Loader: React.FC<{ className?: string }> = ({ className = "" }) => (
+  <div className={`flex justify-center items-center ${className}`}>
+    <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
+  </div>
+);
+
 export const FullScreenLoader: React.FC = () => {
   return (
     <div className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-slate-50 overflow-hidden">

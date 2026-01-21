@@ -8,6 +8,7 @@ export const AdminProducts: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeTab, setActiveTab] = useState('all');
   
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,8 +23,16 @@ export const AdminProducts: React.FC = () => {
      shape: 'rectangle',
      description: '',
      image: '',
-     images: []
+     images: [],
+     stock: 0
   });
+
+  const TABS = [
+    { id: 'all', label: 'All Products' },
+    { id: 'sunglasses', label: 'Sunglasses' },
+    { id: 'eyeglasses', label: 'Eyeglasses' },
+    { id: 'contact-lenses', label: 'Contact Lenses' }
+  ];
 
   const fetchProducts = async () => {
     setLoading(true);
@@ -53,7 +62,8 @@ export const AdminProducts: React.FC = () => {
         shape: 'rectangle',
         description: '',
         image: 'https://picsum.photos/800/600',
-        images: []
+        images: [],
+        stock: 10
       });
     }
     setIsModalOpen(true);
@@ -78,26 +88,47 @@ export const AdminProducts: React.FC = () => {
     }
   };
 
-  const filteredProducts = products.filter(p => 
-    p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    p.category.includes(searchTerm.toLowerCase())
-  );
+  const filteredProducts = products.filter(p => {
+    const matchesSearch = p.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+                          p.category.includes(searchTerm.toLowerCase());
+    const matchesTab = activeTab === 'all' || p.type === activeTab;
+    return matchesSearch && matchesTab;
+  });
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-        <div className="relative w-full sm:w-96">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
-          <input 
-            className="w-full pl-10 pr-4 py-2 border border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500/50 outline-none text-sm bg-slate-800 text-slate-200 placeholder-slate-500 transition-all focus:border-brand-500"
-            placeholder="Search products..."
-            value={searchTerm}
-            onChange={e => setSearchTerm(e.target.value)}
-          />
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="relative w-full sm:w-96">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+            <input 
+              className="w-full pl-10 pr-4 py-2 border border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500/50 outline-none text-sm bg-slate-800 text-slate-200 placeholder-slate-500 transition-all focus:border-brand-500"
+              placeholder="Search products..."
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+            />
+          </div>
+          <Button onClick={() => handleOpenModal()} className="flex items-center gap-2">
+             <Plus className="w-4 h-4" /> Add Product
+          </Button>
         </div>
-        <Button onClick={() => handleOpenModal()} className="flex items-center gap-2">
-           <Plus className="w-4 h-4" /> Add Product
-        </Button>
+
+        {/* Tabs */}
+        <div className="flex gap-2 border-b border-slate-800 pb-1 overflow-x-auto">
+          {TABS.map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 text-sm font-medium rounded-lg transition-colors whitespace-nowrap ${
+                activeTab === tab.id 
+                  ? 'bg-brand-600 text-white' 
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-hidden">
@@ -108,15 +139,16 @@ export const AdminProducts: React.FC = () => {
                  <th className="p-4 font-medium">Product Details</th>
                  <th className="p-4 font-medium">Category</th>
                  <th className="p-4 font-medium">Price</th>
+                 <th className="p-4 font-medium">Stock</th>
                  <th className="p-4 font-medium">Shape</th>
                  <th className="p-4 text-right font-medium">Actions</th>
               </tr>
            </thead>
            <tbody className="divide-y divide-slate-800">
               {loading ? (
-                 <tr><td colSpan={6} className="p-8 text-center text-slate-500">Loading products...</td></tr>
+                 <tr><td colSpan={7} className="p-8 text-center text-slate-500">Loading products...</td></tr>
               ) : filteredProducts.length === 0 ? (
-                 <tr><td colSpan={6} className="p-8 text-center text-slate-500">No products found.</td></tr>
+                 <tr><td colSpan={7} className="p-8 text-center text-slate-500">No products found.</td></tr>
               ) : (
                  filteredProducts.map((p, index) => (
                     <tr key={p.id} className="hover:bg-slate-800/50 group transition-colors">
@@ -129,6 +161,9 @@ export const AdminProducts: React.FC = () => {
                        </td>
                        <td className="p-4 capitalize text-slate-400 text-xs">{p.category}</td>
                        <td className="p-4 font-semibold text-slate-200">₹{p.price}</td>
+                       <td className={`p-4 font-medium ${p.stock < 5 ? 'text-red-400' : 'text-slate-400'}`}>
+                          {p.stock ?? 0}
+                       </td>
                        <td className="p-4 capitalize text-slate-400 text-xs">{p.shape}</td>
                        <td className="p-4 text-right">
                           <div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -162,6 +197,12 @@ export const AdminProducts: React.FC = () => {
                         <input type="number" required className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.price} onChange={e => setFormData({...formData, price: Number(e.target.value)})} />
                     </div>
                     <div>
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Stock</label>
+                        <input type="number" required className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.stock} onChange={e => setFormData({...formData, stock: Number(e.target.value)})} />
+                    </div>
+                 </div>
+                 <div className="grid grid-cols-2 gap-4">
+                    <div>
                         <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Shape</label>
                         <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.shape} onChange={e => setFormData({...formData, shape: e.target.value as any})}>
                             <option value="rectangle">Rectangle</option>
@@ -169,6 +210,9 @@ export const AdminProducts: React.FC = () => {
                             <option value="square">Square</option>
                             <option value="cat-eye">Cat Eye</option>
                             <option value="aviator">Aviator</option>
+                            <option value="oval">Oval</option>
+                            <option value="wayfarer">Wayfarer</option>
+                            <option value="none">None (Contact Lens)</option>
                         </select>
                     </div>
                  </div>
@@ -187,6 +231,8 @@ export const AdminProducts: React.FC = () => {
                         <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.type} onChange={e => setFormData({...formData, type: e.target.value as any})}>
                             <option value="eyeglasses">Eyeglasses</option>
                             <option value="sunglasses">Sunglasses</option>
+                            <option value="contact-lenses">Contact Lenses</option>
+                            <option value="computer-glasses">Computer Glasses</option>
                         </select>
                     </div>
                  </div>

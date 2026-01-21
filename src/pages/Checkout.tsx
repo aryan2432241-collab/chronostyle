@@ -52,6 +52,7 @@ export const Checkout: React.FC = () => {
   const [couponCode, setCouponCode] = useState('');
   const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number } | null>(null);
   const [couponError, setCouponError] = useState<string | null>(null);
+  const [validatingCoupon, setValidatingCoupon] = useState(false);
 
   const [formData, setFormData] = useState<CheckoutForm>({
     firstName: user?.name?.split(' ')[0] || '',
@@ -143,25 +144,36 @@ export const Checkout: React.FC = () => {
       });
   };
 
-  const handleApplyCoupon = () => {
+  const handleApplyCoupon = async () => {
     const code = couponCode.trim().toUpperCase();
     if (!code) {
       setCouponError('Please enter a coupon code');
       setAppliedCoupon(null);
       return;
     }
-    if (code === 'WELCOME10') {
-      const discountValue = Math.round(cartTotal * 0.1);
-      if (discountValue <= 0) {
-        setCouponError('Cart value too low for this coupon');
+
+    setValidatingCoupon(true);
+    setCouponError(null);
+
+    try {
+      const { data } = await api.post('/coupons/validate', { 
+        code, 
+        orderAmount: cartTotal 
+      });
+
+      if (data.valid) {
+        setAppliedCoupon({ code, discount: data.discount });
+        setCouponError(null);
+      } else {
+        setCouponError('Invalid coupon');
         setAppliedCoupon(null);
-        return;
       }
-      setAppliedCoupon({ code, discount: discountValue });
-      setCouponError(null);
-    } else {
-      setCouponError('Invalid coupon code');
+    } catch (error: any) {
+      console.error("Coupon validation failed", error);
       setAppliedCoupon(null);
+      setCouponError(error.response?.data?.message || 'Failed to apply coupon');
+    } finally {
+      setValidatingCoupon(false);
     }
   };
 
@@ -330,10 +342,10 @@ export const Checkout: React.FC = () => {
           </div>
       </header>
 
-      <div className="max-w-7xl mx-auto px-4 py-6 md:py-10">
-        <div className="flex flex-col-reverse lg:flex-row gap-8 lg:gap-12">
+      <div className="max-w-4xl mx-auto px-4 py-6 md:py-10">
+        <div className="flex flex-col gap-8">
           
-          <div className="flex-1 space-y-6">
+          <div className="w-full space-y-6">
             <AnimatePresence>
                 {paymentStatus === 'failed' && (
                 <motion.div 
@@ -398,83 +410,89 @@ export const Checkout: React.FC = () => {
                         />
                     )}
                     
-                    <div className={`grid grid-cols-1 md:grid-cols-2 gap-5 ${selectedSavedAddressId ? 'opacity-50 pointer-events-none grayscale-[0.5]' : ''}`}>
-                        <InputGroup label="First Name" name="firstName" value={formData.firstName} onChange={handleInputChange} error={errors.firstName} />
-                        <InputGroup label="Last Name" name="lastName" value={formData.lastName} onChange={handleInputChange} error={errors.lastName} />
-                        
-                        <div className="md:col-span-2">
-                            <InputGroup 
-                                label="Phone Number" 
-                                name="phone" 
-                                type="tel" 
-                                value={formData.phone} 
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    const val = e.target.value.replace(/\D/g, '').slice(0, 10);
-                                    setFormData(prev => ({...prev, phone: val}));
-                                }} 
-                                prefix="+91"
-                                error={errors.phone}
-                                inputMode="numeric"
-                            />
-                        </div>
+                    {(!uid || !selectedSavedAddressId) && (
+                        <div className="grid grid-cols-2 gap-3">
+                            <InputGroup label="First Name" name="firstName" value={formData.firstName} onChange={handleInputChange} error={errors.firstName} />
+                            <InputGroup label="Last Name" name="lastName" value={formData.lastName} onChange={handleInputChange} error={errors.lastName} />
+                            
+                            <div className="col-span-2">
+                                <InputGroup 
+                                    label="Phone Number" 
+                                    name="phone" 
+                                    type="tel" 
+                                    value={formData.phone} 
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                        const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                                        setFormData(prev => ({...prev, phone: val}));
+                                    }} 
+                                    prefix="+91"
+                                    error={errors.phone}
+                                    inputMode="numeric"
+                                />
+                            </div>
 
-                        <div className="md:col-span-2">
-                            <AddressAutocomplete 
-                                name="address"
-                                value={formData.address}
-                                onChange={(val) => setFormData(prev => ({...prev, address: val}))}
-                                onSelect={handleAddressSelect}
-                                placeholder="Start typing address..."
-                                error={errors.address}
-                            />
-                        </div>
+                            <div className="col-span-2">
+                                <AddressAutocomplete 
+                                    name="address"
+                                    value={formData.address}
+                                    onChange={(val) => setFormData(prev => ({...prev, address: val}))}
+                                    onSelect={handleAddressSelect}
+                                    placeholder="Start typing address..."
+                                    error={errors.address}
+                                />
+                            </div>
 
-                        <div>
-                            <InputGroup 
-                                label="Pincode" 
-                                name="zip" 
-                                value={formData.zip} 
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                    const val = e.target.value.replace(/\D/g, '').slice(0, 6);
-                                    setFormData(prev => ({...prev, zip: val}));
-                                }} 
-                                error={errors.zip}
-                                inputMode="numeric"
-                                isLoading={checkingDelivery}
-                            />
-                            {deliveryInfo && (
-                                <motion.div 
-                                    initial={{ opacity: 0, height: 0 }}
-                                    animate={{ opacity: 1, height: 'auto' }}
-                                    className={`mt-2 text-xs font-bold flex items-center gap-1.5 ${deliveryInfo.available ? 'text-green-600' : 'text-red-600'}`}
-                                >
-                                    {deliveryInfo.available ? <CheckCircle className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
-                                    {deliveryInfo.message}
-                                </motion.div>
-                            )}
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-4">
+                            <div>
+                                <InputGroup 
+                                    label="Pincode" 
+                                    name="zip" 
+                                    value={formData.zip} 
+                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                                        const val = e.target.value.replace(/\D/g, '').slice(0, 6);
+                                        setFormData(prev => ({...prev, zip: val}));
+                                    }} 
+                                    error={errors.zip}
+                                    inputMode="numeric"
+                                    isLoading={checkingDelivery}
+                                />
+                                {deliveryInfo && (
+                                    <motion.div 
+                                        initial={{ opacity: 0, height: 0 }}
+                                        animate={{ opacity: 1, height: 'auto' }}
+                                        className={`mt-2 text-xs font-bold flex items-center gap-1.5 ${deliveryInfo.available ? 'text-green-600' : 'text-red-600'}`}
+                                    >
+                                        {deliveryInfo.available ? <CheckCircle className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
+                                        {deliveryInfo.message}
+                                    </motion.div>
+                                )}
+                            </div>
+                            
                             <InputGroup label="City" name="city" value={formData.city} onChange={handleInputChange} error={errors.city} />
+                            
                             <InputGroup label="State" name="state" value={formData.state} onChange={handleInputChange} error={errors.state} />
-                        </div>
 
-                        <div className="md:col-span-2">
                             <InputGroup label="Email Address" name="email" type="email" value={formData.email} onChange={handleInputChange} />
-                        </div>
 
-                        {uid && !selectedSavedAddressId && (
-                            <div className="md:col-span-2">
-                                <label className="flex items-center gap-2 cursor-pointer group">
-                                    <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${saveNewAddress ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
-                                        {saveNewAddress && <Save className="w-3 h-3" />}
-                                    </div>
-                                    <input type="checkbox" className="hidden" checked={saveNewAddress} onChange={() => setSaveNewAddress(!saveNewAddress)} />
+                            {uid && !selectedSavedAddressId && (
+                                <div className="col-span-2">
+                                    <label className="flex items-center gap-2 cursor-pointer group">
+                                        <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${saveNewAddress ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
+                                            {saveNewAddress && <Save className="w-3 h-3" />}
+                                        </div>
+                                        <input type="checkbox" className="hidden" checked={saveNewAddress} onChange={() => setSaveNewAddress(!saveNewAddress)} />
                                     <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200">Save this address for next time</span>
+                                </label>
+                                <label className="flex items-center gap-2 cursor-pointer group mt-2">
+                                    <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${setAsDefault ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
+                                        {setAsDefault && <CheckCircle className="w-3 h-3" />}
+                                    </div>
+                                    <input type="checkbox" className="hidden" checked={setAsDefault} onChange={() => setSetAsDefault(!setAsDefault)} />
+                                    <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200">Set as default address</span>
                                 </label>
                             </div>
                         )}
-                    </div>
+                        </div>
+                    )}
                 </section>
 
                 <section className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
@@ -507,103 +525,51 @@ export const Checkout: React.FC = () => {
             </form>
           </div>
 
-          <div className="lg:w-96 shrink-0">
-            <div className="lg:hidden bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 mb-6 overflow-hidden">
-                <button 
-                    onClick={() => setShowMobileSummary(!showMobileSummary)}
-                    className="w-full flex items-center justify-between p-4 bg-slate-50 dark:bg-slate-900"
-                >
-                    <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                        <Truck className="w-4 h-4" /> Order Summary
-                    </span>
-                    <span className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold">
-                        ₹{payableTotal}
-                        {showMobileSummary ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                    </span>
-                </button>
-                <AnimatePresence>
-                    {showMobileSummary && (
-                        <motion.div 
-                            initial={{ height: 0 }} 
-                            animate={{ height: 'auto' }} 
-                            exit={{ height: 0 }}
-                            className="overflow-hidden border-t border-slate-200 dark:border-slate-700"
-                        >
-                            <CouponBox
-                                couponCode={couponCode}
-                                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                  setCouponCode(e.target.value);
-                                  if (couponError) setCouponError(null);
-                                }}
-                                onApply={handleApplyCoupon}
-                                error={couponError}
-                                appliedCoupon={appliedCoupon}
-                            />
-                            <SummaryContent
-                                items={state.items}
-                                subtotal={cartTotal}
-                                total={payableTotal}
-                                discount={discount}
-                                couponCode={appliedCoupon?.code}
-                                deliveryInfo={deliveryInfo}
-                            />
-                            <div className="p-4 border-t border-slate-100 dark:border-slate-700 space-y-3 bg-slate-50 dark:bg-slate-900">
-                                <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                                    <ShieldCheck className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />
-                                    <p>Payments are 100% encrypted and secured by Razorpay.</p>
-                                </div>
-                                <Button 
-                                    form="checkout-form"
-                                    type="submit" 
-                                    className="w-full py-3 text-sm font-semibold shadow-lg shadow-brand-200 dark:shadow-none"
-                                    loading={loading}
-                                >
-                                    {loading ? 'Processing Order...' : `Pay ₹${payableTotal}`}
-                                </Button>
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-             </div>
-
-             <div className="hidden lg:block sticky top-24">
-                 <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
-                    <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
-                        <h3 className="font-bold text-slate-800 dark:text-white">Order Summary</h3>
-                    </div>
-                    <CouponBox
-                      couponCode={couponCode}
-                      onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                        setCouponCode(e.target.value);
-                        if (couponError) setCouponError(null);
-                      }}
-                      onApply={handleApplyCoupon}
-                      error={couponError}
-                      appliedCoupon={appliedCoupon}
-                    />
-                    <SummaryContent
-                      items={state.items}
-                      subtotal={cartTotal}
-                      total={payableTotal}
-                      discount={discount}
-                      couponCode={appliedCoupon?.code}
-                      deliveryInfo={deliveryInfo}
-                    />
-                    <div className="p-4 border-t border-slate-100 dark:border-slate-700 space-y-3 bg-slate-50 dark:bg-slate-900">
-                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                        <ShieldCheck className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />
-                        <p>Payments are 100% encrypted and secured by Razorpay.</p>
-                      </div>
-                      <Button 
-                        form="checkout-form"
-                        type="submit" 
-                        className="w-full py-3 text-sm font-semibold shadow-lg shadow-brand-200 dark:shadow-none"
-                        loading={loading}
-                      >
-                        {loading ? 'Processing Order...' : `Pay ₹${payableTotal}`}
-                      </Button>
-                    </div>
-                 </div>
+          <div className="w-full">
+             <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+                <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                    <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                        <Truck className="w-5 h-5 text-slate-500" /> Order Summary
+                    </h3>
+                </div>
+                <CouponBox
+                  couponCode={couponCode}
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                    if (!e.target.value && appliedCoupon) {
+                      setAppliedCoupon(null);
+                      setCouponCode('');
+                    } else {
+                      setCouponCode(e.target.value);
+                    }
+                    if (couponError) setCouponError(null);
+                  }}
+                  onApply={handleApplyCoupon}
+                  error={couponError}
+                  appliedCoupon={appliedCoupon}
+                  loading={validatingCoupon}
+                />
+                <SummaryContent
+                  items={state.items}
+                  subtotal={cartTotal}
+                  total={payableTotal}
+                  discount={discount}
+                  couponCode={appliedCoupon?.code}
+                  deliveryInfo={deliveryInfo}
+                />
+                <div className="p-4 border-t border-slate-100 dark:border-slate-700 space-y-3 bg-slate-50 dark:bg-slate-900">
+                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                    <ShieldCheck className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />
+                    <p>Payments are 100% encrypted and secured by Razorpay.</p>
+                  </div>
+                  <Button 
+                    form="checkout-form"
+                    type="submit" 
+                    className="w-full py-3 text-sm font-semibold shadow-lg shadow-brand-200 dark:shadow-none"
+                    loading={loading}
+                  >
+                    {loading ? 'Processing Order...' : `Pay ₹${payableTotal}`}
+                  </Button>
+                </div>
              </div>
           </div>
 
@@ -644,18 +610,25 @@ const InputGroup: React.FC<any> = ({ label, error, prefix, hint, isLoading, clas
     </div>
 );
 
-const CouponBox: React.FC<any> = ({ couponCode, onChange, onApply, error, appliedCoupon }) => (
+const CouponBox: React.FC<any> = ({ couponCode, onChange, onApply, error, appliedCoupon, loading }) => (
     <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 space-y-3">
         <div className="flex gap-2">
             <input
                 value={couponCode}
                 onChange={onChange}
                 placeholder="Enter coupon code"
-                className="flex-1 text-sm border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 uppercase"
+                disabled={!!appliedCoupon || loading}
+                className="flex-1 text-sm border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 uppercase disabled:opacity-60"
             />
-            <Button type="button" onClick={onApply} className="px-4">
-                Apply
-            </Button>
+            {appliedCoupon ? (
+                 <Button type="button" onClick={() => onChange({ target: { value: '' } })} variant="outline" className="px-4 text-xs">
+                    Remove
+                 </Button>
+            ) : (
+                <Button type="button" onClick={onApply} className="px-4" loading={loading} disabled={!couponCode}>
+                    Apply
+                </Button>
+            )}
         </div>
         {error && <p className="text-xs text-red-600 dark:text-red-400 font-medium">{error}</p>}
         {!error && appliedCoupon && (

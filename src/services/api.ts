@@ -21,7 +21,9 @@ api.interceptors.request.use(async (config) => {
       url.includes('/payment') ||
       url.includes('/orders') ||
       url.includes('/wishlist') ||
-      url.includes('/reviews')
+      url.includes('/reviews') ||
+      url.includes('/content') ||
+      url.includes('/coupons')
     ) {
         const user = auth?.currentUser;
         if (user) {
@@ -58,6 +60,9 @@ export const endpoints = {
   email: {
     welcome: '/email/welcome',
     eyeTest: '/email/eye-test',
+  },
+  content: {
+    homeCategories: '/content/home-categories'
   },
   admin: {
     stats: '/admin/stats',
@@ -126,7 +131,7 @@ export const modifyAdminUser = async (uid: string, action: string) => {
 };
 
 export const getSystemSettings = async () => {
-    const res = await api.get('/admin/system');
+    const res = await api.get('/system/settings');
     return res.data;
 };
 

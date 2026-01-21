@@ -1,4 +1,4 @@
-import type { Request, Response } from 'express';
+import { Request, Response } from 'express';
 import { sendWelcomeEmail, sendEyeTestCertificateEmail } from '../services/emailService.js';
 
 export const sendWelcome = async (req: Request, res: Response) => {

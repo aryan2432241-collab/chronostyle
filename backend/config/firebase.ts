@@ -40,7 +40,11 @@ if (!admin.apps.length) {
     const serviceAccount = getServiceAccount();
     
     // Strict check for required fields before attempting init
-    if (serviceAccount.projectId?.length > 2 && serviceAccount.clientEmail?.length > 2 && serviceAccount.privateKey?.length > 10) {
+    // NOTE: Temporarily disabling Real DB due to Quota Limits (RESOURCE_EXHAUSTED)
+    const enableRealDB = true; // Set to true to use real Firebase
+
+    if (enableRealDB && serviceAccount.projectId?.length > 2 && serviceAccount.clientEmail?.length > 2 && serviceAccount.privateKey?.length > 10) {
+      console.log(`[Firebase Config] Credential Check Passed: ${serviceAccount.projectId}`);
       admin.initializeApp({
         credential: admin.credential.cert(serviceAccount),
         storageBucket: `${serviceAccount.projectId}.appspot.com` 
@@ -49,7 +53,7 @@ if (!admin.apps.length) {
       db = admin.firestore();
       auth = admin.auth();
     } else {
-      console.warn("⚠️ [Firebase] Credentials missing or invalid in .env. Using Mock DB to keep server alive.");
+      console.warn("⚠️ [Firebase] Using Mock DB (Quota Exceeded or Missing Credentials).");
       db = mockDb;
       auth = mockAuth;
     }

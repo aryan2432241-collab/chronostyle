@@ -39,27 +39,26 @@ export const generateInvoiceBuffer = (order: Order): Promise<Buffer> => {
 
       // --- HEADER WITH VECTOR LOGO ---
       const logoX = PAGE_LEFT;
-      const logoY = 40;
-      const logoSize = 40;
-      const logoRadius = 10;
+      const logoY = 35;
+      const logoScale = 1.8; // Larger scale for better visibility
 
-      doc.roundedRect(logoX, logoY, logoSize, logoSize, logoRadius).fill(PRIMARY);
-
+      // Draw Logo (Blue Glasses - Intact Style)
       doc.save();
-      const iconScale = 0.6;
-      const iconCenterX = logoX + logoSize / 2;
-      const iconCenterY = logoY + logoSize / 2;
-      doc.translate(iconCenterX, iconCenterY);
-      doc.scale(iconScale);
-      doc.lineWidth(2 / iconScale);
-      doc.strokeColor('white');
+      doc.translate(logoX, logoY);
+      doc.scale(logoScale);
+      doc.lineWidth(2.5 / logoScale); // Thicker lines for bold look
+      doc.lineCap('round');
+      doc.lineJoin('round');
+      doc.strokeColor(PRIMARY); // Brand Primary Color (Blue)
       doc.path(LOGO_ASSET.path).stroke();
       doc.restore();
 
       // Brand Name
-      doc.fillColor(TEXT_DARK).fontSize(24).font('Helvetica-Bold').text(BRAND.name, 90, 45);
+      // Adjusted X position to avoid overlap with logo
+      const textX = logoX + 50; 
+      doc.fillColor(TEXT_DARK).fontSize(24).font('Helvetica-Bold').text(BRAND.name, textX, 45);
       doc.fontSize(9).font('Helvetica').fillColor(TEXT_LIGHT);
-      doc.text(BRAND.tagline, 90, 70);
+      doc.text(BRAND.tagline, textX, 70);
 
       const invoiceLabel = 'TAX INVOICE';
       doc.fillColor(TEXT_DARK).fontSize(16).font('Helvetica-Bold');

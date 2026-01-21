@@ -86,7 +86,7 @@ export const Home: React.FC = () => {
                         </div>
                     ))}
                 </div>
-                <p>Trusted by 50,000+ Indians</p>
+                <p>Trusted by Indians</p>
             </motion.div>
           </div>
 

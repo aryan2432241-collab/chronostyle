@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
 import { Star, Check, UploadCloud, Heart, Share2 } from 'lucide-react';
-import { LensOption, Product, Review } from '../types';
+import { LensOption, Product, Review, ManualPrescription } from '../types';
 import { PageTransition } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
@@ -20,6 +20,12 @@ export const ProductDetails: React.FC = () => {
   
   const [selectedLens, setSelectedLens] = useState<LensOption>(LENS_OPTIONS[0]);
   const [prescriptionFile, setPrescriptionFile] = useState<File | null>(null);
+  const [prescriptionMethod, setPrescriptionMethod] = useState<'upload' | 'manual'>('upload');
+  const [manualPrescription, setManualPrescription] = useState<ManualPrescription>({
+    rightEye: { sph: '', cyl: '', axis: '', add: '' },
+    leftEye: { sph: '', cyl: '', axis: '', add: '' },
+    pd: ''
+  });
   const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState(0);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -363,7 +369,14 @@ export const ProductDetails: React.FC = () => {
   if (!loading && !product) return <div>Product not found</div>;
 
   const handleAddToCart = () => {
-    if (product) addToCart(product, selectedLens);
+    if (product) {
+      addToCart(
+        product, 
+        selectedLens, 
+        prescriptionMethod === 'upload' ? prescriptionFile : null,
+        prescriptionMethod === 'manual' ? manualPrescription : null
+      );
+    }
   };
 
   return (
@@ -485,12 +498,22 @@ export const ProductDetails: React.FC = () => {
               </div>
               <h1 className="text-4xl font-serif font-bold text-slate-900 dark:text-white mb-2">{product!.name}</h1>
               <div className="flex items-center justify-between mt-3">
-                <p className="text-xl font-bold text-slate-900 dark:text-white">
-                  ₹{product!.price + selectedLens.price}
-                </p>
+                <div className="flex flex-col">
+                  <p className="text-xl font-bold text-slate-900 dark:text-white">
+                    ₹{product!.price + selectedLens.price}
+                  </p>
+                  {product!.stock < 5 && product!.stock > 0 && (
+                    <p className="text-xs text-red-500 font-medium animate-pulse">
+                      Hurry! Only {product!.stock} left in stock!
+                    </p>
+                  )}
+                  {product!.stock === 0 && (
+                     <p className="text-xs text-red-500 font-medium">Out of Stock</p>
+                  )}
+                </div>
                 <div className="flex items-center gap-3">
-                  <Button size="md" className="px-8" onClick={handleAddToCart}>
-                    Add to Bag
+                  <Button size="md" className="px-8" onClick={handleAddToCart} disabled={product!.stock === 0}>
+                    {product!.stock === 0 ? 'Out of Stock' : 'Add to Bag'}
                   </Button>
                   <button
                     type="button"
@@ -554,61 +577,173 @@ export const ProductDetails: React.FC = () => {
           )}
 
           <div className="border-t border-slate-200 dark:border-slate-700 py-6 space-y-6">
-            <h3 className="font-bold text-slate-900 dark:text-white">Select Lenses</h3>
-            <div className="space-y-3">
-              {loading ? (
-                [1, 2, 3, 4].map(i => (
-                  <div key={i} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div className="flex justify-between items-center mb-2">
-                      <Skeleton className="h-5 w-1/3" />
-                      <Skeleton className="h-5 w-16" />
-                    </div>
-                    <Skeleton className="h-4 w-3/4" />
-                  </div>
-                ))
-              ) : (
-                LENS_OPTIONS.map(option => (
-                  <motion.div 
-                    key={option.id}
-                    whileHover={{ scale: 1.01 }}
-                    whileTap={{ scale: 0.99 }}
-                    onClick={() => setSelectedLens(option)}
-                    className={`p-4 rounded-xl border-2 cursor-pointer transition-colors ${
-                      selectedLens.id === option.id 
-                        ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20 dark:border-brand-400' 
-                        : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800'
-                    }`}
-                  >
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="font-semibold text-slate-900 dark:text-white">{option.name}</span>
-                      <span className="text-slate-600 dark:text-slate-300">
-                        {option.price === 0 ? 'Free' : `+₹${option.price}`}
-                      </span>
-                    </div>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">{option.description}</p>
-                  </motion.div>
-                ))
-              )}
-            </div>
+            {product?.type !== 'contact-lenses' && (
+              <>
+                <h3 className="font-bold text-slate-900 dark:text-white">Select Lenses</h3>
+                <div className="space-y-3">
+                  {loading ? (
+                    [1, 2, 3, 4].map(i => (
+                      <div key={i} className="p-4 rounded-xl border border-slate-200 dark:border-slate-700">
+                        <div className="flex justify-between items-center mb-2">
+                          <Skeleton className="h-5 w-1/3" />
+                          <Skeleton className="h-5 w-16" />
+                        </div>
+                        <Skeleton className="h-4 w-3/4" />
+                      </div>
+                    ))
+                  ) : (
+                    LENS_OPTIONS.map(option => (
+                      <motion.div 
+                        key={option.id}
+                        whileHover={{ scale: 1.01 }}
+                        whileTap={{ scale: 0.99 }}
+                        onClick={() => setSelectedLens(option)}
+                        className={`p-4 rounded-xl border-2 cursor-pointer transition-colors ${
+                          selectedLens.id === option.id 
+                            ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20 dark:border-brand-400' 
+                            : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800'
+                        }`}
+                      >
+                        <div className="flex justify-between items-center mb-1">
+                          <span className="font-semibold text-slate-900 dark:text-white">{option.name}</span>
+                          <span className="text-slate-600 dark:text-slate-300">
+                            {option.price === 0 ? 'Free' : `+₹${option.price}`}
+                          </span>
+                        </div>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">{option.description}</p>
+                      </motion.div>
+                    ))
+                  )}
+                </div>
+              </>
+            )}
 
             <AnimatePresence>
-              {!loading && selectedLens.id !== 'frame_only' && (
+              {!loading && (selectedLens.id !== 'frame_only' || product?.type === 'contact-lenses') && (
                 <motion.div 
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-600">
-                    <label className="flex flex-col items-center justify-center cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors rounded-lg p-2">
-                      <UploadCloud className="w-8 h-8 text-slate-400 dark:text-slate-500 mb-2" />
-                      <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Upload Prescription</span>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">.jpg, .png, or .pdf</span>
-                      <input type="file" className="hidden" onChange={(e) => setPrescriptionFile(e.target.files?.[0] || null)} />
-                    </label>
-                    {prescriptionFile && (
-                      <div className="mt-3 flex items-center gap-2 text-sm text-green-600 dark:text-green-400 justify-center font-medium bg-green-50 dark:bg-green-900/20 p-2 rounded-lg">
-                        <Check className="w-4 h-4" /> {prescriptionFile.name}
+                  <div className="space-y-4 pt-2">
+                    <div className="flex gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
+                      <button
+                        className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${
+                          prescriptionMethod === 'upload'
+                            ? 'bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                        onClick={() => setPrescriptionMethod('upload')}
+                      >
+                        Upload Photo
+                      </button>
+                      <button
+                        className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${
+                          prescriptionMethod === 'manual'
+                            ? 'bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                        onClick={() => setPrescriptionMethod('manual')}
+                      >
+                        Enter Manually
+                      </button>
+                    </div>
+
+                    {prescriptionMethod === 'upload' ? (
+                      <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-600">
+                        <label className="flex flex-col items-center justify-center cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors rounded-lg p-2">
+                          <UploadCloud className="w-8 h-8 text-slate-400 dark:text-slate-500 mb-2" />
+                          <span className="text-sm font-medium text-slate-700 dark:text-slate-200">Upload Prescription</span>
+                          <span className="text-xs text-slate-500 dark:text-slate-400 mt-1">.jpg, .png, or .pdf</span>
+                          <input type="file" className="hidden" onChange={(e) => setPrescriptionFile(e.target.files?.[0] || null)} />
+                        </label>
+                        {prescriptionFile && (
+                          <div className="mt-3 flex items-center gap-2 text-sm text-green-600 dark:text-green-400 justify-center font-medium bg-green-50 dark:bg-green-900/20 p-2 rounded-lg">
+                            <Check className="w-4 h-4" /> {prescriptionFile.name}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-4">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div>
+                            <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">Right Eye (OD)</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              <input
+                                type="text"
+                                placeholder="SPH"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.rightEye.sph}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, rightEye: { ...prev.rightEye, sph: e.target.value } }))}
+                              />
+                              <input
+                                type="text"
+                                placeholder="CYL"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.rightEye.cyl || ''}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, rightEye: { ...prev.rightEye, cyl: e.target.value } }))}
+                              />
+                              <input
+                                type="text"
+                                placeholder="AXIS"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.rightEye.axis || ''}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, rightEye: { ...prev.rightEye, axis: e.target.value } }))}
+                              />
+                              <input
+                                type="text"
+                                placeholder="ADD"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.rightEye.add || ''}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, rightEye: { ...prev.rightEye, add: e.target.value } }))}
+                              />
+                            </div>
+                          </div>
+                          <div>
+                            <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">Left Eye (OS)</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              <input
+                                type="text"
+                                placeholder="SPH"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.leftEye.sph}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, leftEye: { ...prev.leftEye, sph: e.target.value } }))}
+                              />
+                              <input
+                                type="text"
+                                placeholder="CYL"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.leftEye.cyl || ''}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, leftEye: { ...prev.leftEye, cyl: e.target.value } }))}
+                              />
+                              <input
+                                type="text"
+                                placeholder="AXIS"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.leftEye.axis || ''}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, leftEye: { ...prev.leftEye, axis: e.target.value } }))}
+                              />
+                              <input
+                                type="text"
+                                placeholder="ADD"
+                                className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                                value={manualPrescription.leftEye.add || ''}
+                                onChange={(e) => setManualPrescription(prev => ({ ...prev, leftEye: { ...prev.leftEye, add: e.target.value } }))}
+                              />
+                            </div>
+                          </div>
+                        </div>
+                        <div>
+                          <h4 className="text-xs font-semibold text-slate-900 dark:text-white mb-2 uppercase tracking-wider">Pupillary Distance (PD)</h4>
+                          <input
+                            type="text"
+                            placeholder="e.g., 63 or 31.5/31.5"
+                            className="w-full text-sm px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder:text-slate-400 focus:ring-2 focus:ring-brand-500 outline-none"
+                            value={manualPrescription.pd || ''}
+                            onChange={(e) => setManualPrescription(prev => ({ ...prev, pd: e.target.value }))}
+                          />
+                        </div>
                       </div>
                     )}
                   </div>

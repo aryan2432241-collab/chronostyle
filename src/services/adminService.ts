@@ -1,5 +1,26 @@
-import { Product, Order, User } from '../types';
+import { Product, Order, User, Coupon } from '../types';
 import { api, endpoints } from './api';
+
+// --- COUPON SERVICES ---
+export const getAdminCoupons = async () => {
+  try {
+    const response = await api.get('/coupons');
+    return response.data as Coupon[];
+  } catch (error) {
+    console.error("Failed to fetch coupons", error);
+    return [];
+  }
+};
+
+export const createCoupon = async (coupon: Partial<Coupon>) => {
+  const response = await api.post('/coupons', coupon);
+  return response.data;
+};
+
+export const deleteCoupon = async (id: string) => {
+  await api.delete(`/coupons/${id}`);
+  return true;
+};
 
 // --- PRODUCT SERVICES ---
 export const getAdminProducts = async () => {

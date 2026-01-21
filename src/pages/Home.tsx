@@ -1,11 +1,12 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw } from 'lucide-react';
+import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
 import { Skeleton } from '../components/Skeleton';
+import { HomeCategoryGrid } from '../components/HomeCategoryGrid';
 import { Product } from '../types';
 import { api, endpoints } from '../services/api';
 
@@ -182,17 +183,50 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.6 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="w-full"
             >
-              <Link to="/shop">
-                <Button size="lg" className="shadow-brand-500/25 w-full sm:w-auto">
-                  Explore Collection
-                </Button>
-              </Link>
-              <Link to="/eye-test">
-                <Button variant="outline" size="lg" className="w-full sm:w-auto bg-white dark:bg-slate-800 dark:text-white dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700">
-                  Take Vision Test
-                </Button>
+              <p className="text-sm font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Shop By Category</p>
+              
+              <div className="space-y-4">
+                {/* Spectacles */}
+                <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white w-20">Eyeglasses</span>
+                    <Link to="/shop?category=eyeglasses&gender=men" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Men</Link>
+                    <Link to="/shop?category=eyeglasses&gender=women" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Women</Link>
+                    <Link to="/shop?category=eyeglasses&gender=kids" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Kids</Link>
+                    <Link to="/shop?category=eyeglasses&gender=unisex" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Unisex</Link>
+                </div>
+
+                {/* Sunglasses */}
+                <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white w-20">Sunglasses</span>
+                    <Link to="/shop?category=sunglasses&gender=men" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Men</Link>
+                    <Link to="/shop?category=sunglasses&gender=women" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Women</Link>
+                    <Link to="/shop?category=sunglasses&gender=kids" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Kids</Link>
+                    <Link to="/shop?category=sunglasses&gender=unisex" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">Unisex</Link>
+                </div>
+
+                {/* Contact Lenses */}
+                <div className="flex flex-wrap items-center gap-3">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white w-20">Contacts</span>
+                    <Link to="/shop?category=contact-lenses" className="px-3 py-1.5 text-xs font-medium rounded-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-colors">All Contact Lenses</Link>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.6 }}
+              className="mt-10"
+            >
+              <Link 
+                to="/eye-test"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-1 active:scale-95 group"
+              >
+                <ScanFace className="w-6 h-6 mr-3" />
+                Free Eye Test
+                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
               </Link>
             </motion.div>
             
@@ -217,7 +251,7 @@ export const Home: React.FC = () => {
                       <Star className="w-3.5 h-3.5 fill-current" />
                       <Star className="w-3.5 h-3.5 fill-current" />
                    </div>
-                   <p className="text-xs">Trusted by 50,000+ Customers</p>
+                   <p className="text-xs">Trusted by Customers</p>
                 </div>
             </motion.div>
           </div>
@@ -280,6 +314,9 @@ export const Home: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Categories Grid */}
+      <HomeCategoryGrid />
 
       {/* Featured Products */}
       <section className="py-24 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">

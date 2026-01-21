@@ -22,7 +22,7 @@ const CATEGORIES: ('men' | 'women' | 'unisex' | 'kids')[] =
 const COLORS = ['Black', 'Gold', 'Silver', 'Tortoise', 'Gunmetal', 'Blue', 'Transparent', 'Rose Gold'];
 
 // --- GENERATOR FUNCTION ---
-const generateProducts = (count: number): Product[] => {
+export const generateProducts = (count: number): Product[] => {
   const products: Product[] = [];
   
   // Add specific featured items first (High Quality manually defined)
@@ -37,7 +37,8 @@ const generateProducts = (count: number): Product[] => {
       rating: 4.9,
       image: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=800',
       description: 'Our signature lightweight titanium frames. Perfect for office wear.',
-      colors: ['Black', 'Gunmetal']
+      colors: ['Black', 'Gunmetal'],
+      stock: 15
     },
     {
       id: 'featured_2',
@@ -49,7 +50,8 @@ const generateProducts = (count: number): Product[] => {
       rating: 4.8,
       image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=800',
       description: 'Oversized statement sunglasses with polarized protection.',
-      colors: ['Tortoise', 'Black']
+      colors: ['Tortoise', 'Black'],
+      stock: 20
     },
     {
         id: 'featured_3',
@@ -61,7 +63,8 @@ const generateProducts = (count: number): Product[] => {
         rating: 4.7,
         image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=800',
         description: 'The intellectual look. Harry Potter style frames for the modern genius.',
-        colors: ['Gold', 'Black']
+        colors: ['Gold', 'Black'],
+        stock: 10
     }
   );
 
@@ -97,7 +100,8 @@ const generateProducts = (count: number): Product[] => {
       rating: parseFloat((4 + Math.random()).toFixed(1)),
       image: `${image}&random=${i}`, // Cache buster
       description: `Premium ${type} designed for ${category}. Features durable hinges and ${Math.random() > 0.5 ? 'matte' : 'glossy'} finish.`,
-      colors: COLORS.slice(Math.floor(Math.random() * 3), Math.floor(Math.random() * 3) + 3)
+      colors: COLORS.slice(Math.floor(Math.random() * 3), Math.floor(Math.random() * 3) + 3),
+      stock: Math.floor(Math.random() * 50) + 1
     });
   }
 

@@ -13,8 +13,10 @@ export const Shop: React.FC = () => {
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
   const categoryParam = searchParams.get('category');
+  const typeParam = searchParams.get('type');
   
   const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || 'all');
+  const [selectedType, setSelectedType] = useState<string>(typeParam || 'all');
   const [priceRange, setPriceRange] = useState<[number, number]>([0, Infinity]);
   const [selectedShape, setSelectedShape] = useState<string>('all');
   const [loading, setLoading] = useState(true);
@@ -23,6 +25,10 @@ export const Shop: React.FC = () => {
   const [compareIds, setCompareIds] = useState<string[]>([]);
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistLoading, setWishlistLoading] = useState(false);
+
+  useEffect(() => {
+    setSelectedCategory(categoryParam || 'all');
+  }, [categoryParam]);
 
    useEffect(() => {
      const title = 'Shop Eyeglasses & Sunglasses Online | OptiStyle India';
@@ -120,20 +126,29 @@ export const Shop: React.FC = () => {
 
   const filteredProducts = useMemo(() => {
     const base = products.filter(p => {
-      const catMatch = selectedCategory === 'all' || p.category === selectedCategory || (selectedCategory === 'sunglasses' && p.type === 'sunglasses');
-      const priceMatch = p.price >= priceRange[0] && p.price <= priceRange[1];
-      const shapeMatch = selectedShape === 'all' || p.shape === selectedShape;
-      return catMatch && priceMatch && shapeMatch;
+      const normalizedSelectedCategory = selectedCategory.toLowerCase();
+      const normalizedProductCategory = p.category?.toLowerCase() || '';
+      
+      const catMatch = normalizedSelectedCategory === 'all' || normalizedProductCategory === normalizedSelectedCategory;
+      const typeMatch = selectedType === 'all' || p.type === selectedType;
+      const priceMatch = Number(p.price) >= priceRange[0] && Number(p.price) <= priceRange[1];
+      
+      // Contact lenses don't have shapes, so ignore shape filter if contact lenses are selected
+      const shapeMatch = selectedType === 'contact-lenses' 
+        ? true 
+        : selectedShape === 'all' || p.shape === selectedShape;
+        
+      return catMatch && typeMatch && priceMatch && shapeMatch;
     });
 
     if (sortOption === 'priceAsc') {
-      return [...base].sort((a, b) => a.price - b.price);
+      return [...base].sort((a, b) => Number(a.price) - Number(b.price));
     }
     if (sortOption === 'priceDesc') {
-      return [...base].sort((a, b) => b.price - a.price);
+      return [...base].sort((a, b) => Number(b.price) - Number(a.price));
     }
     return base;
-  }, [products, selectedCategory, priceRange, selectedShape, sortOption]);
+  }, [products, selectedCategory, selectedType, priceRange, selectedShape, sortOption]);
 
   const compareProducts = useMemo(
     () => products.filter(p => compareIds.includes(p.id)),
@@ -168,24 +183,24 @@ export const Shop: React.FC = () => {
       <div className="flex flex-col md:flex-row gap-12">
         {/* Sidebar Filters */}
         <div className="w-full md:w-64 shrink-0 space-y-8">
-            {/* Categories */}
+            {/* Product Type */}
             <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Categories</h3>
+                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Product Type</h3>
                 <div className="space-y-2">
-                    {['all', 'eyeglasses', 'sunglasses', 'computer-glasses'].map(cat => (
-                        <label key={cat} className="flex items-center gap-2 cursor-pointer group">
-                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedCategory === cat ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
-                                {selectedCategory === cat && <div className="w-2 h-2 rounded-full bg-white" />}
+                    {['all', 'eyeglasses', 'sunglasses', 'contact-lenses', 'computer-glasses'].map(type => (
+                        <label key={type} className="flex items-center gap-2 cursor-pointer group">
+                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedType === type ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
+                                {selectedType === type && <div className="w-2 h-2 rounded-full bg-white" />}
                             </div>
                             <input 
                                 type="radio" 
-                                name="category" 
+                                name="type" 
                                 className="hidden" 
-                                checked={selectedCategory === cat} 
-                                onChange={() => setSelectedCategory(cat)} 
+                                checked={selectedType === type} 
+                                onChange={() => setSelectedType(type)} 
                             />
-                            <span className={`text-sm capitalize ${selectedCategory === cat ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
-                                {cat.replace('-', ' ')}
+                            <span className={`text-sm capitalize ${selectedType === type ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
+                                {type.replace('-', ' ')}
                             </span>
                         </label>
                     ))}

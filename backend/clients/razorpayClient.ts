@@ -18,7 +18,7 @@ if (!ENV.RAZORPAY.KEY_ID || !ENV.RAZORPAY.KEY_SECRET) {
   }
 }
 
-export const getRazorpayClient = (): Razorpay => {
+export const getRazorpayClient = () => {
   if (!razorpayInstance) {
     throw new Error("Razorpay client is not initialized. Missing API Keys.");
   }

@@ -14,7 +14,9 @@ import {
   Undo2,
   ShieldAlert,
   Activity,
-  ArrowLeft
+  ArrowLeft,
+  LayoutTemplate,
+  Ticket
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { AdminOverview } from '../components/admin/AdminOverview';
@@ -24,23 +26,29 @@ import { AdminUsers } from '../components/admin/AdminUsers';
 import { AdminSystem } from '../components/admin/AdminSystem'; 
 import { AdminRefunds } from '../components/admin/AdminRefunds';
 import { AdminLogs } from '../components/admin/AdminLogs';
+import { AdminNotifications } from '../components/admin/AdminNotifications';
 import { AdminApprovals } from '../components/admin/AdminApprovals';
+import { AdminContent } from '../components/admin/AdminContent';
+import { AdminCoupons } from '../components/admin/AdminCoupons';
 import { Logo } from '../components/Logo';
 
-type View = 'overview' | 'products' | 'orders' | 'refunds' | 'users' | 'system' | 'logs' | 'approvals';
+type View = 'overview' | 'products' | 'orders' | 'refunds' | 'users' | 'system' | 'logs' | 'approvals' | 'content' | 'coupons';
 
 export const AdminDashboard: React.FC = () => {
   const { logout, user } = useAuth();
   const [currentView, setCurrentView] = useState<View>('overview');
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
 
   // --- NAVIGATION CONFIG ---
   const navItems = [
     { id: 'overview', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'products', label: 'Products', icon: ShoppingBag },
+    { id: 'coupons', label: 'Coupons', icon: Ticket },
     { id: 'orders', label: 'Orders', icon: Package },
     { id: 'refunds', label: 'Refund Requests', icon: Undo2 },
     { id: 'users', label: 'User Management', icon: Users },
+    { id: 'content', label: 'Home Content', icon: LayoutTemplate },
     { id: 'approvals', label: 'Approvals', icon: ShieldAlert },
     { id: 'system', label: 'System Control', icon: Settings },
     { id: 'logs', label: 'Audit Logs', icon: Activity },
@@ -50,9 +58,11 @@ export const AdminDashboard: React.FC = () => {
     switch (currentView) {
       case 'overview': return <AdminOverview onViewChange={setCurrentView} />;
       case 'products': return <AdminProducts />;
+      case 'coupons': return <AdminCoupons />;
       case 'orders': return <AdminOrders />;
       case 'refunds': return <AdminRefunds />;
       case 'users': return <AdminUsers />;
+      case 'content': return <AdminContent />;
       case 'system': return <AdminSystem />;
       case 'logs': return <AdminLogs />;
       case 'approvals': return <AdminApprovals />;
@@ -136,14 +146,18 @@ export const AdminDashboard: React.FC = () => {
              </div>
           </div>
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 relative">
              <div className="px-3 py-1 bg-brand-50 dark:bg-brand-900/20 text-brand-600 dark:text-brand-400 text-xs font-medium rounded-full border border-brand-200 dark:border-brand-900/30 hidden sm:block">
                 Admin Console
              </div>
-             <button className="p-2 text-slate-400 hover:text-slate-900 dark:hover:text-white relative transition-colors">
+             <button 
+               className="p-2 text-slate-400 hover:text-slate-900 dark:hover:text-white relative transition-colors"
+               onClick={() => setIsNotificationsOpen(!isNotificationsOpen)}
+             >
                 <Bell className="w-5 h-5" />
                 <span className="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
              </button>
+             <AdminNotifications isOpen={isNotificationsOpen} onClose={() => setIsNotificationsOpen(false)} />
           </div>
         </header>
 

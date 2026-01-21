@@ -1,6 +1,6 @@
 
 import React, { createContext, useContext, useReducer } from 'react';
-import { CartItem, Product, LensOption } from '../types';
+import { CartItem, Product, LensOption, ManualPrescription } from '../types';
 
 interface CartState {
   items: CartItem[];
@@ -18,7 +18,7 @@ type Action =
 const CartContext = createContext<{
   state: CartState;
   dispatch: React.Dispatch<Action>;
-  addToCart: (product: Product, lens: LensOption, prescriptionFile?: File | null) => void;
+  addToCart: (product: Product, lens: LensOption, prescriptionFile?: File | null, manualPrescription?: ManualPrescription | null) => void;
 } | undefined>(undefined);
 
 const cartReducer = (state: CartState, action: Action): CartState => {
@@ -68,14 +68,15 @@ const calculateTotal = (items: CartItem[]) => {
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false, total: 0 });
 
-  const addToCart = (product: Product, lens: LensOption, prescriptionFile?: File | null) => {
+  const addToCart = (product: Product, lens: LensOption, prescriptionFile?: File | null, manualPrescription?: ManualPrescription | null) => {
     dispatch({ 
       type: 'ADD_ITEM', 
       payload: { 
         ...product, 
         quantity: 1, 
         selectedLens: lens,
-        prescriptionFile 
+        prescriptionFile,
+        manualPrescription
       } 
     });
   };
