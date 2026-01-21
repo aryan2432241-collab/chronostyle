@@ -88,7 +88,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Effect: Switch cart when user changes
   useEffect(() => {
-    const key = getStorageKey(user?.uid);
+    const key = getStorageKey(user?.id);
     try {
       const stored = localStorage.getItem(key);
       if (stored) {
@@ -105,7 +105,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Effect: Save cart to localStorage whenever state changes
   useEffect(() => {
-    const key = getStorageKey(user?.uid);
+    const key = getStorageKey(user?.id);
     localStorage.setItem(key, JSON.stringify(state));
   }, [state, user]);
 
