@@ -203,7 +203,7 @@ export const Contact: React.FC = () => {
                                     value={formData.name}
                                     onChange={handleChange}
                                     className="w-full p-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all dark:text-white"
-                                    placeholder="prabhat"
+                                    placeholder="User"
                                 />
                             </div>
                             <div>
@@ -215,7 +215,7 @@ export const Contact: React.FC = () => {
                                     value={formData.email}
                                     onChange={handleChange}
                                     className="w-full p-3 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all dark:text-white"
-                                    placeholder="prabhat@example.com"
+                                    placeholder="User@example.com"
                                 />
                             </div>
                         </div>

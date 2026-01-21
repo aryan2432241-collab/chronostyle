@@ -50,7 +50,7 @@ export const Register: React.FC = () => {
               className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400"
               value={form.name}
               onChange={(e) => setForm({...form, name: e.target.value})}
-              placeholder="prabhat"
+              placeholder="User"
             />
           </div>
           <div>
@@ -61,7 +61,7 @@ export const Register: React.FC = () => {
               className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400"
               value={form.email}
               onChange={(e) => setForm({...form, email: e.target.value})}
-              placeholder="prabhat@example.com"
+              placeholder="User@example.com"
             />
           </div>
           <div>
