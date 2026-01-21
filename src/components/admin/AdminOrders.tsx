@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { getAdminOrders, updateOrderStatus } from '../../services/adminService';
 import { exportAdminData } from '../../services/api';
 import { Order } from '../../types';
-import { Search, Eye, Filter, Download, FileSpreadsheet, Package, Truck, CheckCircle, Clock } from 'lucide-react';
+import { Search, Eye, Filter, Download, FileSpreadsheet, Package, Truck, CheckCircle, Clock, X, MapPin, Phone, Mail, CreditCard, User } from 'lucide-react';
 import { Button } from '../Button';
 
 export const AdminOrders: React.FC = () => {
@@ -10,6 +10,7 @@ export const AdminOrders: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState<string>('all');
   const [loading, setLoading] = useState(true);
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
     fetchOrders();
@@ -26,6 +27,9 @@ export const AdminOrders: React.FC = () => {
     await updateOrderStatus(id, newStatus);
     const updated = await getAdminOrders();
     setOrders(updated);
+    if (selectedOrder && selectedOrder.id === id) {
+        setSelectedOrder(updated.find(o => o.id === id) || null);
+    }
   };
 
   const filteredOrders = orders.filter(o => {
@@ -139,7 +143,11 @@ export const AdminOrders: React.FC = () => {
                           </div>
                        </td>
                        <td className="p-4 text-right">
-                          <button className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors" title="View Details">
+                          <button 
+                            className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors" 
+                            title="View Details"
+                            onClick={() => setSelectedOrder(order)}
+                          >
                              <Eye className="w-4 h-4" />
                           </button>
                        </td>
@@ -149,6 +157,162 @@ export const AdminOrders: React.FC = () => {
            </tbody>
         </table>
       </div>
+
+      {/* ORDER DETAILS MODAL */}
+      {selectedOrder && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" onClick={() => setSelectedOrder(null)}>
+          <div className="bg-slate-900 w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-800" onClick={e => e.stopPropagation()}>
+            
+            {/* Header */}
+            <div className="flex justify-between items-center p-6 border-b border-slate-800 sticky top-0 bg-slate-900 z-10">
+              <div>
+                <h2 className="text-xl font-bold text-white flex items-center gap-3">
+                  Order #{selectedOrder.id.substring(0, 8)}
+                  <span className={`px-3 py-1 rounded-full text-xs border ${getStatusColor(selectedOrder.status)}`}>
+                    {selectedOrder.status.toUpperCase()}
+                  </span>
+                </h2>
+                <p className="text-slate-400 text-sm mt-1">
+                   Placed on {new Date(selectedOrder.date).toLocaleString()}
+                </p>
+              </div>
+              <button 
+                onClick={() => setSelectedOrder(null)}
+                className="p-2 hover:bg-slate-800 rounded-full text-slate-400 hover:text-white transition-colors"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-6 grid grid-cols-1 lg:grid-cols-3 gap-8">
+               
+               {/* Left Column: Items */}
+               <div className="lg:col-span-2 space-y-6">
+                  <h3 className="text-lg font-semibold text-white mb-4">Items ({selectedOrder.items.length})</h3>
+                  <div className="space-y-4">
+                    {selectedOrder.items.map((item, index) => (
+                      <div key={index} className="flex gap-4 p-4 bg-slate-950/50 rounded-xl border border-slate-800">
+                        <div className="w-20 h-20 bg-white rounded-lg overflow-hidden flex-shrink-0">
+                          <img src={item.image} alt={item.name} className="w-full h-full object-contain p-2" />
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <h4 className="font-medium text-slate-200">{item.name}</h4>
+                              <p className="text-sm text-slate-400 capitalize">{item.type} • {item.shape}</p>
+                            </div>
+                            <p className="font-semibold text-slate-200">₹{item.price.toLocaleString()}</p>
+                          </div>
+                          
+                          {/* Lens Details */}
+                          {item.selectedLens && (
+                            <div className="mt-3 text-sm bg-slate-900 p-2 rounded border border-slate-800/50">
+                              <p className="text-slate-300"><span className="text-slate-500">Lens:</span> {item.selectedLens.name} (+₹{item.selectedLens.price})</p>
+                            </div>
+                          )}
+
+                          {/* Prescription Details */}
+                          {(item.prescriptionFile || item.manualPrescription) && (
+                            <div className="mt-2 text-xs text-brand-400 flex items-center gap-1">
+                                <FileSpreadsheet className="w-3 h-3" />
+                                Prescription Attached
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+               </div>
+
+               {/* Right Column: Customer & Payment */}
+               <div className="space-y-6">
+                  
+                  {/* Customer Info */}
+                  <div className="bg-slate-950/50 p-5 rounded-xl border border-slate-800 space-y-4">
+                     <h3 className="font-semibold text-white flex items-center gap-2">
+                        <User className="w-4 h-4 text-brand-500" /> Customer Details
+                     </h3>
+                     <div className="space-y-3 text-sm">
+                        <div className="flex items-start gap-3">
+                           <div className="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-400">
+                              <User className="w-4 h-4" />
+                           </div>
+                           <div>
+                              <p className="text-slate-200 font-medium">{selectedOrder.user.name}</p>
+                              <p className="text-slate-500 text-xs">ID: {selectedOrder.userId}</p>
+                           </div>
+                        </div>
+                        <div className="flex items-center gap-3 text-slate-400">
+                           <Mail className="w-4 h-4" />
+                           <span>{selectedOrder.user.email}</span>
+                        </div>
+                        <div className="flex items-center gap-3 text-slate-400">
+                           <Phone className="w-4 h-4" />
+                           <span>{selectedOrder.user.phone || 'N/A'}</span>
+                        </div>
+                     </div>
+                  </div>
+
+                  {/* Shipping Address */}
+                  <div className="bg-slate-950/50 p-5 rounded-xl border border-slate-800 space-y-4">
+                     <h3 className="font-semibold text-white flex items-center gap-2">
+                        <MapPin className="w-4 h-4 text-brand-500" /> Shipping Address
+                     </h3>
+                     <p className="text-sm text-slate-400 leading-relaxed">
+                        {selectedOrder.user.address}<br/>
+                        {selectedOrder.user.city}, {selectedOrder.user.state} {selectedOrder.user.zip}
+                     </p>
+                  </div>
+
+                  {/* Payment Summary */}
+                  <div className="bg-slate-950/50 p-5 rounded-xl border border-slate-800 space-y-4">
+                     <h3 className="font-semibold text-white flex items-center gap-2">
+                        <CreditCard className="w-4 h-4 text-brand-500" /> Payment Summary
+                     </h3>
+                     <div className="space-y-2 text-sm">
+                        <div className="flex justify-between text-slate-400">
+                           <span>Subtotal</span>
+                           <span>₹{selectedOrder.total.toLocaleString()}</span>
+                        </div>
+                        {selectedOrder.taxBreakdown && (
+                           <div className="flex justify-between text-slate-400">
+                              <span>GST ({selectedOrder.taxBreakdown.rate}%)</span>
+                              <span>₹{selectedOrder.taxBreakdown.gstAmount.toLocaleString()}</span>
+                           </div>
+                        )}
+                        <div className="border-t border-slate-800 pt-2 mt-2 flex justify-between font-bold text-white text-base">
+                           <span>Total</span>
+                           <span>₹{selectedOrder.total.toLocaleString()}</span>
+                        </div>
+                        <div className="pt-2 text-xs text-center text-slate-500 uppercase tracking-wider font-bold">
+                           Paid via {selectedOrder.paymentMethod}
+                        </div>
+                     </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="grid grid-cols-2 gap-3">
+                     <select 
+                        className="bg-slate-800 text-white text-sm p-3 rounded-lg border border-slate-700 outline-none focus:border-brand-500"
+                        value={selectedOrder.status}
+                        onChange={(e) => handleStatusChange(selectedOrder.id, e.target.value as any)}
+                     >
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                     </select>
+                     <Button variant="outline" className="border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs">
+                        Download Invoice
+                     </Button>
+                  </div>
+
+               </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

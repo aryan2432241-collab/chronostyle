@@ -7,7 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { SystemProvider, useSystem } from './context/SystemContext';
 import { Navbar } from './components/Navbar';
 import { CartDrawer } from './components/CartDrawer';
-import { AIStylist } from './components/AIStylist';
+// import { AIStylist } from './components/AIStylist';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Footer } from './components/Footer';
 import { FullScreenLoader } from './components/Loader';
@@ -75,19 +75,29 @@ const Layout: React.FC = () => {
     return <FullScreenLoader />;
   }
 
+  // Admin Warning Banner for Maintenance Mode
+  const adminMaintenanceBanner = settings.maintenanceMode && isAdmin && (
+    <div className="bg-red-600 text-white text-center py-2 px-4 text-sm font-bold sticky top-0 z-[60] shadow-md animate-pulse">
+      ⚠️ MAINTENANCE MODE IS ACTIVE - The public site is currently offline for users.
+    </div>
+  );
+
   if (settings.maintenanceMode && !isAdmin && !location.pathname.startsWith('/login') && !location.pathname.startsWith('/admin')) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 text-center px-4 font-sans">
-        <div className="w-24 h-24 bg-slate-200 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6 animate-pulse">
-           <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-slate-500 dark:text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        <div className="w-24 h-24 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-6 animate-pulse">
+           <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-red-600 dark:text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
            </svg>
         </div>
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Under Maintenance</h1>
-        <p className="text-slate-600 dark:text-slate-400 max-w-md mx-auto">
-          We are currently upgrading our systems to serve you better. We'll be back online shortly.
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Under Maintenance</h1>
+        <p className="text-lg font-semibold text-red-600 dark:text-red-400 mb-4">
+            ⚠️ Site is currently in Maintenance Mode
         </p>
-        <div className="mt-8">
+        <p className="text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
+          {settings.bannerMessage || "We are currently upgrading our systems to serve you better. We'll be back online shortly."}
+        </p>
+        <div className="mt-4">
             <a href="/#/login" className="text-sm text-brand-600 hover:underline">Admin Login</a>
         </div>
       </div>
@@ -96,6 +106,7 @@ const Layout: React.FC = () => {
   
   return (
     <div className="min-h-screen flex flex-col font-sans text-slate-900 bg-white dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+      {adminMaintenanceBanner}
       {!isAdminRoute && <Navbar />}
       <CartDrawer />
       <main className="flex-grow">
@@ -240,7 +251,7 @@ const Layout: React.FC = () => {
           </Suspense>
         </AnimatePresence>
       </main>
-      <AIStylist />
+      {/* <AIStylist /> */}
       {!isAdminRoute && <Footer isAdmin={isAdmin} />}
     </div>
   );

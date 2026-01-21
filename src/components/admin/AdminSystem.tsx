@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { getSystemSettings, updateSystemSettings, createApprovalRequest } from '../../services/api';
-import { Save, Power, Bot, ShoppingCart, AlertTriangle, FileText, Loader, Lock, CheckCircle, RotateCcw, Trash2 } from 'lucide-react';
+import { getSystemSettings, updateSystemSettings } from '../../services/api';
+import { Save, Power, Bot, FileText, Loader, Lock, RotateCcw, Trash2 } from 'lucide-react';
 import { Button } from '../Button';
 import { useSystem } from '../../context/SystemContext';
 
@@ -14,7 +14,6 @@ export const AdminSystem: React.FC = () => {
       bannerMessage: ''
   });
   const [loading, setLoading] = useState(true);
-  const [requesting, setRequesting] = useState(false);
   const [originalSettings, setOriginalSettings] = useState<any>(null);
 
   useEffect(() => {
@@ -57,29 +56,8 @@ export const AdminSystem: React.FC = () => {
       }
   };
 
-  const requestMaintenanceToggle = async () => {
-      const newVal = !settings.maintenanceMode;
-      const action = newVal ? "ENABLE" : "DISABLE";
-      
-      if(!window.confirm(`Request to ${action} Maintenance Mode? This requires peer approval.`)) return;
-
-      setRequesting(true);
-      try {
-          // Submit approval request instead of direct update
-          await createApprovalRequest('MAINTENANCE_TOGGLE', { maintenanceMode: newVal });
-          alert("Request submitted. Another admin must approve this action.");
-      } catch (e) {
-          alert("Failed to submit request.");
-      }
-      setRequesting(false);
-  };
-
   const toggle = (key: keyof typeof settings) => {
-      if (key === 'maintenanceMode') {
-          requestMaintenanceToggle();
-      } else {
-          setSettings(prev => ({ ...prev, [key]: !prev[key] }));
-      }
+      setSettings(prev => ({ ...prev, [key]: !prev[key] }));
   };
 
   const hasChanges = JSON.stringify(settings) !== JSON.stringify(originalSettings);
@@ -95,7 +73,7 @@ export const AdminSystem: React.FC = () => {
           </div>
           <div>
               <h3 className="font-bold text-slate-900 dark:text-white text-lg">System Governance</h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">Critical actions (like Maintenance Mode) are protected by Multi-Admin Approval.</p>
+              <p className="text-slate-600 dark:text-slate-400 text-sm">Critical actions are protected. Changes take effect immediately upon save.</p>
           </div>
       </div>
 
@@ -110,11 +88,10 @@ export const AdminSystem: React.FC = () => {
               <div className="flex items-center justify-between">
                   <div>
                       <p className="font-bold text-slate-800 dark:text-white">Maintenance Mode</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">Take site offline. Requires Approval.</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Take site offline. Use with caution.</p>
                   </div>
                   <button 
                     onClick={() => toggle('maintenanceMode')} 
-                    disabled={requesting}
                     className={`w-12 h-6 rounded-full transition-colors relative cursor-pointer ${settings.maintenanceMode ? 'bg-red-600' : 'bg-slate-300 dark:bg-slate-700'}`}
                   >
                       <div className={`absolute top-1 w-4 h-4 bg-white rounded-full transition-transform ${settings.maintenanceMode ? 'left-7' : 'left-1'}`}></div>

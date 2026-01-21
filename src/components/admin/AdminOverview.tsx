@@ -139,7 +139,7 @@ export const AdminOverview: React.FC<{ onViewChange: (view: any) => void }> = ({
                     <AlertTriangle className="w-5 h-5 shrink-0 text-red-500" />
                     <div>
                         <p className="font-medium text-sm">Failed Payments</p>
-                        <p className="text-xs text-slate-500">2 errors detected.</p>
+                        <p className="text-xs text-slate-500">{stats.failedOrders} errors detected.</p>
                     </div>
                   </div>
               </div>

@@ -26,6 +26,8 @@ import {
   upsertReview
 } from './services/db.js';
 import { verifyUser, type AuthRequest } from './middleware/authMiddleware.js';
+import { optionalAuth } from './middleware/optionalAuth.js';
+import { maintenanceMiddleware } from './middleware/maintenanceMiddleware.js';
 
 const PORT = parseInt(ENV.PORT) || 5000;
 const app = express();
@@ -33,6 +35,10 @@ const app = express();
 // Enable CORS for all origins (Simplest for production separation)
 app.use(cors());
 app.use(express.json());
+
+// Global Middleware
+app.use(optionalAuth); // Populate req.user if token exists
+app.use(maintenanceMiddleware); // Block non-admins if maintenance mode is ON
 
 // --- ROUTES ---
 app.use('/api/payment', paymentRoutes);

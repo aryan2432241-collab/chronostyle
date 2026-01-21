@@ -91,6 +91,10 @@ export const createOrderInDB = async (order: Order) => {
     if (order.userId) {
         userOrdersCache.delete(order.userId); // Invalidate user orders
     }
+
+    // Update Analytics for dashboard
+    await updateAnalytics(order.total || 0, order.paymentMethod);
+    
     return true;
   } catch (error) {
     console.error("DB Create Order Error:", error);

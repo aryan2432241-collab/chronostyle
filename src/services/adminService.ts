@@ -118,16 +118,28 @@ export const getDashboardStats = async () => {
       .filter(o => o.status === 'cod_pending')
       .reduce((acc, o) => acc + (o.total || 0), 0);
 
-    const paymentSplit = stats.paymentSplit || {
+    const failedOrders = orders.filter(o => o.status === 'failed').length;
+
+    // Always calculate split from actual orders to ensure consistency with totalOrders
+    const paymentSplit = {
       online: onlineOrders.length,
       cod: codOrders.length
     };
 
+    // Calculate total revenue from actual orders (excluding failed/cancelled)
+    // We use all orders for "Gross Volume" if preferred, but usually failed orders don't count as revenue.
+    // However, to match "Total Orders" count which includes everything, we might need to be careful.
+    // Given the request "total revenue should be correct", we will sum up all NON-FAILED orders.
+    const calculatedRevenue = orders
+      .filter(o => o.status !== 'failed' && o.status !== 'cancelled')
+      .reduce((acc, o) => acc + (o.total || 0), 0);
+
     return {
-      totalRevenue: stats.totalRevenue || 0,
+      totalRevenue: Math.max(stats.totalRevenue || 0, calculatedRevenue),
       pendingCODRevenue,
-      totalOrders: stats.totalOrders || orders.length,
+      totalOrders: Math.max(stats.totalOrders || 0, orders.length),
       pendingOrders,
+      failedOrders,
       totalUsers: stats.totalUsers || 0,
       lowStock: stats.lowStock || 0,
       paymentSplit
@@ -138,6 +150,7 @@ export const getDashboardStats = async () => {
       totalRevenue: 0,
       totalOrders: 0,
       pendingOrders: 0,
+      failedOrders: 0,
       totalUsers: 0,
       lowStock: 0,
       pendingCODRevenue: 0,

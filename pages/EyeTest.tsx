@@ -256,7 +256,7 @@ export const EyeTest: React.FC = () => {
                         className="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-shadow" 
                         value={userInfo.name}
                         onChange={(e) => setUserInfo({...userInfo, name: e.target.value})}
-                        placeholder="e.g. John Doe"
+                        placeholder="e.g. prabhat"
                     />
                   </div>
                   <div className="flex gap-4">
@@ -312,7 +312,7 @@ export const EyeTest: React.FC = () => {
                     <div className="text-xl tracking-widest opacity-80 mb-1">#### #### #### ####</div>
                     <div className="flex justify-between text-xs opacity-60">
                         <span>VALID THRU 12/28</span>
-                        <span>JOHN DOE</span>
+                        <span>prabhat</span>
                     </div>
                  </div>
               </div>

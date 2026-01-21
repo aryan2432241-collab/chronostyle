@@ -13,23 +13,12 @@ export const api = axios.create({
   },
 });
 
-// Request Interceptor: Attach ID Token for protected routes
+// Request Interceptor: Attach ID Token for protected routes AND whenever user is logged in (for optional auth)
 api.interceptors.request.use(async (config) => {
-    const url = config.url || '';
-    if (
-      url.includes('/admin') ||
-      url.includes('/payment') ||
-      url.includes('/orders') ||
-      url.includes('/wishlist') ||
-      url.includes('/reviews') ||
-      url.includes('/content') ||
-      url.includes('/coupons')
-    ) {
-        const user = auth?.currentUser;
-        if (user) {
-            const token = await user.getIdToken();
-            config.headers.Authorization = `Bearer ${token}`;
-        }
+    const user = auth?.currentUser;
+    if (user) {
+        const token = await user.getIdToken();
+        config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
 });
