@@ -52,6 +52,7 @@ export const AdminOrders: React.FC = () => {
       case 'delivered': return 'bg-emerald-950/30 text-emerald-400 border-emerald-900';
       case 'shipped': return 'bg-purple-950/30 text-purple-400 border-purple-900';
       case 'processing': return 'bg-blue-950/30 text-blue-400 border-blue-900';
+      case 'cancelled': return 'bg-red-950/30 text-red-400 border-red-900';
       default: return 'bg-amber-950/30 text-amber-400 border-amber-900';
     }
   };
@@ -61,6 +62,7 @@ export const AdminOrders: React.FC = () => {
       case 'delivered': return <CheckCircle className="w-3.5 h-3.5" />;
       case 'shipped': return <Truck className="w-3.5 h-3.5" />;
       case 'processing': return <Package className="w-3.5 h-3.5" />;
+      case 'cancelled': return <X className="w-3.5 h-3.5" />;
       default: return <Clock className="w-3.5 h-3.5" />;
     }
   };
@@ -94,6 +96,7 @@ export const AdminOrders: React.FC = () => {
                     <option value="processing">Processing</option>
                     <option value="shipped">Shipped</option>
                     <option value="delivered">Delivered</option>
+                    <option value="cancelled">Cancelled</option>
                 </select>
               </div>
             </div>
@@ -148,6 +151,7 @@ export const AdminOrders: React.FC = () => {
                                 <option value="processing" className="bg-slate-800 text-slate-200">Processing</option>
                                 <option value="shipped" className="bg-slate-800 text-slate-200">Shipped</option>
                                 <option value="delivered" className="bg-slate-800 text-slate-200">Delivered</option>
+                                <option value="cancelled" className="bg-slate-800 text-slate-200">Cancelled</option>
                              </select>
                           </div>
                        </td>

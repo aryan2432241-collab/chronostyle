@@ -91,6 +91,7 @@ export const AdminOverview: React.FC<{ onViewChange: (view: any) => void }> = ({
                           status === 'delivered' ? 'bg-emerald-950/30 border-emerald-900 text-emerald-400' :
                           status === 'cod_pending' ? 'bg-amber-950/30 border-amber-900 text-amber-400' :
                           status === 'processing' ? 'bg-blue-950/30 border-blue-900 text-blue-400' :
+                          status === 'cancelled' ? 'bg-red-950/30 border-red-900 text-red-400' :
                           'bg-slate-800 border-slate-700 text-slate-400'
                         }`}>
                           {status.replace('_', ' ')}
