@@ -15,7 +15,11 @@ let memoryCache: CachedData | null = null;
 const fetchAndCache = async (): Promise<Product[]> => {
   try {
     const response = await api.get(endpoints.products);
-    const products = response.data as Product[];
+    let products = response.data as Product[];
+    
+    // Filter out invalid products (missing id, name, or price)
+    products = products.filter(p => p && p.id && p.name && (p.price !== undefined && p.price !== null));
+
     const now = Date.now();
     
     const cacheData = { products, timestamp: now };
@@ -28,7 +32,7 @@ const fetchAndCache = async (): Promise<Product[]> => {
       console.warn("Failed to save to localStorage", e);
     }
     
-    console.log("✅ [CLIENT] Cache Updated from API");
+    console.log(`✅ [CLIENT] Cache Updated from API (${products.length} items)`);
     return products;
   } catch (error) {
     console.error("Failed to fetch products", error);

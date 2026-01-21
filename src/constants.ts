@@ -65,6 +65,19 @@ export const generateProducts = (count: number): Product[] => {
         description: 'The intellectual look. Harry Potter style frames for the modern genius.',
         colors: ['Gold', 'Black'],
         stock: 10
+    },
+    {
+      id: 'featured_4',
+      name: 'AquaSoft Daily Comfort',
+      price: 1200,
+      category: 'unisex',
+      type: 'contact-lenses',
+      shape: 'round',
+      rating: 4.8,
+      image: 'https://images.unsplash.com/photo-1629452033622-793d562479e3?auto=format&fit=crop&q=80&w=800',
+      description: 'Daily disposable contact lenses for maximum hydration and comfort.',
+      colors: ['Transparent'],
+      stock: 50
     }
   );
 
@@ -72,7 +85,12 @@ export const generateProducts = (count: number): Product[] => {
   for (let i = 0; i < count; i++) {
     const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
     const category = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
-    const type = Math.random() > 0.7 ? 'sunglasses' : 'eyeglasses'; // 30% sunglasses
+    
+    const rand = Math.random();
+    let type: 'eyeglasses' | 'sunglasses' | 'contact-lenses' = 'eyeglasses';
+    if (rand > 0.85) type = 'contact-lenses';
+    else if (rand > 0.6) type = 'sunglasses';
+
     const adj = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)];
     const noun = NOUNS[Math.floor(Math.random() * NOUNS.length)];
     const price = Math.floor(Math.random() * (35 - 5) + 5) * 100 + 99; // 599 to 3599 roughly
@@ -84,6 +102,8 @@ export const generateProducts = (count: number): Product[] => {
         // Fallback to picsum if unsplash source is flaky or strict
         if (i % 2 === 0) image = 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=800';
         else image = 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&q=80&w=800';
+    } else if (type === 'contact-lenses') {
+        image = 'https://images.unsplash.com/photo-1629452033622-793d562479e3?auto=format&fit=crop&q=80&w=800';
     } else {
         if (category === 'men') image = 'https://images.unsplash.com/photo-1563907572-c28383a1529c?auto=format&fit=crop&q=80&w=800';
         else if (category === 'women') image = 'https://images.unsplash.com/photo-1614713568917-41a9705a6875?auto=format&fit=crop&q=80&w=800';

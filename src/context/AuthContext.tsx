@@ -67,7 +67,18 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             (async () => {
               try {
                 const userRef = doc(db, "users", fbUser.uid);
-                const snap = await getDoc(userRef);
+                
+                // Create a timeout promise that rejects after 2.5 seconds
+                const timeout = new Promise((_, reject) => 
+                  setTimeout(() => reject(new Error("Firestore timeout")), 2500)
+                );
+
+                // Race the Firestore fetch against the timeout
+                const snap: any = await Promise.race([
+                  getDoc(userRef),
+                  timeout
+                ]);
+
                 if (snap.exists()) {
                   const data = snap.data() as any;
                   let role = data.role || (fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user');
@@ -98,7 +109,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     createdAt: new Date().toISOString()
                   });
                 }
-              } catch {
+              } catch (err: any) {
+                console.warn("[Auth] Firestore profile fetch failed/timed out, using basic auth data.", err.message);
                 setUser(mapUser(fbUser));
               } finally {
                 setIsLoading(false);
@@ -115,8 +127,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         (async () => {
           try {
             await signInAnonymously(auth!);
-          } catch (e) {
-            console.error("Anonymous sign-in failed", e);
+          } catch (e: any) {
+            // Gracefully handle if anonymous auth is disabled in console
+            if (e.code === 'auth/admin-restricted-operation') {
+              console.warn("Anonymous auth disabled in Firebase Console. Continuing as Guest.");
+            } else {
+              console.error("Anonymous sign-in failed", e);
+            }
             setIsLoading(false);
           }
         })();
@@ -167,22 +184,40 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const fbUser = result.user;
 
       if (db) {
-        try {
-          const userRef = doc(db, "users", fbUser.uid);
-          const snap = await getDoc(userRef);
-          if (!snap.exists()) {
-            const role = fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
-            await setDoc(userRef, {
-              uid: fbUser.uid,
-              email: fbUser.email,
-              name: fbUser.displayName || fbUser.email || 'Google User',
-              role,
-              createdAt: new Date().toISOString(),
-              provider: 'google'
-            });
+        (async () => {
+           try {
+            const userRef = doc(db, "users", fbUser.uid);
+            
+            // Timeout for DB operations
+            const timeout = new Promise((_, reject) => 
+              setTimeout(() => reject(new Error("Firestore timeout")), 2500)
+            );
+
+            // Race getDoc
+            const snap: any = await Promise.race([
+              getDoc(userRef),
+              timeout
+            ]);
+
+            if (!snap.exists()) {
+              const role = fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
+              // Race setDoc
+              await Promise.race([
+                setDoc(userRef, {
+                  uid: fbUser.uid,
+                  email: fbUser.email,
+                  name: fbUser.displayName || fbUser.email || 'Google User',
+                  role,
+                  createdAt: new Date().toISOString(),
+                  provider: 'google'
+                }),
+                timeout
+              ]);
+            }
+          } catch (e: any) {
+            console.warn("[Auth] Google Login DB setup failed/timed out", e.message);
           }
-        } catch (e) {
-        }
+        })();
       }
       setIsLoading(false);
     } catch (err: any) {
@@ -218,13 +253,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const role = email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
       
       if (db) {
-        await setDoc(doc(db, "users", userCredential.user.uid), {
-          uid: userCredential.user.uid,
-          email: email,
-          name: name,
-          role: role,
-          createdAt: new Date().toISOString()
-        });
+        try {
+          // Race DB creation with timeout
+          await Promise.race([
+            setDoc(doc(db, "users", userCredential.user.uid), {
+              uid: userCredential.user.uid,
+              email: email,
+              name: name,
+              role: role,
+              createdAt: new Date().toISOString()
+            }),
+            new Promise((_, reject) => setTimeout(() => reject(new Error("Firestore timeout")), 2500))
+          ]);
+        } catch (dbErr) {
+          console.warn("[Auth] Registration DB setup timed out/failed. Proceeding with Auth only.", dbErr);
+        }
       } else {
         console.error("Firestore not initialized, cannot create user profile in DB.");
       }

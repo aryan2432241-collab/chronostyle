@@ -1,23 +1,53 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
-import { SlidersHorizontal, Heart } from 'lucide-react';
+import { Link, useSearchParams, useNavigate } from 'react-router-dom';
+import { SlidersHorizontal, Heart, ShoppingBag, Eye } from 'lucide-react';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
 import { Product } from '../types';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
+import { LENS_OPTIONS } from '../constants';
 import { fetchProductsWithCache } from '../services/productService';
 
 export const Shop: React.FC = () => {
   const { user } = useAuth();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  
+  // URL Parameter Handling Logic
+  // The Home page links use format: /shop?category=eyeglasses&gender=men
+  // Where 'category' param -> Product Type
+  // And 'gender' param -> Product Category
+  
   const categoryParam = searchParams.get('category');
+  const genderParam = searchParams.get('gender');
   const typeParam = searchParams.get('type');
   
-  const [selectedCategory, setSelectedCategory] = useState<string>(categoryParam || 'all');
-  const [selectedType, setSelectedType] = useState<string>(typeParam || 'all');
+  // Determine initial states based on URL params
+  const getInitialCategory = () => {
+    if (genderParam) return genderParam;
+    // If category param is actually a gender (legacy/direct link support)
+    if (categoryParam && ['men', 'women', 'kids', 'unisex'].includes(categoryParam.toLowerCase())) {
+      return categoryParam;
+    }
+    return 'all';
+  };
+
+  const getInitialType = () => {
+    if (typeParam) return typeParam;
+    // If category param is a product type (standard Home page link format)
+    if (categoryParam && ['eyeglasses', 'sunglasses', 'contact-lenses', 'computer-glasses'].includes(categoryParam.toLowerCase())) {
+      return categoryParam;
+    }
+    return 'all';
+  };
+
+  const [selectedCategory, setSelectedCategory] = useState<string>(getInitialCategory());
+  const [selectedType, setSelectedType] = useState<string>(getInitialType());
   const [priceRange, setPriceRange] = useState<[number, number]>([0, Infinity]);
   const [selectedShape, setSelectedShape] = useState<string>('all');
   const [loading, setLoading] = useState(true);
@@ -28,8 +58,9 @@ export const Shop: React.FC = () => {
   const [wishlistLoading, setWishlistLoading] = useState(false);
 
   useEffect(() => {
-    setSelectedCategory(categoryParam || 'all');
-  }, [categoryParam]);
+    setSelectedCategory(getInitialCategory());
+    setSelectedType(getInitialType());
+  }, [categoryParam, genderParam, typeParam]);
 
    useEffect(() => {
      const title = 'Shop Eyeglasses & Sunglasses Online | OptiStyle India';
@@ -125,27 +156,49 @@ export const Shop: React.FC = () => {
   }, [user]);
 
   const filteredProducts = useMemo(() => {
-    const base = products.filter(p => {
+    // Initial cleanup of potential bad data
+    const validProducts = products.filter(p => p && p.id && p.name && (p.price !== undefined));
+
+    const base = validProducts.filter(p => {
+      // Normalize Category (Gender)
       const normalizedSelectedCategory = selectedCategory.toLowerCase();
-      const normalizedProductCategory = p.category?.toLowerCase() || '';
-      
+      const normalizedProductCategory = (p.category || '').toLowerCase();
       const catMatch = normalizedSelectedCategory === 'all' || normalizedProductCategory === normalizedSelectedCategory;
-      const typeMatch = selectedType === 'all' || p.type === selectedType;
-      const priceMatch = Number(p.price) >= priceRange[0] && Number(p.price) <= priceRange[1];
       
+      // Normalize Type
+      const normalizedSelectedType = selectedType.toLowerCase();
+      const normalizedProductType = (p.type || '').toLowerCase();
+      const typeMatch = normalizedSelectedType === 'all' || normalizedProductType === normalizedSelectedType;
+      
+      // Robust Price Check
+      const rawPrice = p.price?.toString().replace(/[^0-9.]/g, '') || '0';
+      const price = Number(rawPrice);
+      const priceMatch = price >= priceRange[0] && price <= priceRange[1];
+      
+      // Normalize Shape
+      const normalizedSelectedShape = selectedShape.toLowerCase();
+      const normalizedProductShape = (p.shape || '').toLowerCase();
       // Contact lenses don't have shapes, so ignore shape filter if contact lenses are selected
-      const shapeMatch = selectedType === 'contact-lenses' 
+      const shapeMatch = normalizedSelectedType === 'contact-lenses' 
         ? true 
-        : selectedShape === 'all' || p.shape === selectedShape;
+        : normalizedSelectedShape === 'all' || normalizedProductShape === normalizedSelectedShape;
         
       return catMatch && typeMatch && priceMatch && shapeMatch;
     });
 
     if (sortOption === 'priceAsc') {
-      return [...base].sort((a, b) => Number(a.price) - Number(b.price));
+      return [...base].sort((a, b) => {
+         const priceA = Number(a.price?.toString().replace(/[^0-9.]/g, '') || '0');
+         const priceB = Number(b.price?.toString().replace(/[^0-9.]/g, '') || '0');
+         return priceA - priceB;
+      });
     }
     if (sortOption === 'priceDesc') {
-      return [...base].sort((a, b) => Number(b.price) - Number(a.price));
+      return [...base].sort((a, b) => {
+         const priceA = Number(a.price?.toString().replace(/[^0-9.]/g, '') || '0');
+         const priceB = Number(b.price?.toString().replace(/[^0-9.]/g, '') || '0');
+         return priceB - priceA;
+      });
     }
     return base;
   }, [products, selectedCategory, selectedType, priceRange, selectedShape, sortOption]);
@@ -295,16 +348,12 @@ export const Shop: React.FC = () => {
 
           <AnimatePresence mode="wait">
             {loading ? (
-              <motion.div 
+              <div 
                 key="loader"
-                variants={staggerContainer}
-                initial="hidden"
-                animate="show"
-                exit="hidden"
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {[...Array(6)].map((_, i) => (
-                  <motion.div variants={staggerItem} key={i} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 p-0">
+                  <div key={i} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 p-0">
                     <Skeleton className="aspect-square w-full rounded-none" />
                     <div className="p-4 space-y-3">
                       <Skeleton className="h-6 w-3/4" />
@@ -313,26 +362,29 @@ export const Shop: React.FC = () => {
                          <Skeleton className="h-5 w-16" />
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
-              </motion.div>
+              </div>
             ) : (
               <motion.div 
                 key="grid"
-                variants={staggerContainer}
-                initial="hidden"
-                animate="show"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
                 className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
               >
                 {filteredProducts.map((product) => (
-                  <motion.div variants={staggerItem} key={product.id}>
+                  <div key={product.id}>
                     <Link to={`/product/${product.id}`} className="group block h-full">
                       <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
                         <div className="aspect-square bg-slate-50 dark:bg-slate-700 relative overflow-hidden">
                           <img 
-                            src={product.image} 
-                            alt={product.name}
+                            src={product.image || 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=800&auto=format&fit=crop'} 
+                            alt={product.name || 'Product'}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onError={(e) => {
+                              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=800&auto=format&fit=crop';
+                            }}
                           />
                           <button
                             type="button"
@@ -352,25 +404,38 @@ export const Shop: React.FC = () => {
                           </button>
                         </div>
                         <div className="p-4 flex-1 flex flex-col">
-                          <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">{product.name}</h3>
-                          <p className="text-sm text-slate-500 dark:text-slate-400 mb-2 capitalize">{product.shape} · {product.category}</p>
+                          <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">{product.name || 'Unknown Product'}</h3>
+                          <p className="text-sm text-slate-500 dark:text-slate-400 mb-2 capitalize">{product.shape || 'Standard'} · {product.category || 'General'}</p>
                           <div className="flex items-center gap-2 mt-auto">
-                             <span className="text-brand-900 dark:text-brand-400 font-semibold">₹{product.price}</span>
+                             <span className="text-brand-900 dark:text-brand-400 font-semibold">₹{product.price || 0}</span>
                           </div>
                           <button
-                            type="button"
-                            onClick={e => {
+                            className="mt-4 w-full bg-slate-900 dark:bg-slate-700 text-white py-2 rounded-lg font-medium hover:bg-brand-600 dark:hover:bg-brand-600 transition-colors flex items-center justify-center gap-2"
+                            onClick={(e) => {
                               e.preventDefault();
-                              toggleCompare(product.id);
+                              if (product.type === 'contact-lenses') {
+                                navigate(`/product/${product.id}`);
+                              } else {
+                                addToCart(product, LENS_OPTIONS[0]);
+                              }
                             }}
-                            className="mt-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 self-start"
                           >
-                            {compareIds.includes(product.id) ? 'Remove from compare' : 'Add to compare'}
+                            {product.type === 'contact-lenses' ? (
+                                <>
+                                    <Eye className="w-4 h-4" />
+                                    Select Power
+                                </>
+                            ) : (
+                                <>
+                                    <ShoppingBag className="w-4 h-4" />
+                                    Add to Cart
+                                </>
+                            )}
                           </button>
                         </div>
                       </div>
                     </Link>
-                  </motion.div>
+                  </div>
                 ))}
               </motion.div>
             )}

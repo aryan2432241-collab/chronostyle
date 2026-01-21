@@ -80,6 +80,20 @@ export const ProductDetails: React.FC = () => {
     };
   }, [id]);
 
+  // Update selected lens based on product type rules
+  useEffect(() => {
+    if (!product) return;
+    
+    if (product.type === 'contact-lenses') {
+      // Mandatory power for contacts
+      const powerOption = LENS_OPTIONS.find(o => o.id === 'single_vision') || LENS_OPTIONS[1];
+      setSelectedLens(powerOption);
+    } else {
+      // Default to Frame Only for others (sunglasses forced later in UI)
+      setSelectedLens(LENS_OPTIONS[0]);
+    }
+  }, [product]);
+
   useEffect(() => {
     if (!product) return;
     try {
@@ -577,9 +591,10 @@ export const ProductDetails: React.FC = () => {
           )}
 
           <div className="border-t border-slate-200 dark:border-slate-700 py-6 space-y-6">
-            {product?.type !== 'contact-lenses' && (
               <>
-                <h3 className="font-bold text-slate-900 dark:text-white">Select Lenses</h3>
+                <h3 className="font-bold text-slate-900 dark:text-white">
+                    {product?.type === 'contact-lenses' ? 'Select Power' : 'Select Lenses'}
+                </h3>
                 <div className="space-y-3">
                   {loading ? (
                     [1, 2, 3, 4].map(i => (
@@ -592,7 +607,11 @@ export const ProductDetails: React.FC = () => {
                       </div>
                     ))
                   ) : (
-                    LENS_OPTIONS.map(option => (
+                    LENS_OPTIONS.filter(option => {
+                        if (product?.type === 'contact-lenses') return option.id === 'single_vision';
+                        if (product?.type === 'sunglasses') return option.id === 'frame_only';
+                        return true;
+                    }).map(option => (
                       <motion.div 
                         key={option.id}
                         whileHover={{ scale: 1.01 }}
@@ -605,7 +624,9 @@ export const ProductDetails: React.FC = () => {
                         }`}
                       >
                         <div className="flex justify-between items-center mb-1">
-                          <span className="font-semibold text-slate-900 dark:text-white">{option.name}</span>
+                          <span className="font-semibold text-slate-900 dark:text-white">
+                              {product?.type === 'contact-lenses' && option.id === 'single_vision' ? 'Enter Power Details' : option.name}
+                          </span>
                           <span className="text-slate-600 dark:text-slate-300">
                             {option.price === 0 ? 'Free' : `+₹${option.price}`}
                           </span>
@@ -616,7 +637,6 @@ export const ProductDetails: React.FC = () => {
                   )}
                 </div>
               </>
-            )}
 
             <AnimatePresence>
               {!loading && (selectedLens.id !== 'frame_only' || product?.type === 'contact-lenses') && (
