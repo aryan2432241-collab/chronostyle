@@ -1,35 +1,41 @@
 import React, { useEffect, useState } from 'react';
-import { getAdminRefundRequests, processAdminRefund } from '../../services/api';
+import { processAdminRefund } from '../../services/api';
 import { Order } from '../../types';
 import { CheckCircle, XCircle, AlertTriangle, RefreshCw, CreditCard, Banknote } from 'lucide-react';
 import { Button } from '../Button';
+import { collection, query, where, onSnapshot } from 'firebase/firestore';
+import { db } from '../../firebase';
 
 export const AdminRefunds: React.FC = () => {
   const [refunds, setRefunds] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchRefunds();
-    const interval = setInterval(() => fetchRefunds(true), 30000);
-    return () => clearInterval(interval);
-  }, []);
+    setLoading(true);
+    // Real-time listener for pending refunds
+    const q = query(
+        collection(db, 'orders'),
+        where('refundStatus', '==', 'REQUESTED')
+    );
 
-  const fetchRefunds = async (isBackground = false) => {
-    if (!isBackground) setLoading(true);
-    try {
-        const data = await getAdminRefundRequests();
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Order[];
+        // Client-side sort
+        data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
         setRefunds(data);
-    } catch (e) {
-        console.error(e);
-    } finally {
-        if (!isBackground) setLoading(false);
-    }
-  };
+        setLoading(false);
+    }, (error) => {
+        console.error("Admin refunds listener error", error);
+        setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const handleDecision = async (id: string, decision: 'APPROVE' | 'REJECT') => {
       if(!window.confirm(`Are you sure you want to ${decision} this refund?`)) return;
       await processAdminRefund(id, decision);
-      fetchRefunds(); // Refresh list
+      // Listener handles update
   };
 
   return (
@@ -42,9 +48,6 @@ export const AdminRefunds: React.FC = () => {
             <h3 className="font-bold text-amber-400">Refund Requests</h3>
             <p className="text-sm text-amber-300/80">Approving a refund will instantly trigger the payment reversal process.</p>
          </div>
-         <Button variant="outline" size="sm" onClick={fetchRefunds} className="ml-auto bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white">
-            <RefreshCw className="w-4 h-4 mr-2" /> Refresh
-         </Button>
       </div>
 
       <div className="bg-slate-900 rounded-xl shadow-sm border border-slate-800 overflow-hidden">

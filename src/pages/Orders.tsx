@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Link, useLocation, Navigate } from 'react-router-dom';
 import { Package, Clock, Download, Undo2, AlertTriangle, CheckCircle, MapPin, ArrowRight } from 'lucide-react';
-import { api, requestOrderRefund, downloadOrderInvoice } from '../services/api';
+import { requestOrderRefund, downloadOrderInvoice } from '../services/api';
 import { Order } from '../types';
 import { Button } from '../components/Button';
+import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore';
+import { db } from '../firebase';
 
 export const Orders: React.FC = () => {
   const { user } = useAuth();
@@ -13,26 +15,32 @@ export const Orders: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const location = useLocation();
 
-  const fetchOrders = async (isBackground = false) => {
-    if (!isBackground) setLoading(true);
-    try {
-        const res = await api.get('/orders/my-orders');
-        setOrders(res.data);
-        setError(null);
-    } catch (err) {
-        if (!isBackground) setError("Could not load orders. Please check your connection or try again.");
-    } finally {
-        if (!isBackground) setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchOrders();
+    if (!user) return;
 
-    // Optional: Auto-refresh every 30 seconds
-    const interval = setInterval(() => fetchOrders(true), 30000);
-    return () => clearInterval(interval);
-  }, []);
+    // Real-time listener using onSnapshot (Optimized: Single Listener)
+    const q = query(
+        collection(db, 'orders'),
+        where('userId', '==', user.id)
+        // orderBy('date', 'desc') // Requires composite index, doing client-side sort for safety
+    );
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+        const ordersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Order[];
+        // Client-side sort to avoid index requirements
+        ordersData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        
+        setOrders(ordersData);
+        setLoading(false);
+        setError(null);
+    }, (err) => {
+        console.error("Failed to subscribe to orders", err);
+        setError("Could not load live updates.");
+        setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [user]);
 
   useEffect(() => {
     if (location.hash && orders.length > 0) {
@@ -55,7 +63,7 @@ export const Orders: React.FC = () => {
     try {
         await requestOrderRefund(orderId, reason);
         alert("Refund request submitted for approval.");
-        fetchOrders(true); // Refresh data without full reload
+        // fetchOrders(true); // Handled by onSnapshot
     } catch (e) {
         alert("Failed to request refund.");
     }

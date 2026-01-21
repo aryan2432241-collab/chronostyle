@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { getAdminOrders, updateOrderStatus } from '../../services/adminService';
+import { updateOrderStatus } from '../../services/adminService';
 import { exportAdminData } from '../../services/api';
 import { Order } from '../../types';
 import { Search, Eye, Filter, Download, FileSpreadsheet, Package, Truck, CheckCircle, Clock, X, MapPin, Phone, Mail, CreditCard, User } from 'lucide-react';
 import { Button } from '../Button';
+import { collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
+import { db } from '../../firebase';
 
 export const AdminOrders: React.FC = () => {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -13,31 +15,30 @@ export const AdminOrders: React.FC = () => {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
-    fetchOrders();
-    // Auto-refresh every 30 seconds
-    const interval = setInterval(() => fetchOrders(true), 30000);
-    return () => clearInterval(interval);
-  }, []);
+    setLoading(true);
+    // Optimization: Limit to last 50 orders to prevent quota exhaustion
+    // Real-time listener for live updates
+    const q = query(
+        collection(db, 'orders'),
+        orderBy('date', 'desc'),
+        limit(50)
+    );
 
-  const fetchOrders = async (isBackground = false) => {
-    if (!isBackground) setLoading(true);
-    try {
-        const data = await getAdminOrders();
-        setOrders(data);
-    } catch (e) {
-        console.error("Failed to fetch admin orders", e);
-    } finally {
-        if (!isBackground) setLoading(false);
-    }
-  };
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+        const ordersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Order[];
+        setOrders(ordersData);
+        setLoading(false);
+    }, (error) => {
+        console.error("Admin orders listener error", error);
+        setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, []);
 
   const handleStatusChange = async (id: string, newStatus: Order['status']) => {
     await updateOrderStatus(id, newStatus);
-    const updated = await getAdminOrders();
-    setOrders(updated);
-    if (selectedOrder && selectedOrder.id === id) {
-        setSelectedOrder(updated.find(o => o.id === id) || null);
-    }
+    // onSnapshot will automatically update the UI
   };
 
   const filteredOrders = orders.filter(o => {

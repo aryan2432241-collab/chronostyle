@@ -1,5 +1,5 @@
 
-import React, { createContext, useContext, useReducer } from 'react';
+import React, { createContext, useContext, useReducer, useEffect } from 'react';
 import { CartItem, Product, LensOption, ManualPrescription } from '../types';
 
 interface CartState {
@@ -66,7 +66,18 @@ const calculateTotal = (items: CartItem[]) => {
 };
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false, total: 0 });
+  const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false, total: 0 }, (initial) => {
+    try {
+      const stored = localStorage.getItem('optistyle_cart');
+      return stored ? JSON.parse(stored) : initial;
+    } catch (e) {
+      return initial;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('optistyle_cart', JSON.stringify(state));
+  }, [state]);
 
   const addToCart = (product: Product, lens: LensOption, prescriptionFile?: File | null, manualPrescription?: ManualPrescription | null) => {
     dispatch({ 

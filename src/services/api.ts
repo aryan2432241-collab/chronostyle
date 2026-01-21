@@ -25,9 +25,7 @@ api.interceptors.request.use(async (config) => {
 
 // Response Interceptor
 api.interceptors.response.use(
-  async (response) => {
-    const delay = response.config.url?.includes('chat') ? 300 : 500;
-    await new Promise(resolve => setTimeout(resolve, delay));
+  (response) => {
     return response;
   },
   (error) => {
