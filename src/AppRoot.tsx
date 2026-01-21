@@ -7,7 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { SystemProvider, useSystem } from './context/SystemContext';
 import { Navbar } from './components/Navbar';
 import { CartDrawer } from './components/CartDrawer';
-// import { AIStylist } from './components/AIStylist';
+import { AIStylist } from './components/AIStylist';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { Footer } from './components/Footer';
 import { FullScreenLoader } from './components/Loader';
