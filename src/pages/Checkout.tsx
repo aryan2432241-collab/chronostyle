@@ -42,6 +42,7 @@ export const Checkout: React.FC = () => {
   const [paymentMethod, setPaymentMethod] = useState<'ONLINE' | 'COD'>('ONLINE');
   const [selectedSavedAddressId, setSelectedSavedAddressId] = useState<string | null>(null);
   const [saveNewAddress, setSaveNewAddress] = useState(true);
+  const [setAsDefault, setSetAsDefault] = useState(false);
 
   const [deliveryInfo, setDeliveryInfo] = useState<{available: boolean, message: string, type?: string, cod?: boolean} | null>(null);
   const [checkingDelivery, setCheckingDelivery] = useState(false);
@@ -216,7 +217,7 @@ export const Checkout: React.FC = () => {
                 city: formData.city,
                 state: formData.state,
                 zip: formData.zip,
-                isDefault: false
+                isDefault: setAsDefault
             });
         } catch (e) {
             console.error("Failed to save address", e);

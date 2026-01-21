@@ -40,6 +40,43 @@ export interface ApprovalRequest {
   rejectionReason?: string;
 }
 
+// --- CACHE HELPERS ---
+
+const createCache = <T>(duration: number) => {
+  let cache: { data: T, timestamp: number } | null = null;
+  return {
+    get: () => cache,
+    set: (data: T) => { cache = { data, timestamp: Date.now() }; },
+    clear: () => { cache = null; },
+    isValid: () => !!cache && (Date.now() - cache.timestamp < duration),
+    isStale: () => !!cache && (Date.now() - cache.timestamp >= duration)
+   };
+ };
+
+ const createMapCache = <T>(duration: number) => {
+  const cache = new Map<string, { data: T, timestamp: number }>();
+  return {
+    get: (key: string) => cache.get(key),
+    set: (key: string, data: T) => cache.set(key, { data, timestamp: Date.now() }),
+    delete: (key: string) => cache.delete(key),
+    clear: () => cache.clear(),
+    isValid: (key: string) => {
+       const item = cache.get(key);
+       return !!item && (Date.now() - item.timestamp < duration);
+    }
+  };
+};
+
+ // Caches
+ const categoriesCache = createCache<HomeCategory[]>(30 * 60 * 1000); // 30 mins
+ const systemSettingsCache = createCache<SystemConfig>(5 * 60 * 1000); // 5 mins
+ const ordersCache = createCache<Order[]>(2 * 60 * 1000); // 2 mins
+ const usersCache = createCache<User[]>(5 * 60 * 1000); // 5 mins
+ const couponsCache = createCache<Coupon[]>(10 * 60 * 1000); // 10 mins
+ const reviewsCache = createMapCache<Review[]>(10 * 60 * 1000); // 10 mins per product
+const wishlistCache = createMapCache<string[]>(5 * 60 * 1000); // 5 mins per user
+const userOrdersCache = createMapCache<Order[]>(2 * 60 * 1000); // 2 mins per user
+
 // --- ORDERS ---
 
 export const createOrderInDB = async (order: Order) => {
@@ -50,6 +87,10 @@ export const createOrderInDB = async (order: Order) => {
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     });
+    ordersCache.clear(); // Invalidate global orders
+    if (order.userId) {
+        userOrdersCache.delete(order.userId); // Invalidate user orders
+    }
     return true;
   } catch (error) {
     console.error("DB Create Order Error:", error);
@@ -74,58 +115,149 @@ export const updateOrderInDB = async (orderId: string, updates: Partial<Order>) 
     ...updates,
     updatedAt: new Date().toISOString()
   });
+  ordersCache.clear(); // Invalidate
 };
 
 export const getAllOrders = async (): Promise<Order[]> => {
+  if (ordersCache.isValid()) {
+    console.log("✅ [CACHE HIT] Serving Orders from Memory");
+    return ordersCache.get()!.data;
+  }
+
   const snapshot = await getOrdersCol().orderBy('date', 'desc').get();
-  return snapshot.docs.map(doc => doc.data() as Order);
+  const orders = snapshot.docs.map(doc => doc.data() as Order);
+  
+  ordersCache.set(orders);
+  console.log("🔥 [CACHE MISS] Fetched Orders from Firebase");
+  return orders;
 };
 
 export const getUserOrders = async (uid: string): Promise<Order[]> => {
+  if (userOrdersCache.isValid(uid)) {
+    return userOrdersCache.get(uid)!.data;
+  }
+
   const snapshot = await getOrdersCol().where('userId', '==', uid).get();
   const orders = snapshot.docs.map(doc => doc.data() as Order);
-  return orders.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  const sorted = orders.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  
+  userOrdersCache.set(uid, sorted);
+  return sorted;
 };
 
 // --- PRODUCTS ---
 
+let productCache: { data: any[], timestamp: number } | null = null;
+const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
+let isFetching = false;
+let fetchPromise: Promise<any[]> | null = null;
+
+const refreshProducts = async (): Promise<any[]> => {
+  isFetching = true;
+  console.log("🔥 [DB] Fetching Products from Firebase...");
+  
+  fetchPromise = (async () => {
+    try {
+      const snapshot = await getProductsCol().get();
+      let products = [];
+
+      if (snapshot.empty) {
+        console.log("No products in DB, generating...");
+        products = generateProducts(50);
+      } else {
+        products = snapshot.docs.map(doc => doc.data());
+      }
+
+      // Update Cache
+      productCache = { data: products, timestamp: Date.now() };
+      console.log("✅ [DB] Cache Updated");
+      return products;
+
+    } catch (error: any) {
+      console.error("Firebase Error (getAllProducts):", error.message || error);
+      
+      // Fallback Logic
+      if (error.code === 8 || error.message?.includes('Quota exceeded')) {
+        console.warn("⚠️ Quota Exceeded.");
+        
+        if (productCache) {
+          console.log("⚠️ Serving STALE Cache due to Quota Error");
+          return productCache.data;
+        }
+
+        console.warn("⚠️ Falling back to Mock Data.");
+        const mockData = generateProducts(50);
+        productCache = { data: mockData, timestamp: Date.now() }; 
+        return mockData;
+      }
+      throw error;
+    } finally {
+      isFetching = false;
+      fetchPromise = null;
+    }
+  })();
+  
+  return fetchPromise;
+};
+
 export const getAllProducts = async (): Promise<any[]> => {
-  try {
-    const snapshot = await getProductsCol().get();
-    if (snapshot.empty) {
-      console.log("No products in DB, generating...");
-      return generateProducts(50);
+  const now = Date.now();
+
+  // 1. Cache-First (Stale-While-Revalidate)
+  if (productCache) {
+    // If cache is expired, trigger background refresh
+    if (now - productCache.timestamp > CACHE_DURATION) {
+      if (!isFetching) {
+        console.log("⚠️ [CACHE EXPIRED] Serving Stale + Triggering Background Refresh");
+        refreshProducts().catch(e => console.error("Background Refresh Failed", e));
+      }
+    } else {
+      console.log("✅ [CACHE HIT] Serving Memory Cache");
     }
-    return snapshot.docs.map(doc => doc.data());
-  } catch (error: any) {
-    console.error("Firebase Error (getAllProducts):", error.message || error);
-    if (error.code === 8 || error.message?.includes('Quota exceeded')) {
-      console.warn("⚠️ Quota Exceeded. Falling back to Mock Data.");
-      return generateProducts(50);
-    }
-    throw error;
+    return productCache.data;
   }
+
+  // 2. No Cache - Deduplicated Blocking Fetch
+  if (isFetching && fetchPromise) {
+    console.log("⏳ [CACHE MISS] Waiting for ongoing fetch...");
+    return fetchPromise;
+  }
+
+  console.log("🔥 [CACHE MISS] Blocking Fetch...");
+  return refreshProducts();
 };
 
 export const addProductToDB = async (product: any) => {
   await getProductsCol().doc(product.id).set(product);
+  productCache = null; // Invalidate Cache
+  console.log("🔄 [CACHE INVALIDATED] New Product Added");
 };
 
 export const updateProductInDB = async (id: string, updates: any) => {
   await getProductsCol().doc(id).update(updates);
+  productCache = null; // Invalidate Cache
+  console.log("🔄 [CACHE INVALIDATED] Product Updated");
 };
 
 export const deleteProductFromDB = async (id: string) => {
   await getProductsCol().doc(id).delete();
+  productCache = null; // Invalidate Cache
+  console.log("🔄 [CACHE INVALIDATED] Product Deleted");
 };
 
 // --- CONTENT ---
 
 export const getHomeCategories = async (): Promise<HomeCategory[]> => {
+  if (categoriesCache.isValid()) {
+    return categoriesCache.get()!.data;
+  }
+
   const doc = await getContentCol().doc('home_categories').get();
+  let categories: HomeCategory[];
+
   if (!doc.exists) {
     // Return default structure if not exists
-    return [
+    categories = [
         { id: 'specs_men', title: "Men's Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=men', active: true },
         { id: 'specs_women', title: "Women's Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=women', active: true },
         { id: 'specs_kids', title: "Kids' Eyeglasses", image: '', link: '/shop?category=eyeglasses&gender=kids', active: true },
@@ -136,19 +268,28 @@ export const getHomeCategories = async (): Promise<HomeCategory[]> => {
         { id: 'sun_unisex', title: "Unisex Sunglasses", image: '', link: '/shop?category=sunglasses&gender=unisex', active: true },
         { id: 'contacts', title: "Contact Lenses", image: '', link: '/shop?category=contact-lenses', active: true },
     ];
+  } else {
+    categories = (doc.data()?.categories || []) as HomeCategory[];
   }
-  return (doc.data()?.categories || []) as HomeCategory[];
+  
+  categoriesCache.set(categories);
+  return categories;
 };
 
 export const updateHomeCategories = async (categories: HomeCategory[]) => {
   await getContentCol().doc('home_categories').set({ categories }, { merge: true });
+  categoriesCache.clear();
 };
 
 // --- USERS ---
 
 export const getAllUsers = async (): Promise<User[]> => {
+  if (usersCache.isValid()) {
+    return usersCache.get()!.data;
+  }
+
   const snapshot = await getUsersCol().get();
-  return snapshot.docs.map(doc => {
+  const users = snapshot.docs.map(doc => {
     const data = doc.data();
     return {
       id: doc.id,
@@ -159,10 +300,14 @@ export const getAllUsers = async (): Promise<User[]> => {
       lastLogin: data.lastLogin
     } as User & { isDisabled: boolean, lastLogin?: string };
   });
+
+  usersCache.set(users);
+  return users;
 };
 
 export const updateUserStatus = async (uid: string, updates: { isDisabled?: boolean, role?: 'user' | 'admin' }) => {
   await getUsersCol().doc(uid).update(updates);
+  usersCache.clear();
 };
 
 // --- SYSTEM & GOVERNANCE ---
@@ -176,21 +321,32 @@ export interface SystemConfig {
 }
 
 export const getSystemSettings = async (): Promise<SystemConfig> => {
+  if (systemSettingsCache.isValid()) {
+    return systemSettingsCache.get()!.data;
+  }
+
   const doc = await getSystemCol().doc('config').get();
+  let settings: SystemConfig;
+
   if (!doc.exists) {
-    return {
+    settings = {
       maintenanceMode: false,
       allowCheckout: true,
       aiEnabled: true,
       bannerMessage: '',
       gstEnabled: true
     };
+  } else {
+    settings = doc.data() as SystemConfig;
   }
-  return doc.data() as SystemConfig;
+
+  systemSettingsCache.set(settings);
+  return settings;
 };
 
 export const updateSystemSettings = async (settings: Partial<SystemConfig>) => {
   await getSystemCol().doc('config').set(settings, { merge: true });
+  systemSettingsCache.clear();
 };
 
 // --- APPROVALS ---
@@ -314,10 +470,16 @@ export const getAnalyticsData = async () => {
 // --- WISHLIST ---
 
 export const getUserWishlist = async (uid: string): Promise<string[]> => {
+  if (wishlistCache.isValid(uid)) {
+    return wishlistCache.get(uid)!.data;
+  }
+
   const doc = await getWishlistCol().doc(uid).get();
   if (!doc.exists) return [];
   const data = doc.data() as any;
   const items = Array.isArray(data.productIds) ? data.productIds as string[] : [];
+  
+  wishlistCache.set(uid, items);
   return items;
 };
 
@@ -327,17 +489,25 @@ export const setUserWishlist = async (uid: string, productIds: string[]) => {
     productIds,
     updatedAt: new Date().toISOString()
   });
+  wishlistCache.delete(uid); // Invalidate specific user
 };
 
 // --- REVIEWS ---
 
 export const getProductReviews = async (productId: string): Promise<Review[]> => {
+  if (reviewsCache.isValid(productId)) {
+    return reviewsCache.get(productId)!.data;
+  }
+
   const snapshot = await getReviewsCol().where('productId', '==', productId).get();
   if (snapshot.empty) return [];
-  return snapshot.docs.map(doc => {
+  const reviews = snapshot.docs.map(doc => {
     const data = doc.data() as Omit<Review, 'id'>;
     return { id: doc.id, ...data };
   });
+
+  reviewsCache.set(productId, reviews);
+  return reviews;
 };
 
 export const upsertReview = async (
@@ -356,6 +526,7 @@ export const upsertReview = async (
   });
 
   const now = new Date().toISOString();
+  let result: Review;
 
   if (existing) {
     const updated: Omit<Review, 'id'> = {
@@ -366,38 +537,50 @@ export const upsertReview = async (
       updatedAt: now
     };
     await col.doc(existing.id).set(updated);
-    return { id: existing.id, ...updated };
+    result = { id: existing.id, ...updated };
+  } else {
+    const payload: Omit<Review, 'id'> = {
+      productId,
+      userId,
+      userName,
+      rating,
+      comment,
+      verifiedPurchase,
+      createdAt: now,
+      updatedAt: now
+    };
+
+    const ref = await col.add(payload);
+    result = { id: ref.id, ...payload };
   }
-
-  const payload: Omit<Review, 'id'> = {
-    productId,
-    userId,
-    userName,
-    rating,
-    comment,
-    verifiedPurchase,
-    createdAt: now,
-    updatedAt: now
-  };
-
-  const ref = await col.add(payload);
-  return { id: ref.id, ...payload };
+  
+  reviewsCache.delete(productId); // Invalidate cache for this product
+  return result;
 };
 
 // --- COUPONS ---
 
 export const getAllCoupons = async (): Promise<Coupon[]> => {
+  if (couponsCache.isValid()) {
+    return couponsCache.get()!.data;
+  }
+
   const snapshot = await getCouponsCol().get();
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Coupon));
+  const coupons = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Coupon));
+  
+  couponsCache.set(coupons);
+  return coupons;
 };
 
 export const createCouponInDB = async (coupon: Omit<Coupon, 'id'>) => {
   const ref = await getCouponsCol().add(coupon);
+  couponsCache.clear();
   return { id: ref.id, ...coupon };
 };
 
 export const deleteCouponFromDB = async (id: string) => {
   await getCouponsCol().doc(id).delete();
+  couponsCache.clear();
 };
 
 export const getCouponByCode = async (code: string): Promise<Coupon | null> => {

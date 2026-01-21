@@ -11,6 +11,7 @@ import { PageTransition } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
+import { fetchProductsWithCache } from '../services/productService';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -130,11 +131,10 @@ export const ProductDetails: React.FC = () => {
     const load = async () => {
       setRelatedLoading(true);
       try {
-        const response = await api.get(endpoints.products);
-        if (cancelled) return;
-        const all = response.data as Product[];
-        const filtered = all.filter(p => p.id !== product.id && p.category === product.category);
-        setRelatedProducts(filtered.slice(0, 4));
+        const all = await fetchProductsWithCache();
+      if (cancelled) return;
+      const filtered = all.filter((p: Product) => p.id !== product.id && p.category === product.category);
+      setRelatedProducts(filtered.slice(0, 4));
       } catch {
         if (!cancelled) {
           setRelatedProducts([]);

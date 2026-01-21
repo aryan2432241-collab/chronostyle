@@ -9,6 +9,7 @@ import { Skeleton } from '../components/Skeleton';
 import { HomeCategoryGrid } from '../components/HomeCategoryGrid';
 import { Product } from '../types';
 import { api, endpoints } from '../services/api';
+import { fetchProductsWithCache } from '../services/productService';
 
 export const Home: React.FC = () => {
   const [trendingProducts, setTrendingProducts] = useState<Product[]>([]);
@@ -62,8 +63,7 @@ export const Home: React.FC = () => {
       }
 
       try {
-        const response = await api.get(endpoints.products);
-        const products = (response.data as Product[]) || [];
+        const products = await fetchProductsWithCache();
         setTrendingProducts(products.slice(0, 3));
       } catch (error) {
         setTrendingProducts([]);
@@ -94,10 +94,9 @@ export const Home: React.FC = () => {
 
       const fetchRecent = async () => {
         try {
-          const response = await api.get(endpoints.products);
-          const products = (response.data as Product[]) || [];
-          const map = new Map(products.map(p => [p.id, p]));
-          const ordered = ids
+          const products = await fetchProductsWithCache();
+      const map = new Map(products.map((p: Product) => [p.id, p]));
+      const ordered = ids
             .map(id => map.get(id))
             .filter((p): p is Product => Boolean(p));
           setRecentProducts(ordered);
@@ -115,20 +114,16 @@ export const Home: React.FC = () => {
     }
   }, []);
 
-  const handleRefreshTrending = () => {
+  const handleRefreshTrending = async () => {
     setRefreshingTrending(true);
-    api
-      .get(endpoints.products)
-      .then(response => {
-        const products = (response.data as Product[]) || [];
-        setTrendingProducts(products.slice(0, 3));
-      })
-      .catch(() => {
-        setTrendingProducts([]);
-      })
-      .finally(() => {
-        setRefreshingTrending(false);
-      });
+    try {
+      const products = await fetchProductsWithCache();
+      setTrendingProducts(products.slice(0, 3));
+    } catch {
+      setTrendingProducts([]);
+    } finally {
+      setRefreshingTrending(false);
+    }
   };
 
   return (

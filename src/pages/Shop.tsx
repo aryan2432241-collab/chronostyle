@@ -8,6 +8,7 @@ import { Skeleton } from '../components/Skeleton';
 import { Product } from '../types';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { fetchProductsWithCache } from '../services/productService';
 
 export const Shop: React.FC = () => {
   const { user } = useAuth();
@@ -75,10 +76,9 @@ export const Shop: React.FC = () => {
       }
 
       try {
-        const response = await api.get(endpoints.products);
+        const data = await fetchProductsWithCache();
         if (!isMounted) return;
-        const data = (response.data as Product[]) || [];
-        setProducts(data);
+        setProducts(data || []);
       } catch (error) {
         if (!isMounted) return;
         setProducts([]);
