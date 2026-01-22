@@ -24,9 +24,9 @@ export const generateAIResponse = async (
   systemContext: string
 ): Promise<string | null> => {
   // 1. Check for API Key
-  if (!ENV.AI_API_KEY) {
-    console.warn('[AI Service] No API Key provided (AI_API_KEY). Switching to fallback engine.');
-    return null;
+  if (!DEEPSEEK_API_KEY) {
+  logger.warn('[AI Service] No API Key provided (AI_API_KEY). Switching to fallback engine.');
+}    return null;
   }
 
   try {

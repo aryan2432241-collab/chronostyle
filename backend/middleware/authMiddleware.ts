@@ -34,7 +34,7 @@ export const verifyUser = async (req: Request, res: Response, next: NextFunction
         }
       }
     } catch (e) {
-      console.warn('[Auth Middleware] Failed to fetch user role, defaulting to user');
+      logger.warn('[Auth Middleware] Failed to fetch user role, defaulting to user');
     }
 
     (req as AuthRequest).user = {

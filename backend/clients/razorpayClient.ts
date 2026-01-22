@@ -1,18 +1,19 @@
 
 import Razorpay from 'razorpay';
 import { ENV } from '../config/env.js';
+import { logger } from '../utils/logger.js';
 
 let razorpayInstance: Razorpay | null = null;
 
 if (!ENV.RAZORPAY.KEY_ID || !ENV.RAZORPAY.KEY_SECRET) {
-  console.warn("⚠️ [Razorpay] Missing API Keys in .env. Payment features will fail.");
+  logger.warn("⚠️ [Razorpay] Missing API Keys in .env. Payment features will fail.");
 } else {
   try {
     razorpayInstance = new Razorpay({
       key_id: ENV.RAZORPAY.KEY_ID,
       key_secret: ENV.RAZORPAY.KEY_SECRET,
     });
-    console.log("✅ Razorpay Client Initialized");
+    logger.info("✅ Razorpay Client Initialized");
   } catch (error) {
     console.error("❌ Razorpay Client Init Failed:", error);
   }

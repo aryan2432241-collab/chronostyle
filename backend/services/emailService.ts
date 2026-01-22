@@ -6,8 +6,10 @@ const { google } = require('googleapis');
 const MailComposer = require('nodemailer/lib/mail-composer');
 
 import { ENV } from '../config/env.js';
+import { logger } from '../utils/logger.js';
 import type { VisionEstimation } from "../../src/services/eyeTestLogic.js";
 import type { CartItem, Order } from "../../src/types/index.js";
+import { logger } from '../utils/logger.js';
 
 /* =======================
    THEME
@@ -337,7 +339,7 @@ const getGmailClient = () => {
 
 export const verifyEmailConnection = async () => {
   if (!hasOAuthCredentials) {
-     console.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only.');
+     logger.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only.');
      return false;
   }
 
@@ -345,7 +347,7 @@ export const verifyEmailConnection = async () => {
     const gmail = getGmailClient();
     if (gmail) {
       await gmail.users.getProfile({ userId: 'me' });
-      console.log('✅ [Email Service] Gmail API connection verified successfully via OAuth2.');
+      logger.info('✅ [Email Service] Gmail API connection verified successfully via OAuth2.');
       return true;
     }
     return false;

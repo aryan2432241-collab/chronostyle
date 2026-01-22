@@ -2,6 +2,7 @@
 import dotenv from 'dotenv';
 import fs from 'fs';
 import path from 'path';
+import { logger } from '../utils/logger.js';
 
 const cwd = (process as any).cwd() as string;
 const candidates =
@@ -24,7 +25,7 @@ const getEnv = (key: string, required: boolean = false, fallback: string = ''): 
       // We don't throw here to allow partial startup, but functionality will break.
       return fallback;
     }
-    console.warn(`⚠️ [Backend Config] Missing optional variable: ${key}. Related features may be disabled.`);
+    logger.warn(`⚠️ [Backend Config] Missing optional variable: ${key}. Related features may be disabled.`);
     return fallback;
   }
   return value;
@@ -68,4 +69,4 @@ export const ENV = {
   AI_MODEL: getEnv('AI_MODEL', false, 'deepseek-chat'),
 };
 
-console.log(`✅ [Backend Config] Configuration loaded. Port: ${ENV.PORT}`);
+logger.info(`✅ [Backend Config] Configuration loaded. Port: ${ENV.PORT}`);
