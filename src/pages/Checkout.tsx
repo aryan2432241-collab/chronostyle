@@ -6,7 +6,6 @@ import { Button } from '../components/Button';
 import { useNavigate } from 'react-router-dom';
 import { saveUserAddress } from '../services/addressService';
 import { api, downloadOrderInvoice } from '../services/api';
-import { logger } from '../utils/logger';
 import { 
   CheckCircle, AlertTriangle, ShieldCheck, CreditCard, Banknote, 
   ChevronDown, ChevronUp, Truck, Download, MessageCircle, Save, Loader
@@ -92,7 +91,7 @@ export const Checkout: React.FC = () => {
              setPaymentMethod('ONLINE');
           }
         } catch (e) {
-           logger.error("Delivery check failed", e);
+           console.error("Delivery check failed", e);
            setDeliveryInfo(null);
         } finally {
           setCheckingDelivery(false);
@@ -527,7 +526,7 @@ export const Checkout: React.FC = () => {
             </form>
           </div>
 
-          <div className="lg:col-span-4 sticky top-24">
+          <div className="w-full">
              <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
                 <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
                     <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">

@@ -9,7 +9,6 @@ import { ENV } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import type { VisionEstimation } from "../../src/services/eyeTestLogic.js";
 import type { CartItem, Order } from "../../src/types/index.js";
-import { logger } from '../utils/logger.js';
 
 /* =======================
    THEME
@@ -352,7 +351,7 @@ export const verifyEmailConnection = async () => {
     }
     return false;
   } catch (error) {
-    console.error('❌ [Email Service] Connection verification failed:', error);
+    logger.error('❌ [Email Service] Connection verification failed:', error);
     return false;
   }
 };
@@ -362,7 +361,7 @@ const sendMail = async (mailOptions: { from?: string; to: string; subject: strin
   try {
     const gmail = getGmailClient();
     if (!gmail) {
-      console.log(`[Mock Email] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
+      logger.info(`[Mock Email] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
       return true;
     }
 

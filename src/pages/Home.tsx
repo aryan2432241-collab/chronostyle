@@ -19,10 +19,10 @@ export const Home: React.FC = () => {
   const [loadingRecent, setLoadingRecent] = useState(true);
 
   useEffect(() => {
-    const title = 'OptiStyle India | Premium Eyewear, Sunglasses & Free Eye Test';
+    const title = 'OptiStyle | Affordable Eyewear & Online Eye Test in India';
     const description =
-      'Discover OptiStyle, India’s leading online optical store for premium eyeglasses, sunglasses, and contact lenses. Book a free eye test today and explore our wide range of trendy frames and advanced lens technology.';
-    const url = 'https://optistyle-india.vercel.app/';
+      'Shop prescription glasses, computer glasses and sunglasses online with AI-powered style recommendations, vision screening and fast delivery across India.';
+    const url = 'https://optistyle.com/';
 
     document.title = title;
 
@@ -273,101 +273,6 @@ export const Home: React.FC = () => {
               </motion.div>
             ))}
           </motion.div>
-        </div>
-      </section>
-
-      {/* SEO Content Expansion */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-950/50 border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:text-left">
-          <div className="prose prose-lg dark:prose-invert mx-auto md:mx-0 max-w-none">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6 font-heading text-center">
-              Your Premier Destination for Quality Eyewear in India
-            </h2>
-            <p className="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed text-center">
-              Welcome to <strong>OptiStyle India</strong>, where vision meets fashion. As a leading <strong>optical store</strong>, we are dedicated to providing you with the finest selection of <strong>eyewear</strong> that combines durability, comfort, and style. Whether you are looking for sophisticated work glasses, trendy weekend frames, or protective computer glasses, our collection is curated to suit every face shape and lifestyle.
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mt-12 text-left">
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading flex items-center gap-2">
-                  <ScanFace className="w-5 h-5 text-brand-600" />
-                  Comprehensive Eye Testing
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                  Clear vision starts with an accurate diagnosis. We offer professional <strong>eye testing</strong> services to ensure your prescription is up-to-date. Our advanced vision screening helps detect refractive errors early, ensuring you get the perfect power for your <strong>lenses and frames</strong>. Don't compromise on your eye health; book a free eye test with us today.
-                </p>
-              </div>
-              
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading flex items-center gap-2">
-                  <RefreshCcw className="w-5 h-5 text-brand-600" />
-                  Premium Lenses & Frames
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                  We believe that great eyewear is built on two pillars: precision lenses and durable frames. Our inventory includes high-index lenses, blue-light blocking technology, and photochromic options. Paired with our handcrafted acetate and metal frames, OptiStyle delivers a complete <strong>eyewear</strong> solution that stands the test of time.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading flex items-center gap-2">
-                  <User className="w-5 h-5 text-brand-600" />
-                  Customer-Centric Optical Store
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                  At OptiStyle, your satisfaction is our priority. Unlike a traditional offline <strong>optical store</strong>, we offer the convenience of home try-ons (virtual), detailed size guides, and transparent pricing. Experience the ease of buying glasses online with our hassle-free 14-day return policy and 1-year warranty on all products.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 font-heading flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-brand-600" />
-                  Fast & Reliable Delivery
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                  We understand the urgency of clear vision. Our logistics partners ensure that your customized <strong>lenses and frames</strong> are delivered safely to your doorstep within 3-5 business days. Track your order every step of the way and enjoy unboxing your new look with OptiStyle.
-                </p>
-              </div>
-            </div>
-
-            {/* Additional SEO Content Blocks */}
-            <div className="mt-16 space-y-12 text-left border-t border-slate-200 dark:border-slate-800 pt-12">
-              <div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 font-heading">
-                  Why Regular Eye Testing is Crucial for Your Vision Health
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                  Many people overlook the importance of a routine <strong>eye test</strong>, often waiting until they experience significant vision problems. However, comprehensive eye exams are about more than just updating your prescription. They are a vital check-up for the overall health of your eyes. At OptiStyle, our partner <strong>optical store</strong> locations and home-visit specialists use state-of-the-art equipment to screen for early signs of conditions like glaucoma, cataracts, and macular degeneration.
-                </p>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Regular screening is especially important for children and seniors. For working professionals, our <strong>eye testing</strong> focuses on detecting digital eye strain caused by prolonged screen time. By catching these issues early, we can recommend the right <strong>eyewear</strong> solutions, such as blue-light filtering lenses or anti-fatigue glasses, to protect your vision for the long term.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 font-heading">
-                  Choosing the Perfect Lenses and Frames
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                  Selecting the right pair of glasses is an art that balances aesthetics with functionality. When browsing our <strong>optical store</strong>, consider your face shape—round faces often look best with square or rectangular frames, while angular faces are softened by round or oval <strong>lenses and frames</strong>. Our virtual try-on feature helps you experiment with different styles from the comfort of your home.
-                </p>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Beyond style, the quality of your lenses defines your visual experience. We offer a wide range of lens options, including high-index lenses for strong prescriptions, polycarbonate lenses for active lifestyles, and progressive lenses for multifocal correction. All our <strong>eyewear</strong> comes with essential coatings like anti-glare, scratch resistance, and UV protection as standard, ensuring you get the best value without hidden costs.
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 font-heading">
-                  The OptiStyle Advantage: More Than Just an Optical Store
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                  In a crowded market of online retailers, OptiStyle stands out by bridging the gap between premium quality and affordability. We source our materials directly from manufacturers, cutting out the middlemen to pass the savings on to you. This allows us to offer Italian acetate frames and precision-engineered lenses at prices that are significantly lower than traditional brick-and-mortar <strong>optical stores</strong>.
-                </p>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Our commitment extends beyond the sale. With our dedicated customer support, easy returns, and warranty coverage, buying <strong>eyewear</strong> online is risk-free. Whether you need a simple reading glass or complex prescription sunglasses, OptiStyle is your trusted partner for all your vision needs. Explore our collection today and see the world with renewed clarity.
-                </p>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 

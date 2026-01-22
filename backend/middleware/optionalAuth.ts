@@ -25,7 +25,7 @@ export const optionalAuth = async (req: Request, res: Response, next: NextFuncti
         }
       }
     } catch (e) {
-      logger.warn('[Optional Auth] Failed to fetch user role, defaulting to user');
+      console.warn('[Optional Auth] Failed to fetch user role, defaulting to user');
     }
 
     (req as AuthRequest).user = {

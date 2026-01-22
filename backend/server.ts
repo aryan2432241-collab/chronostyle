@@ -36,27 +36,8 @@ const app = express();
 // Verify Email Connection on Startup
 verifyEmailConnection();
 
-// Enable CORS with strict policy
-const allowedOrigins = [
-  'https://optistyle-india.vercel.app',
-  'http://localhost:5173', // Local Dev
-  'http://localhost:4173'  // Vite Preview
-];
-
-app.use(cors({
-  origin: function(origin, callback) {
-    // Allow requests with no origin (like mobile apps or curl requests)
-    if (!origin) return callback(null, true);
-    if (allowedOrigins.indexOf(origin) === -1) {
-      const msg = 'The CORS policy for this site does not allow access from the specified Origin.';
-      return callback(new Error(msg), false);
-    }
-    return callback(null, true);
-  },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With']
-}));
+// Enable CORS for all origins (Simplest for production separation)
+app.use(cors());
 app.use(express.json());
 
 // Global Middleware
@@ -248,6 +229,6 @@ app.get('/', (req, res) => {
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  logger.info(`Backend running on port ${PORT}`);
+  console.log(`Backend running on port ${PORT}`);
 });
 

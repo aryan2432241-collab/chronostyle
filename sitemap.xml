@@ -1,68 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Pages -->
   <url>
-    <loc>https://optistyle-india.vercel.app/</loc>
+    <loc>https://optistyle.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://optistyle-india.vercel.app/shop</loc>
+    <loc>https://optistyle.com/shop</loc>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://optistyle-india.vercel.app/eye-test</loc>
+    <loc>https://optistyle.com/eye-test</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://optistyle-india.vercel.app/contact</loc>
+    <loc>https://optistyle.com/contact</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://optistyle-india.vercel.app/login</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://optistyle-india.vercel.app/register</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-
-  <!-- Category Pages (Important for SEO) -->
-  <url>
-    <loc>https://optistyle-india.vercel.app/shop?category=eyeglasses</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://optistyle-india.vercel.app/shop?category=sunglasses</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://optistyle-india.vercel.app/shop?category=contact-lenses</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Legal & Support -->
-  <url>
-    <loc>https://optistyle-india.vercel.app/privacy-policy</loc>
+    <loc>https://optistyle.com/privacy-policy</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://optistyle-india.vercel.app/terms-conditions</loc>
+    <loc>https://optistyle.com/terms-conditions</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://optistyle-india.vercel.app/shipping-policy</loc>
+    <loc>https://optistyle.com/shipping-policy</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.4</priority>
   </url>
 </urlset>
+

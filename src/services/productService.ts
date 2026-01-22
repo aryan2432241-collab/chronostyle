@@ -1,6 +1,5 @@
 import { api, endpoints } from './api';
 import { Product } from '../types';
-import { logger } from '../utils/logger';
 
 const CACHE_KEY = 'optistyle_products_cache';
 const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
@@ -30,10 +29,10 @@ const fetchAndCache = async (): Promise<Product[]> => {
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(cacheData));
     } catch (e) {
-      logger.warn("Failed to save to localStorage", e);
+      console.warn("Failed to save to localStorage", e);
     }
     
-    logger.info(`✅ [CLIENT] Cache Updated from API (${products.length} items)`);
+    console.log(`✅ [CLIENT] Cache Updated from API (${products.length} items)`);
     return products;
   } catch (error) {
     console.error("Failed to fetch products", error);
@@ -63,18 +62,18 @@ export const fetchProductsWithCache = async (forceRefresh = false): Promise<Prod
     if (cached) {
        // Stale-While-Revalidate
        if (now - cached.timestamp > CACHE_DURATION) {
-          logger.info("⚠️ [CLIENT CACHE EXPIRED] Serving Stale + Background Refresh");
+          console.log("⚠️ [CLIENT CACHE EXPIRED] Serving Stale + Background Refresh");
           // Trigger background fetch (fire and forget)
           fetchAndCache().catch(e => console.error("Background fetch failed", e));
        } else {
-          logger.info("✅ [CLIENT CACHE HIT] Serving immediately");
+          console.log("✅ [CLIENT CACHE HIT] Serving immediately");
        }
        return cached.products;
     }
   }
 
   // 2. Blocking Fetch (if no cache)
-  logger.info("🔥 [CLIENT CACHE MISS] Blocking Fetch");
+  console.log("🔥 [CLIENT CACHE MISS] Blocking Fetch");
   try {
     return await fetchAndCache();
   } catch (error) {
@@ -82,7 +81,7 @@ export const fetchProductsWithCache = async (forceRefresh = false): Promise<Prod
     try {
       const stored = localStorage.getItem(CACHE_KEY);
       if (stored) {
-        logger.warn("⚠️ Network Error. Serving EXPIRED Cache.");
+        console.warn("⚠️ Network Error. Serving EXPIRED Cache.");
         return JSON.parse(stored).products;
       }
     } catch (e) { /* ignore */ }

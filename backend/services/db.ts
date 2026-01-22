@@ -133,7 +133,7 @@ export const getAllOrders = async (): Promise<Order[]> => {
   const orders = snapshot.docs.map(doc => doc.data() as Order);
   
   ordersCache.set(orders);
-  logger.info("🔥 [CACHE MISS] Fetched Orders from Firebase");
+  console.log("🔥 [CACHE MISS] Fetched Orders from Firebase");
   return orders;
 };
 
@@ -159,7 +159,7 @@ let fetchPromise: Promise<any[]> | null = null;
 
 const refreshProducts = async (): Promise<any[]> => {
   isFetching = true;
-  logger.info("🔥 [DB] Fetching Products from Firebase...");
+  console.log("🔥 [DB] Fetching Products from Firebase...");
   
   fetchPromise = (async () => {
     try {
@@ -167,7 +167,7 @@ const refreshProducts = async (): Promise<any[]> => {
       let products = [];
 
       if (snapshot.empty) {
-        logger.info("No products in DB, generating...");
+        console.log("No products in DB, generating...");
         products = generateProducts(50);
       } else {
         products = snapshot.docs.map(doc => doc.data());
@@ -175,7 +175,7 @@ const refreshProducts = async (): Promise<any[]> => {
 
       // Update Cache
       productCache = { data: products, timestamp: Date.now() };
-      logger.info("✅ [DB] Cache Updated");
+      console.log("✅ [DB] Cache Updated");
       return products;
 
     } catch (error: any) {
@@ -183,14 +183,14 @@ const refreshProducts = async (): Promise<any[]> => {
       
       // Fallback Logic
       if (error.code === 8 || error.message?.includes('Quota exceeded')) {
-        logger.warn("⚠️ Quota Exceeded.");
+        console.warn("⚠️ Quota Exceeded.");
         
         if (productCache) {
-          logger.info("⚠️ Serving STALE Cache due to Quota Error");
+          console.log("⚠️ Serving STALE Cache due to Quota Error");
           return productCache.data;
         }
 
-        logger.warn("⚠️ Falling back to Mock Data.");
+        console.warn("⚠️ Falling back to Mock Data.");
         const mockData = generateProducts(50);
         productCache = { data: mockData, timestamp: Date.now() }; 
         return mockData;
@@ -213,41 +213,41 @@ export const getAllProducts = async (): Promise<any[]> => {
     // If cache is expired, trigger background refresh
     if (now - productCache.timestamp > CACHE_DURATION) {
       if (!isFetching) {
-        logger.info("⚠️ [CACHE EXPIRED] Serving Stale + Triggering Background Refresh");
+        console.log("⚠️ [CACHE EXPIRED] Serving Stale + Triggering Background Refresh");
         refreshProducts().catch(e => console.error("Background Refresh Failed", e));
       }
     } else {
-      logger.info("✅ [CACHE HIT] Serving Memory Cache");
+      console.log("✅ [CACHE HIT] Serving Memory Cache");
     }
     return productCache.data;
   }
 
   // 2. No Cache - Deduplicated Blocking Fetch
   if (isFetching && fetchPromise) {
-    logger.info("⏳ [CACHE MISS] Waiting for ongoing fetch...");
+    console.log("⏳ [CACHE MISS] Waiting for ongoing fetch...");
     return fetchPromise;
   }
 
-  logger.info("🔥 [CACHE MISS] Blocking Fetch...");
+  console.log("🔥 [CACHE MISS] Blocking Fetch...");
   return refreshProducts();
 };
 
 export const addProductToDB = async (product: any) => {
   await getProductsCol().doc(product.id).set(product);
   productCache = null; // Invalidate Cache
-  logger.info("🔄 [CACHE INVALIDATED] New Product Added");
+  console.log("🔄 [CACHE INVALIDATED] New Product Added");
 };
 
 export const updateProductInDB = async (id: string, updates: any) => {
   await getProductsCol().doc(id).update(updates);
   productCache = null; // Invalidate Cache
-  logger.info("🔄 [CACHE INVALIDATED] Product Updated");
+  console.log("🔄 [CACHE INVALIDATED] Product Updated");
 };
 
 export const deleteProductFromDB = async (id: string) => {
   await getProductsCol().doc(id).delete();
   productCache = null; // Invalidate Cache
-  logger.info("🔄 [CACHE INVALIDATED] Product Deleted");
+  console.log("🔄 [CACHE INVALIDATED] Product Deleted");
 };
 
 export const reduceProductStock = async (items: Order['items']) => {
@@ -268,7 +268,7 @@ export const reduceProductStock = async (items: Order['items']) => {
     if (hasUpdates) {
       await batch.commit();
       productCache = null; 
-      logger.info("📉 [Stock] Reduced stock for ordered items");
+      console.log("📉 [Stock] Reduced stock for ordered items");
     }
   } catch (error) {
     console.error("❌ [Stock] Failed to reduce stock:", error);

@@ -1,6 +1,5 @@
 import { Product, Order, User, Coupon } from '../types';
 import { api, endpoints } from './api';
-import { logger } from '../utils/logger';
 
 // --- COUPON SERVICES ---
 export const getAdminCoupons = async () => {

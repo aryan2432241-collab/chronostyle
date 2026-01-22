@@ -5,7 +5,6 @@ import { verifyRazorpaySignature } from '../utils/paymentVerify.js';
 import { sendOrderEmails } from '../services/emailService.js';
 import { generateInvoiceBuffer } from '../services/pdfGenerator.js';
 import { calculateGST } from '../utils/gstUtils.js';
-import { logger } from '../utils/logger.js';
 import { 
     createOrderInDB, 
     updateOrderInDB, 
@@ -27,7 +26,7 @@ interface CreateOrderBody {
 
 export const createOrder = async (req: Request<{}, {}, CreateOrderBody>, res: Response) => {
   try {
-    logger.debug('Create Order Request Body:', JSON.stringify(req.body, null, 2));
+    console.log('Create Order Request Body:', JSON.stringify(req.body, null, 2));
     const { items, total, user, currency = 'INR', paymentMethod = 'ONLINE' } = req.body;
 
     if (!total || total <= 0) {
@@ -144,7 +143,7 @@ export const verifyPayment = async (req: Request, res: Response) => {
 
       const updatedOrder = { ...order, status: 'processing', paymentId: razorpay_payment_id } as Order;
 
-      logger.info(`✅ Order ${order.id} verified.`);
+      console.log(`✅ Order ${order.id} verified.`);
 
       sendOrderEmails(updatedOrder).catch((err) => console.error("Workflow Error:", err));
 

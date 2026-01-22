@@ -1,7 +1,6 @@
 
 import admin from 'firebase-admin';
 import { ENV } from './env.js';
-import { logger } from '../utils/logger.js';
 
 // Construct service account from env vars
 const getServiceAccount = () => {
@@ -19,16 +18,16 @@ const mockDb = {
   collection: () => ({
     doc: () => ({
       get: async () => ({ exists: false, data: () => undefined }),
-      set: async () => logger.warn("DB Write Ignored (Mock)"),
-      update: async () => logger.warn("DB Update Ignored (Mock)"),
-      delete: async () => logger.warn("DB Delete Ignored (Mock)"),
+      set: async () => console.warn("DB Write Ignored (Mock)"),
+      update: async () => console.warn("DB Update Ignored (Mock)"),
+      delete: async () => console.warn("DB Delete Ignored (Mock)"),
     }),
     where: () => ({ limit: () => ({ get: async () => ({ empty: true, docs: [] }) }) }),
     orderBy: () => ({ get: async () => ({ docs: [] }) }),
     add: async () => ({ id: 'mock-id' }),
     get: async () => ({ empty: true, docs: [], forEach: () => {} }),
   }),
-  runTransaction: async (fn: any) => { logger.warn("Transaction Ignored (Mock)"); return null; }
+  runTransaction: async (fn: any) => { console.warn("Transaction Ignored (Mock)"); return null; }
 } as unknown as admin.firestore.Firestore;
 
 const mockAuth = {
@@ -45,16 +44,16 @@ if (!admin.apps.length) {
     const enableRealDB = true; // Set to true to use real Firebase
 
     if (enableRealDB && serviceAccount.projectId?.length > 2 && serviceAccount.clientEmail?.length > 2 && serviceAccount.privateKey?.length > 10) {
-      logger.info(`[Firebase Config] Credential Check Passed: ${serviceAccount.projectId}`);
+      console.log(`[Firebase Config] Credential Check Passed: ${serviceAccount.projectId}`);
       admin.initializeApp({
         credential: admin.credential.cert(serviceAccount),
         storageBucket: `${serviceAccount.projectId}.appspot.com` 
       });
-      logger.info("🔥 Firebase Admin Initialized Successfully");
+      console.log("🔥 Firebase Admin Initialized Successfully");
       db = admin.firestore();
       auth = admin.auth();
     } else {
-      logger.warn("⚠️ [Firebase] Using Mock DB (Quota Exceeded or Missing Credentials).");
+      console.warn("⚠️ [Firebase] Using Mock DB (Quota Exceeded or Missing Credentials).");
       db = mockDb;
       auth = mockAuth;
     }
