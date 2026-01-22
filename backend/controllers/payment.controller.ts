@@ -10,7 +10,8 @@ import {
     updateOrderInDB, 
     getOrderById,
     getOrderByRazorpayId,
-    updateAnalytics
+    updateAnalytics,
+    reduceProductStock
 } from '../services/db.js';
 import type { AuthRequest } from '../middleware/authMiddleware.js';
 import type { Order } from '../../src/types/index.js';
@@ -57,6 +58,7 @@ export const createOrder = async (req: Request<{}, {}, CreateOrderBody>, res: Re
     // Handle COD
     if (paymentMethod === 'COD') {
       await createOrderInDB(baseOrder);
+      await reduceProductStock(baseOrder.items);
 
       sendOrderEmails(baseOrder).catch((err) => console.error("COD Email Error:", err));
 
@@ -137,6 +139,7 @@ export const verifyPayment = async (req: Request, res: Response) => {
       });
       
       updateAnalytics(order.total, 'ONLINE');
+      await reduceProductStock(order.items);
 
       const updatedOrder = { ...order, status: 'processing', paymentId: razorpay_payment_id } as Order;
 

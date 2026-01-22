@@ -1,5 +1,6 @@
 
 import { db } from '../config/firebase.js';
+import admin from 'firebase-admin';
 import type { Order } from './store.js';
 import type { Product, User, Review, Coupon } from '../../src/types/index.js'; 
 import { generateProducts } from '../../src/constants.js'; 
@@ -248,6 +249,34 @@ export const deleteProductFromDB = async (id: string) => {
   productCache = null; // Invalidate Cache
   console.log("🔄 [CACHE INVALIDATED] Product Deleted");
 };
+
+export const reduceProductStock = async (items: Order['items']) => {
+  try {
+    const batch = db.batch();
+    let hasUpdates = false;
+
+    for (const item of items) {
+      if (!item.id) continue;
+      
+      const productRef = getProductsCol().doc(item.id);
+      batch.update(productRef, {
+        stock: admin.firestore.FieldValue.increment(-item.quantity)
+      });
+      hasUpdates = true;
+    }
+
+    if (hasUpdates) {
+      await batch.commit();
+      productCache = null; 
+      console.log("📉 [Stock] Reduced stock for ordered items");
+    }
+  } catch (error) {
+    console.error("❌ [Stock] Failed to reduce stock:", error);
+    // Non-blocking error? Or should we throw?
+    // If stock reduction fails, order is still placed. Ideally we should alert admin.
+  }
+};
+
 
 // --- CONTENT ---
 
