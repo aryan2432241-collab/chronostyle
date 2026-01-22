@@ -386,10 +386,10 @@ const sendMail = async (mailOptions: { from?: string; to: string; subject: strin
       },
     });
 
-    console.log(`Email sent via Gmail API to ${mailOptions.to}. ID: ${res.data.id}`);
+    logger.info(`Email sent via Gmail API to ${mailOptions.to}. ID: ${res.data.id}`);
     return true;
   } catch (error) {
-    console.error('Error sending email via Gmail API:', error);
+    logger.error('Error sending email via Gmail API:', error);
     return false;
   }
 };
