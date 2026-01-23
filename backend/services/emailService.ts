@@ -336,9 +336,14 @@ const getGmailClient = () => {
   return google.gmail({ version: 'v1', auth: oAuth2Client });
 };
 
+// Circuit breaker for email service
+let isEmailServiceVerified = false;
+let forceMockMode = false;
+
 export const verifyEmailConnection = async () => {
   if (!hasOAuthCredentials) {
      logger.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only.');
+     forceMockMode = true;
      return false;
   }
 
@@ -347,11 +352,21 @@ export const verifyEmailConnection = async () => {
     if (gmail) {
       await gmail.users.getProfile({ userId: 'me' });
       logger.info('✅ [Email Service] Gmail API connection verified successfully via OAuth2.');
+      isEmailServiceVerified = true;
+      forceMockMode = false;
       return true;
     }
+    forceMockMode = true;
     return false;
-  } catch (error) {
+  } catch (error: any) {
     logger.error('❌ [Email Service] Connection verification failed:', error);
+    
+    // Auto-downgrade to Mock Mode if credentials are bad/disabled
+    if (error.code === 401 || error.message?.includes('disabled_client')) {
+        logger.warn('⚠️ [Email Service] Critical Auth Error. Switching to MOCK MODE to prevent crashes.');
+        forceMockMode = true;
+    }
+    
     return false;
   }
 };
@@ -359,6 +374,11 @@ export const verifyEmailConnection = async () => {
 const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string; attachments?: any[] }) => {
   // Gmail API Logic
   try {
+    if (forceMockMode) {
+        logger.info(`[Mock Email (Forced)] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
+        return true;
+    }
+
     const gmail = getGmailClient();
     if (!gmail) {
       logger.info(`[Mock Email] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
