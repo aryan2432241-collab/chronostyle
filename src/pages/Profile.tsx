@@ -206,7 +206,7 @@ export const Profile: React.FC = () => {
           <p className="mt-1">
             We&apos;ve emailed you a welcome message. If you don&apos;t see it in your inbox,
             please check your Spam or Promotions folder and mark it as <span className="font-semibold">Not spam</span>.
-            Adding <span className="font-mono text-xs align-middle">optistyle.india@gmail.com</span> to your contacts
+            Adding <span className="font-mono text-xs align-middle">edukart.collective@gmail.com</span> to your contacts
             helps you never miss order updates.
           </p>
         </div>

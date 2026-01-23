@@ -46,14 +46,15 @@ export const ENV = {
     KEY_SECRET: getEnv('RAZORPAY_KEY_SECRET', true),
   },
 
-  // Email (SMTP / OAuth)
+  // Email (SMTP / OAuth / SendGrid)
   EMAIL: {
-    type: "OAuth2",
+    type: "SendGrid",
     CLIENT_ID: getEnv('GMAIL_CLIENT_ID', false),
     CLIENT_SECRET: getEnv('GMAIL_CLIENT_SECRET', false),
     REFRESH_TOKEN: getEnv('GMAIL_REFRESH_TOKEN', false),
     SENDER: getEnv('GMAIL_SENDER', false),
-    ADMIN: getEnv('ADMIN_EMAIL', false, 'optistyle.india@gmail.com'),
+    ADMIN: getEnv('ADMIN_EMAIL', false, 'edukart.collective@gmail.com'),
+    SENDGRID_API_KEY: getEnv('SENDGRID_API_KEY', false),
     SMTP_HOST: getEnv('SMTP_HOST', false),
     SMTP_PORT: getEnv('SMTP_PORT', false, '587'),
     SMTP_USER: getEnv('SMTP_USER', false),

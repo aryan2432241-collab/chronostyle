@@ -128,7 +128,7 @@ export const ShippingPolicy: React.FC = () => {
             <p className="text-slate-600 leading-relaxed">
               For any questions related to shipping, delivery delays, or courier issues, please
               contact our support team at{' '}
-              <span className="font-semibold text-brand-700">optistyle.india@gmail.com</span> or call{' '}
+              <span className="font-semibold text-brand-700">edukart.collective@gmail.com</span> or call{' '}
               <span className="font-semibold text-brand-700">+91 80053 43226</span>.
             </p>
           </section>

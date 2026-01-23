@@ -2,8 +2,9 @@ import { jsPDF } from "jspdf";
 import "jspdf-autotable";
 import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
-const { google } = require('googleapis');
-const MailComposer = require('nodemailer/lib/mail-composer');
+// const { google } = require('googleapis'); // Legacy Gmail API
+// const MailComposer = require('nodemailer/lib/mail-composer'); // Legacy
+import sgMail from '@sendgrid/mail';
 
 import { ENV } from '../config/env.js';
 import { logger } from '../utils/logger.js';
@@ -316,100 +317,65 @@ export const generateInvoice = (
 
 const emailConfig = ENV.EMAIL;
 
-const hasOAuthCredentials =
-  !!emailConfig.CLIENT_ID &&
-  !!emailConfig.CLIENT_SECRET &&
-  !!emailConfig.REFRESH_TOKEN &&
-  !!emailConfig.SENDER;
-
-const getGmailClient = () => {
-  if (!hasOAuthCredentials) return null;
-
-  const oAuth2Client = new google.auth.OAuth2(
-    emailConfig.CLIENT_ID,
-    emailConfig.CLIENT_SECRET,
-    'https://developers.google.com/oauthplayground' // Redirect URI
-  );
-
-  oAuth2Client.setCredentials({ refresh_token: emailConfig.REFRESH_TOKEN });
-
-  return google.gmail({ version: 'v1', auth: oAuth2Client });
-};
+// Initialize SendGrid
+if (emailConfig.SENDGRID_API_KEY) {
+  sgMail.setApiKey(emailConfig.SENDGRID_API_KEY);
+}
 
 // Circuit breaker for email service
 let isEmailServiceVerified = false;
 let forceMockMode = false;
 
 export const verifyEmailConnection = async () => {
-  if (!hasOAuthCredentials) {
-     logger.warn('⚠️ [Email Service] No email credentials configured. Emails will be logged to console only.');
+  if (!emailConfig.SENDGRID_API_KEY) {
+     logger.warn('⚠️ [Email Service] No SendGrid API Key configured. Emails will be logged to console only.');
      forceMockMode = true;
      return false;
   }
 
-  try {
-    const gmail = getGmailClient();
-    if (gmail) {
-      await gmail.users.getProfile({ userId: 'me' });
-      logger.info('✅ [Email Service] Gmail API connection verified successfully via OAuth2.');
-      isEmailServiceVerified = true;
-      forceMockMode = false;
-      return true;
-    }
-    forceMockMode = true;
-    return false;
-  } catch (error: any) {
-    logger.error('❌ [Email Service] Connection verification failed:', error);
-    
-    // Auto-downgrade to Mock Mode if credentials are bad/disabled
-    if (error.code === 401 || error.message?.includes('disabled_client')) {
-        logger.warn('⚠️ [Email Service] Critical Auth Error. Switching to MOCK MODE to prevent crashes.');
-        forceMockMode = true;
-    }
-    
-    return false;
-  }
+  // SendGrid doesn't have a direct "ping" API without sending an email.
+  // We assume it's verified if the key is present.
+  // We could try a "dry run" or validate the key format, but presence is the basic check.
+  logger.info('✅ [Email Service] SendGrid API Key configured.');
+  isEmailServiceVerified = true;
+  forceMockMode = false;
+  return true;
 };
 
 const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string; attachments?: any[] }) => {
-  // Gmail API Logic
   try {
     if (forceMockMode) {
         logger.info(`[Mock Email (Forced)] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
         return true;
     }
 
-    const gmail = getGmailClient();
-    if (!gmail) {
+    if (!emailConfig.SENDGRID_API_KEY) {
       logger.info(`[Mock Email] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
       return true;
     }
 
-    const composer = new MailComposer({
+    const msg = {
       to: mailOptions.to,
-      from: mailOptions.from || `"OptiStyle" <${emailConfig.SENDER || 'optistyle.india@gmail.com'}>`,
+      from: mailOptions.from || emailConfig.SENDER || 'edukart.collective@gmail.com', // Verified sender
       subject: mailOptions.subject,
       html: mailOptions.html,
-      attachments: mailOptions.attachments
-    });
+      attachments: mailOptions.attachments?.map(att => ({
+        content: att.content instanceof Buffer ? att.content.toString('base64') : att.content,
+        filename: att.filename,
+        type: att.contentType || 'application/pdf',
+        disposition: 'attachment',
+      })),
+    };
 
-    const message = await composer.compile().build();
-    const rawMessage = Buffer.from(message).toString('base64')
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=+$/, '');
+    await sgMail.send(msg);
 
-    const res = await gmail.users.messages.send({
-      userId: 'me',
-      requestBody: {
-        raw: rawMessage,
-      },
-    });
-
-    logger.info(`Email sent via Gmail API to ${mailOptions.to}. ID: ${res.data.id}`);
+    logger.info(`Email sent via SendGrid to ${mailOptions.to}`);
     return true;
-  } catch (error) {
-    logger.error('Error sending email via Gmail API:', error);
+  } catch (error: any) {
+    logger.error('Error sending email via SendGrid:', error);
+    if (error.response) {
+      logger.error('SendGrid Response Error:', error.response.body);
+    }
     return false;
   }
 };
@@ -517,7 +483,7 @@ export const sendOrderEmails = async (order: Order) => {
 
           <div style="padding:12px 20px;border-top:1px solid ${borderColor};display:flex;align-items:center;justify-content:space-between;font-size:11px;color:${mutedText};">
             <div>
-              Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
+              Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
               Customer Hotline: +91-80053 43226
             </div>
             <div style="text-align:right;">
@@ -576,7 +542,7 @@ export const sendDeliveryEmail = async (order: Order) => {
 
         <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
           <div>
-            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
+            Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
             Customer Hotline: +91-80053 43226
           </div>
           <div style="text-align:right;">
@@ -589,7 +555,7 @@ export const sendDeliveryEmail = async (order: Order) => {
   `;
 
   await sendMail({
-    from: `"OptiStyle" <${ENV.EMAIL.SENDER || 'optistyle.india@gmail.com'}>`,
+    from: `"OptiStyle" <${ENV.EMAIL.SENDER || 'edukart.collective@gmail.com'}>`,
     to: order.user.email,
     subject: `Order Delivered - #${order.id}`,
     html
@@ -633,7 +599,7 @@ export const sendWelcomeEmail = async (name: string, email: string) => {
 
         <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
           <div>
-            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
+            Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
             Customer Hotline: +91-80053 43226
           </div>
           <div style="text-align:right;">
@@ -645,7 +611,7 @@ export const sendWelcomeEmail = async (name: string, email: string) => {
     </div>
   `;
 
-  const fromEmail = emailConfig.SENDER || 'optistyle.india@gmail.com';
+  const fromEmail = emailConfig.SENDER || 'edukart.collective@gmail.com';
 
   await sendMail({
     from: `"OptiStyle" <${fromEmail}>`,
@@ -745,7 +711,7 @@ export const sendEyeTestCertificateEmail = async (payload: EyeTestEmailPayload) 
 
         <div style="padding:12px 22px 16px 22px;font-size:11px;color:${mutedText};display:flex;justify-content:space-between;align-items:center;">
           <div>
-            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
+            Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
             Customer Hotline: +91-80053 43226
           </div>
           <div style="text-align:right;">
@@ -757,7 +723,7 @@ export const sendEyeTestCertificateEmail = async (payload: EyeTestEmailPayload) 
     </div>
   `;
 
-  const fromEmail = emailConfig.SENDER || 'optistyle.india@gmail.com';
+  const fromEmail = emailConfig.SENDER || 'edukart.collective@gmail.com';
 
   await sendMail({
     from: `"OptiStyle" <${fromEmail}>`,
