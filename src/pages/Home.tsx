@@ -368,7 +368,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {recentProducts.length > 0 && !loadingRecent && (
+      {(recentProducts.length > 0 || loadingRecent) && (
         <section className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-end mb-12">
@@ -396,16 +396,22 @@ export const Home: React.FC = () => {
               viewport={{ once: true, margin: '-50px' }}
               className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
             >
-              {recentProducts.map(product => (
-                <motion.div variants={staggerItem} key={product.id}>
-                  <ProductCard 
-                    product={product}
-                    wishlistIds={wishlistIds}
-                    onToggleWishlist={handleToggleWishlist}
-                    className="h-full"
-                  />
-                </motion.div>
-              ))}
+              {loadingRecent ? (
+                [...Array(4)].map((_, i) => (
+                  <ProductCardSkeleton key={i} className="h-full" />
+                ))
+              ) : (
+                recentProducts.map(product => (
+                  <motion.div variants={staggerItem} key={product.id}>
+                    <ProductCard 
+                      product={product}
+                      wishlistIds={wishlistIds}
+                      onToggleWishlist={handleToggleWishlist}
+                      className="h-full"
+                    />
+                  </motion.div>
+                ))
+              )}
             </motion.div>
           </div>
         </section>

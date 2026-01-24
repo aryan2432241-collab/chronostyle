@@ -67,6 +67,12 @@ export const ProductDetails: React.FC = () => {
         const response = await api.get(endpoints.product(id));
         if (!isMounted) return;
         const data = response.data as Product | null;
+        if (data) {
+            // Ensure numeric types for critical fields to prevent UI/Logic mismatches
+            data.price = Number(data.price);
+            data.stock = Number(data.stock);
+            if (data.rating) data.rating = Number(data.rating);
+        }
         setProduct(data);
       } catch (error) {
         if (!isMounted) return;

@@ -17,8 +17,15 @@ const fetchAndCache = async (): Promise<Product[]> => {
     const response = await api.get(endpoints.products);
     let products = response.data as Product[];
     
-    // Filter out invalid products (missing id, name, or price)
-    products = products.filter(p => p && p.id && p.name && (p.price !== undefined && p.price !== null));
+    // Sanitize and filter products
+    products = products
+        .map(p => ({
+            ...p,
+            price: Number(p.price),
+            stock: Number(p.stock),
+            rating: p.rating ? Number(p.rating) : 0
+        }))
+        .filter(p => p && p.id && p.name && (p.price !== undefined && p.price !== null));
 
     const now = Date.now();
     
