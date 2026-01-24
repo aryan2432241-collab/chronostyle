@@ -25,7 +25,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, requir
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  const effectiveIsAdmin = isAdmin || user.email === 'edukart.collective@gmail.com';
+  const effectiveIsAdmin = isAdmin || user.email === 'optistyle.india@gmail.com';
 
   if (requireAdmin && !effectiveIsAdmin) {
     return <Navigate to="/" replace />;

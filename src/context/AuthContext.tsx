@@ -37,7 +37,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [error, setError] = useState<string | null>(null);
 
   const mapUser = (fbUser: FirebaseUser): User => {
-    const role = fbUser.email === 'edukart.collective@gmail.com' ? 'admin' : 'user';
+    const role = fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
     return {
       id: fbUser.uid,
       name: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
@@ -81,8 +81,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
                 if (snap.exists()) {
                   const data = snap.data() as any;
-                  let role = data.role || (fbUser.email === 'edukart.collective@gmail.com' ? 'admin' : 'user');
-                  if (fbUser.email === 'edukart.collective@gmail.com' && data.role !== 'admin') {
+                  let role = data.role || (fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user');
+                  if (fbUser.email === 'optistyle.india@gmail.com' && data.role !== 'admin') {
                     role = 'admin';
                     await setDoc(userRef, { ...data, role }, { merge: true });
                   }
@@ -205,7 +205,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ]);
 
             if (!snap.exists()) {
-              const role = fbUser.email === 'edukart.collective@gmail.com' ? 'admin' : 'user';
+              const role = fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
               // Race setDoc
               await Promise.race([
                 setDoc(userRef, {
@@ -256,8 +256,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       });
 
       // Create user document in Firestore for Backend Role Verification
-      // Mirror the frontend logic: if email is edukart.collective@gmail.com, make them admin in DB too
-      const role = email === 'edukart.collective@gmail.com' ? 'admin' : 'user';
+      // Mirror the frontend logic: if email is optistyle.india@gmail.com, make them admin in DB too
+      const role = email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
       
       if (db) {
         try {

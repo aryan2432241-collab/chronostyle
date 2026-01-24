@@ -53,7 +53,7 @@ export const ENV = {
     CLIENT_SECRET: getEnv('GMAIL_CLIENT_SECRET', false),
     REFRESH_TOKEN: getEnv('GMAIL_REFRESH_TOKEN', false),
     SENDER: getEnv('GMAIL_SENDER', false),
-    ADMIN: getEnv('ADMIN_EMAIL', false, 'edukart.collective@gmail.com'),
+    ADMIN: getEnv('ADMIN_EMAIL', false, 'optistyle.india@gmail.com'),
     SENDGRID_API_KEY: getEnv('SENDGRID_API_KEY', false),
     SMTP_HOST: getEnv('SMTP_HOST', false),
     SMTP_PORT: getEnv('SMTP_PORT', false, '587'),

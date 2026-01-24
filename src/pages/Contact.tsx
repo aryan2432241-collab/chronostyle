@@ -61,7 +61,7 @@ export const Contact: React.FC = () => {
 
     try {
       // Using FormSubmit with AJAX to prevent page redirect
-      const response = await fetch("https://formsubmit.co/ajax/edukart.collective@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/optistyle.india@gmail.com", {
         method: "POST",
         headers: { 
           'Content-Type': 'application/json',
@@ -125,7 +125,7 @@ export const Contact: React.FC = () => {
                   <div>
                     <p className="font-medium text-slate-900 dark:text-white">Email</p>
                     <p className="text-slate-500 dark:text-slate-400 text-sm mb-1">For orders & general feedback</p>
-                    <p className="font-bold text-brand-600 dark:text-brand-400">edukart.collective@gmail.com
+                    <p className="font-bold text-brand-600 dark:text-brand-400">optistyle.india@gmail.com
 </p>
                   </div>
                 </div>

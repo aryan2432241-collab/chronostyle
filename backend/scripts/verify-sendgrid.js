@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 dotenv.config({ path: path.join(__dirname, '../.env') });
 
 const API_KEY = process.env.SENDGRID_API_KEY;
-const SENDER = process.env.GMAIL_SENDER || 'edukart.collective@gmail.com';
+const SENDER = process.env.GMAIL_SENDER || 'optistyle.india@gmail.com';
 
 console.log('--- SendGrid Verification ---');
 console.log(`API Key Present: ${API_KEY ? 'Yes' : 'No'}`);

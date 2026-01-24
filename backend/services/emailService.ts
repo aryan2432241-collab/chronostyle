@@ -356,7 +356,7 @@ const sendMail = async (mailOptions: { from?: string; to: string; subject: strin
 
     const msg = {
       to: mailOptions.to,
-      from: mailOptions.from || emailConfig.SENDER || 'edukart.collective@gmail.com', // Verified sender
+      from: mailOptions.from || emailConfig.SENDER || 'optistyle.india@gmail.com', // Verified sender
       subject: mailOptions.subject,
       html: mailOptions.html,
       attachments: mailOptions.attachments?.map(att => ({
@@ -483,7 +483,7 @@ export const sendOrderEmails = async (order: Order) => {
 
           <div style="padding:12px 20px;border-top:1px solid ${borderColor};display:flex;align-items:center;justify-content:space-between;font-size:11px;color:${mutedText};">
             <div>
-              Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
+              Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
               Customer Hotline: +91-80053 43226
             </div>
             <div style="text-align:right;">
@@ -542,7 +542,7 @@ export const sendDeliveryEmail = async (order: Order) => {
 
         <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
           <div>
-            Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
+            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
             Customer Hotline: +91-80053 43226
           </div>
           <div style="text-align:right;">
@@ -555,7 +555,7 @@ export const sendDeliveryEmail = async (order: Order) => {
   `;
 
   await sendMail({
-    from: `"OptiStyle" <${ENV.EMAIL.SENDER || 'edukart.collective@gmail.com'}>`,
+    from: `"OptiStyle" <${ENV.EMAIL.SENDER || 'optistyle.india@gmail.com'}>`,
     to: order.user.email,
     subject: `Order Delivered - #${order.id}`,
     html
@@ -599,7 +599,7 @@ export const sendWelcomeEmail = async (name: string, email: string) => {
 
         <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
           <div>
-            Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
+            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
             Customer Hotline: +91-80053 43226
           </div>
           <div style="text-align:right;">
@@ -611,7 +611,7 @@ export const sendWelcomeEmail = async (name: string, email: string) => {
     </div>
   `;
 
-  const fromEmail = emailConfig.SENDER || 'edukart.collective@gmail.com';
+  const fromEmail = emailConfig.SENDER || 'optistyle.india@gmail.com';
 
   await sendMail({
     from: `"OptiStyle" <${fromEmail}>`,
@@ -711,7 +711,7 @@ export const sendEyeTestCertificateEmail = async (payload: EyeTestEmailPayload) 
 
         <div style="padding:12px 22px 16px 22px;font-size:11px;color:${mutedText};display:flex;justify-content:space-between;align-items:center;">
           <div>
-            Customer Support: <span style="color:${accentColor};">edukart.collective@gmail.com</span><br/>
+            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span><br/>
             Customer Hotline: +91-80053 43226
           </div>
           <div style="text-align:right;">
@@ -723,7 +723,7 @@ export const sendEyeTestCertificateEmail = async (payload: EyeTestEmailPayload) 
     </div>
   `;
 
-  const fromEmail = emailConfig.SENDER || 'edukart.collective@gmail.com';
+  const fromEmail = emailConfig.SENDER || 'optistyle.india@gmail.com';
 
   await sendMail({
     from: `"OptiStyle" <${fromEmail}>`,
