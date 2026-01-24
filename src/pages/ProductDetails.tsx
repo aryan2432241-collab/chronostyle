@@ -13,6 +13,7 @@ import { Skeleton } from '../components/Skeleton';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 import { fetchProductsWithCache } from '../services/productService';
 import { ProductCard } from '../components/ProductCard';
+import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -535,12 +536,24 @@ export const ProductDetails: React.FC = () => {
                   )}
                 </div>
                 <div className="flex items-center gap-3">
-                  <Button size="md" className="px-8" onClick={handleBuyNow} disabled={product!.stock === 0}>
-                    {product!.stock === 0 ? 'Out of Stock' : 'Buy Now'}
-                  </Button>
-                  <Button size="md" variant="outline" className="px-8" onClick={handleAddToCart} disabled={product!.stock === 0}>
-                    Add to Bag
-                  </Button>
+                  {product!.stock === 0 ? (
+                    <Button 
+                      size="md" 
+                      className="px-8 cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500 border border-slate-200 dark:border-slate-700 shadow-none hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-400 dark:hover:text-slate-500" 
+                      disabled
+                    >
+                      Out of Stock
+                    </Button>
+                  ) : (
+                    <>
+                      <Button size="md" className="px-8" onClick={handleBuyNow}>
+                        Buy Now
+                      </Button>
+                      <Button size="md" variant="outline" className="px-8" onClick={handleAddToCart}>
+                        Add to Bag
+                      </Button>
+                    </>
+                  )}
                   <button
                     type="button"
                     onClick={handleToggleWishlist}
@@ -814,17 +827,8 @@ export const ProductDetails: React.FC = () => {
               </div>
               {relatedLoading && relatedProducts.length === 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {[1, 2, 3, 4].map(i => (
-                    <div
-                      key={i}
-                      className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700"
-                    >
-                      <Skeleton className="aspect-square w-full rounded-none" />
-                      <div className="p-4 space-y-2">
-                        <Skeleton className="h-5 w-3/4" />
-                        <Skeleton className="h-4 w-1/2" />
-                      </div>
-                    </div>
+                  {[...Array(4)].map((_, i) => (
+                    <ProductCardSkeleton key={i} className="h-full" />
                   ))}
                 </div>
               ) : (
