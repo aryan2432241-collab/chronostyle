@@ -11,6 +11,8 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { LENS_OPTIONS } from '../constants';
 import { fetchProductsWithCache } from '../services/productService';
+import { ProductCard } from '../components/ProductCard';
+import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 
 export const Shop: React.FC = () => {
   const { user } = useAuth();
@@ -235,8 +237,20 @@ export const Shop: React.FC = () => {
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       <div className="flex flex-col md:flex-row gap-12">
+        {/* Mobile Filter Toggle */}
+        <div className="md:hidden flex justify-between items-center bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
+           <span className="font-bold text-slate-900 dark:text-white">Filters</span>
+           <button 
+             onClick={() => setShowMobileFilters(!showMobileFilters)}
+             className="flex items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-400"
+           >
+             <SlidersHorizontal className="w-4 h-4" />
+             {showMobileFilters ? 'Hide' : 'Show'}
+           </button>
+        </div>
+
         {/* Sidebar Filters */}
-        <div className="w-full md:w-64 shrink-0 space-y-8">
+        <div className={`w-full md:w-64 shrink-0 space-y-8 ${showMobileFilters ? 'block' : 'hidden md:block'}`}>
             {/* Product Type */}
             <div>
                 <h3 className="font-bold text-slate-900 dark:text-white mb-4">Product Type</h3>
@@ -351,19 +365,10 @@ export const Shop: React.FC = () => {
             {loading ? (
               <div 
                 key="loader"
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
+                className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
               >
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 p-0">
-                    <Skeleton className="aspect-square w-full rounded-none" />
-                    <div className="p-4 space-y-3">
-                      <Skeleton className="h-6 w-3/4" />
-                      <Skeleton className="h-4 w-1/2" />
-                      <div className="flex items-center gap-2 mt-4">
-                         <Skeleton className="h-5 w-16" />
-                      </div>
-                    </div>
-                  </div>
+                  <ProductCardSkeleton key={i} className="h-full" />
                 ))}
               </div>
             ) : (
@@ -375,77 +380,13 @@ export const Shop: React.FC = () => {
                 className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
               >
                 {filteredProducts.map((product) => (
-                  <div key={product.id}>
-                    <Link to={`/product/${product.id}`} className="group block h-full">
-                      <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
-                        <div className="aspect-square bg-slate-50 dark:bg-slate-700 relative overflow-hidden">
-                          <img 
-                            src={product.image || 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=800&auto=format&fit=crop'} 
-                            alt={product.name || 'Product'}
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=800&auto=format&fit=crop';
-                            }}
-                          />
-                          <button
-                            type="button"
-                            onClick={e => handleToggleWishlist(e, product.id)}
-                            disabled={!user || wishlistLoading}
-                            className={`absolute top-2 right-2 p-1.5 md:top-3 md:right-3 md:p-2 rounded-full border bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-sm transition-colors ${
-                              wishlistIds.includes(product.id)
-                                ? 'border-red-500 text-red-500'
-                                : 'border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-400 hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400'
-                            } ${!user ? 'opacity-60 cursor-not-allowed' : ''}`}
-                          >
-                            <Heart
-                              className={`w-3.5 h-3.5 md:w-4 md:h-4 ${
-                                wishlistIds.includes(product.id) ? 'fill-current' : ''
-                              }`}
-                            />
-                          </button>
-                        </div>
-                        <div className="p-3 md:p-4 flex-1 flex flex-col">
-                          <h3 className="font-bold text-sm md:text-base text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">{product.name || 'Unknown Product'}</h3>
-                          <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mb-2 capitalize line-clamp-1">{product.shape || 'Standard'} · {product.category || 'General'}</p>
-                          <div className="flex items-center gap-2 mt-auto">
-                             <span className="text-brand-900 dark:text-brand-400 font-semibold text-sm md:text-base">₹{product.price || 0}</span>
-                          </div>
-                          <button
-                            className={`mt-3 md:mt-4 w-full py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 md:gap-2 ${
-                              product.stock === 0 
-                                ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed' 
-                                : 'bg-slate-900 dark:bg-slate-700 text-white hover:bg-brand-600 dark:hover:bg-brand-600'
-                            }`}
-                            disabled={product.stock === 0}
-                            onClick={(e) => {
-                              e.preventDefault();
-                              if (product.stock === 0) return;
-                              if (product.type === 'contact-lenses') {
-                                navigate(`/product/${product.id}`);
-                              } else {
-                                addToCart(product, LENS_OPTIONS[0]);
-                              }
-                            }}
-                          >
-                            {product.stock === 0 ? (
-                                <span>Out of Stock</span>
-                            ) : product.type === 'contact-lenses' ? (
-                                <>
-                                    <Eye className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                                    <span className="hidden sm:inline">Select Power</span>
-                                    <span className="sm:hidden">Select</span>
-                                </>
-                            ) : (
-                                <>
-                                    <ShoppingBag className="w-3.5 h-3.5 md:w-4 md:h-4" />
-                                    <span className="hidden sm:inline">Add to Cart</span>
-                                    <span className="sm:hidden">Add</span>
-                                </>
-                            )}
-                          </button>
-                        </div>
-                      </div>
-                    </Link>
+                  <div key={product.id} className="h-full">
+                    <ProductCard 
+                      product={product}
+                      wishlistIds={wishlistIds}
+                      onToggleWishlist={handleToggleWishlist}
+                      className="h-full"
+                    />
                   </div>
                 ))}
               </motion.div>

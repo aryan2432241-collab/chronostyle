@@ -8,10 +8,15 @@ import { PageTransition, staggerContainer, staggerItem } from '../components/Pag
 import { Skeleton } from '../components/Skeleton';
 import { HomeCategoryGrid } from '../components/HomeCategoryGrid';
 import { Product } from '../types';
-import { api, endpoints } from '../services/api';
+import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 import { fetchProductsWithCache } from '../services/productService';
+import { useAuth } from '../context/AuthContext';
+import { ProductCard } from '../components/ProductCard';
+import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 
 export const Home: React.FC = () => {
+  const { user } = useAuth();
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [trendingProducts, setTrendingProducts] = useState<Product[]>([]);
   const [loadingTrending, setLoadingTrending] = useState(true);
   const [refreshingTrending, setRefreshingTrending] = useState(false);
@@ -124,6 +129,23 @@ export const Home: React.FC = () => {
     } finally {
       setRefreshingTrending(false);
     }
+  };
+
+  useEffect(() => {
+    if (!user) {
+      setWishlistIds([]);
+      return;
+    }
+    getWishlist().then(items => setWishlistIds(items.map(p => p.id))).catch(() => {});
+  }, [user]);
+
+  const handleToggleWishlist = async (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    if (!user) return;
+    try {
+      const result = await toggleWishlist(id);
+      setWishlistIds(result.productIds);
+    } catch {}
   };
 
   return (
@@ -317,13 +339,8 @@ export const Home: React.FC = () => {
           >
             {loadingTrending ? (
               [...Array(3)].map((_, index) => (
-                <motion.div variants={staggerItem} key={index} className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-slate-200 dark:border-slate-700 h-full flex flex-col">
-                  <Skeleton className="aspect-[5/4] w-full" variant="rectangular" />
-                  <div className="p-6 space-y-4">
-                    <Skeleton className="h-5 w-3/4" />
-                    <Skeleton className="h-4 w-1/3" />
-                    <Skeleton className="h-4 w-1/2" />
-                  </div>
+                <motion.div variants={staggerItem} key={index} className="h-full">
+                  <ProductCardSkeleton className="h-full" />
                 </motion.div>
               ))
             ) : trendingProducts.length === 0 ? (
@@ -338,34 +355,12 @@ export const Home: React.FC = () => {
             ) : (
               trendingProducts.map((product) => (
                 <motion.div variants={staggerItem} key={product.id}>
-                  <Link to={`/product/${product.id}`} className="group block h-full">
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 dark:border-slate-700 h-full flex flex-col group-hover:-translate-y-1">
-                      <div className="aspect-[5/4] bg-slate-100 dark:bg-slate-700 relative overflow-hidden">
-                        <img 
-                          src={product.image} 
-                          alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                        {product.price < 1300 && (
-                            <div className="absolute top-4 left-4 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm text-slate-900 dark:text-white text-[10px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
-                                Best Seller
-                            </div>
-                        )}
-                      </div>
-                      <div className="p-6 flex-1 flex flex-col">
-                        <div className="flex justify-between items-start mb-2">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white font-heading group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">{product.name}</h3>
-                            <span className="text-lg font-bold text-slate-900 dark:text-white">₹{product.price}</span>
-                        </div>
-                        <p className="text-slate-400 dark:text-slate-500 text-xs mb-6 uppercase tracking-wider">{product.shape} · {product.category}</p>
-                        
-                        <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between text-sm font-medium text-brand-600 dark:text-brand-400 opacity-0 group-hover:opacity-100 transition-opacity transform translate-y-2 group-hover:translate-y-0">
-                          <span>View Details</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
+                  <ProductCard 
+                    product={product}
+                    wishlistIds={wishlistIds}
+                    onToggleWishlist={handleToggleWishlist}
+                    className="h-full"
+                  />
                 </motion.div>
               ))
             )}
@@ -403,28 +398,12 @@ export const Home: React.FC = () => {
             >
               {recentProducts.map(product => (
                 <motion.div variants={staggerItem} key={product.id}>
-                  <Link to={`/product/${product.id}`} className="group block h-full">
-                    <div className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 border border-slate-200 dark:border-slate-700 h-full flex flex-col group-hover:-translate-y-1">
-                      <div className="aspect-[5/4] bg-slate-100 dark:bg-slate-700 relative overflow-hidden">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                      </div>
-                      <div className="p-5 flex-1 flex flex-col">
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white font-heading mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                          {product.name}
-                        </h3>
-                        <p className="text-[11px] text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-4">
-                          {product.shape} · {product.category}
-                        </p>
-                        <span className="mt-auto text-base font-bold text-slate-900 dark:text-white">
-                          ₹{product.price}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
+                  <ProductCard 
+                    product={product}
+                    wishlistIds={wishlistIds}
+                    onToggleWishlist={handleToggleWishlist}
+                    className="h-full"
+                  />
                 </motion.div>
               ))}
             </motion.div>

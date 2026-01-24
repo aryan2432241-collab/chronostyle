@@ -12,6 +12,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 import { fetchProductsWithCache } from '../services/productService';
+import { ProductCard } from '../components/ProductCard';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -39,9 +40,11 @@ export const ProductDetails: React.FC = () => {
   const [sortOption, setSortOption] = useState<'recent' | 'high' | 'low'>('recent');
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [relatedLoading, setRelatedLoading] = useState(false);
-  const [inWishlist, setInWishlist] = useState(false);
+  const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistUpdating, setWishlistUpdating] = useState(false);
   const [shareMessage, setShareMessage] = useState<string | null>(null);
+
+  const inWishlist = product ? wishlistIds.includes(product.id) : false;
 
   useEffect(() => {
     let isMounted = true;
@@ -167,27 +170,15 @@ export const ProductDetails: React.FC = () => {
   }, [product?.id]);
 
   useEffect(() => {
-    if (!user || !product?.id) {
-      setInWishlist(false);
+    if (!user) {
+      setWishlistIds([]);
       return;
     }
-    let cancelled = false;
-    const load = async () => {
-      try {
-        const items = await getWishlist();
-        if (cancelled) return;
-        setInWishlist(items.some(p => p.id === product.id));
-      } catch {
-        if (!cancelled) {
-          setInWishlist(false);
-        }
-      }
-    };
-    load();
-    return () => {
-      cancelled = true;
-    };
-  }, [user, product?.id]);
+    
+    getWishlist()
+      .then(items => setWishlistIds(items.map(p => p.id)))
+      .catch(() => setWishlistIds([]));
+  }, [user]);
 
   useEffect(() => {
     if (!product) return;
@@ -343,13 +334,18 @@ export const ProductDetails: React.FC = () => {
     }
   };
 
-  const handleToggleWishlist = async () => {
-    if (!product || !user || wishlistUpdating) return;
+  const handleToggleWishlist = async (e?: React.MouseEvent, id?: string) => {
+    if (e) e.preventDefault();
+    const targetId = id || product?.id;
+    
+    if (!user || !targetId) return;
+    
     setWishlistUpdating(true);
     try {
-      const result = await toggleWishlist(product.id);
-      setInWishlist(result.productIds.includes(product.id));
+      const result = await toggleWishlist(targetId);
+      setWishlistIds(result.productIds);
     } catch {
+      // Error handling
     } finally {
       setWishlistUpdating(false);
     }
@@ -835,32 +831,13 @@ export const ProductDetails: React.FC = () => {
                 relatedProducts.length > 0 && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     {relatedProducts.map(item => (
-                      <Link
+                      <ProductCard 
                         key={item.id}
-                        to={`/product/${item.id}`}
-                        className="group block"
-                      >
-                        <div className="bg-white dark:bg-slate-800 rounded-xl overflow-hidden border border-slate-100 dark:border-slate-700 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 h-full flex flex-col">
-                          <div className="aspect-square bg-slate-50 dark:bg-slate-700 relative overflow-hidden">
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                          </div>
-                          <div className="p-4 flex-1 flex flex-col">
-                            <h4 className="font-semibold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors text-sm">
-                              {item.name}
-                            </h4>
-                            <p className="text-xs text-slate-500 dark:text-slate-400 mb-2 capitalize">
-                              {item.shape} · {item.category}
-                            </p>
-                            <p className="mt-auto text-sm font-semibold text-brand-900 dark:text-brand-400">
-                              ₹{item.price}
-                            </p>
-                          </div>
-                        </div>
-                      </Link>
+                        product={item}
+                        wishlistIds={wishlistIds}
+                        onToggleWishlist={handleToggleWishlist}
+                        className="h-full"
+                      />
                     ))}
                   </div>
                 )
