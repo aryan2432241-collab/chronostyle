@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Address } from '../types';
 import { getUserAddresses, deleteUserAddress } from '../services/addressService';
-import { MapPin, Trash2, Plus, CheckCircle, Loader } from 'lucide-react';
+import { MapPin, Trash2, Plus, CheckCircle, Loader, X } from 'lucide-react';
 import { Button } from './Button';
 
 interface SavedAddressListProps {
@@ -23,7 +23,12 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
         // Auto-select default if none selected
         if (!selectedId) {
             const def = data.find(a => a.isDefault);
-            if (def) onSelect(def);
+            if (def) {
+                onSelect(def);
+            } else if (data.length > 0) {
+                // Fallback: Select the first address if no default exists
+                onSelect(data[0]);
+            }
         }
         setLoading(false);
     };
@@ -78,9 +83,22 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                             {selectedId === addr.id && <CheckCircle className="w-5 h-5 text-brand-600 dark:text-brand-400" />}
                         </div>
 
+                        {selectedId === addr.id && (
+                            <button 
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    onAddNew();
+                                }}
+                                className="absolute top-2 right-2 p-1.5 text-slate-400 hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-md transition-colors"
+                                title="Deselect Address"
+                            >
+                                <X className="w-4 h-4" />
+                            </button>
+                        )}
+
                         <button 
                             onClick={(e) => handleDelete(e, addr.id)}
-                            className="absolute top-2 right-2 p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-md opacity-0 group-hover:opacity-100 transition-opacity"
+                            className={`absolute top-2 ${selectedId === addr.id ? 'right-10' : 'right-2'} p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-md opacity-0 group-hover:opacity-100 transition-opacity`}
                         >
                             <Trash2 className="w-4 h-4" />
                         </button>

@@ -68,23 +68,30 @@ export const AdminNotifications: React.FC<AdminNotificationsProps> = ({ isOpen, 
   if (!isOpen) return null;
 
   return (
-    <div className="absolute top-16 right-4 w-80 md:w-96 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 overflow-hidden animate-in fade-in slide-in-from-top-5 duration-200">
-      <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50">
-        <h3 className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-          <Bell className="w-4 h-4 text-brand-500" /> Notifications
-          <span className="px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-xs">
-            {notifications.length}
-          </span>
-        </h3>
-        <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors">
-          <X className="w-4 h-4" />
-        </button>
-      </div>
+    <>
+      {/* Mobile Backdrop */}
+      <div 
+        className="md:hidden fixed inset-0 bg-black/20 backdrop-blur-sm z-40" 
+        onClick={onClose}
+      />
+      
+      <div className="fixed inset-x-4 top-20 bottom-20 md:absolute md:inset-auto md:top-16 md:right-4 md:bottom-auto md:w-96 bg-white dark:bg-slate-900 rounded-xl shadow-2xl border border-slate-200 dark:border-slate-800 z-50 overflow-hidden animate-in fade-in slide-in-from-top-5 duration-200 flex flex-col">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/50 shrink-0">
+          <h3 className="font-semibold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+            <Bell className="w-4 h-4 text-brand-500" /> Notifications
+            <span className="px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-xs">
+              {notifications.length}
+            </span>
+          </h3>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors p-1">
+            <X className="w-5 h-5 md:w-4 md:h-4" />
+          </button>
+        </div>
 
-      <div className="max-h-[400px] overflow-y-auto">
-        {loading ? (
-          <div className="p-8 text-center text-slate-400 text-sm">Loading...</div>
-        ) : notifications.length === 0 ? (
+        <div className="flex-1 overflow-y-auto md:max-h-[400px]">
+          {loading ? (
+            <div className="p-8 text-center text-slate-400 text-sm">Loading...</div>
+          ) : notifications.length === 0 ? (
           <div className="p-8 text-center text-slate-400 text-sm">No new notifications</div>
         ) : (
           <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -119,5 +126,6 @@ export const AdminNotifications: React.FC<AdminNotificationsProps> = ({ isOpen, 
         </button>
       </div>
     </div>
+    </>
   );
 };

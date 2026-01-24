@@ -45,21 +45,30 @@ export const NotificationBell: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xl z-50 overflow-hidden"
+            className="fixed inset-x-0 top-[60px] mx-4 md:absolute md:inset-auto md:right-0 md:top-full md:mt-2 md:w-80 md:mx-0 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg shadow-xl z-50 overflow-hidden max-h-[80vh] md:max-h-[500px] flex flex-col"
           >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 shrink-0">
               <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-200">Notifications</h3>
-              {unreadCount > 0 && (
+              <div className="flex items-center gap-3">
+                {unreadCount > 0 && (
+                  <button 
+                    onClick={() => markAllAsRead()}
+                    className="text-xs text-brand-600 hover:text-brand-700 font-medium"
+                  >
+                    Mark all read
+                  </button>
+                )}
+                {/* Mobile Close Button */}
                 <button 
-                  onClick={() => markAllAsRead()}
-                  className="text-xs text-brand-600 hover:text-brand-700 font-medium"
+                  onClick={() => setIsOpen(false)}
+                  className="md:hidden p-1 -mr-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
-                  Mark all read
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
                 </button>
-              )}
+              </div>
             </div>
 
-            <div className="max-h-[400px] overflow-y-auto">
+            <div className="overflow-y-auto flex-1">
               {notifications.length === 0 ? (
                 <div className="px-4 py-8 text-center text-slate-500 text-sm">
                   No notifications yet
