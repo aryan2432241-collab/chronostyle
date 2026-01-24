@@ -411,9 +411,15 @@ export const Shop: React.FC = () => {
                              <span className="text-brand-900 dark:text-brand-400 font-semibold text-sm md:text-base">₹{product.price || 0}</span>
                           </div>
                           <button
-                            className="mt-3 md:mt-4 w-full bg-slate-900 dark:bg-slate-700 text-white py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium hover:bg-brand-600 dark:hover:bg-brand-600 transition-colors flex items-center justify-center gap-1.5 md:gap-2"
+                            className={`mt-3 md:mt-4 w-full py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-colors flex items-center justify-center gap-1.5 md:gap-2 ${
+                              product.stock === 0 
+                                ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed' 
+                                : 'bg-slate-900 dark:bg-slate-700 text-white hover:bg-brand-600 dark:hover:bg-brand-600'
+                            }`}
+                            disabled={product.stock === 0}
                             onClick={(e) => {
                               e.preventDefault();
+                              if (product.stock === 0) return;
                               if (product.type === 'contact-lenses') {
                                 navigate(`/product/${product.id}`);
                               } else {
@@ -421,7 +427,9 @@ export const Shop: React.FC = () => {
                               }
                             }}
                           >
-                            {product.type === 'contact-lenses' ? (
+                            {product.stock === 0 ? (
+                                <span>Out of Stock</span>
+                            ) : product.type === 'contact-lenses' ? (
                                 <>
                                     <Eye className="w-3.5 h-3.5 md:w-4 md:h-4" />
                                     <span className="hidden sm:inline">Select Power</span>

@@ -12,7 +12,12 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { Footer } from './components/Footer';
 import { FullScreenLoader } from './components/Loader';
 import { ScrollToTop } from './components/ScrollToTop';
+import { NotificationProvider } from './context/NotificationContext';
 import { AnimatePresence } from 'framer-motion';
+
+import { NotificationToast } from './components/NotificationToast';
+import { usePushNotifications } from './hooks/usePushNotifications';
+import { useEffect } from 'react';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -65,10 +70,22 @@ const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default:
 
 // Layout component extracts logic requiring useAuth context
 const Layout: React.FC = () => {
-  const { isAdmin, isLoading: authLoading } = useAuth();
+  const { isAdmin, isLoading: authLoading, user } = useAuth();
   const { settings, loading: systemLoading } = useSystem();
+  const { requestPermission } = usePushNotifications();
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+
+  // Request notification permission on first load if user is logged in
+  useEffect(() => {
+    if (user) {
+      // Small delay to not annoy user immediately
+      const timer = setTimeout(() => {
+        requestPermission();
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [user]);
 
   // Show the beautiful loader while Firebase/Auth is initializing
   if (authLoading || systemLoading) {
@@ -106,6 +123,7 @@ const Layout: React.FC = () => {
   
   return (
     <div className="min-h-screen flex flex-col font-sans text-slate-900 bg-white dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+      <NotificationToast />
       {adminMaintenanceBanner}
       {!isAdminRoute && <Navbar />}
       <CartDrawer />
@@ -265,7 +283,9 @@ export default function App() {
         <CartProvider>
           <ThemeProvider>
             <SystemProvider>
-              <Layout />
+              <NotificationProvider>
+                <Layout />
+              </NotificationProvider>
             </SystemProvider>
           </ThemeProvider>
         </CartProvider>

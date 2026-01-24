@@ -269,6 +269,23 @@ export const reduceProductStock = async (items: Order['items']) => {
       await batch.commit();
       productCache = null; 
       console.log("📉 [Stock] Reduced stock for ordered items");
+
+      // Check for Out of Stock and Notify Admin
+      try {
+        const { sendAdminStockNotification } = await import('./notificationService.js');
+        for (const item of items) {
+          if (!item.id) continue;
+          const productDoc = await getProductsCol().doc(item.id).get();
+          const productData = productDoc.data();
+          
+          if (productData && productData.stock <= 0) {
+              console.log(`⚠️ Product ${item.id} is out of stock. Notifying admins...`);
+              await sendAdminStockNotification(productData.name || 'Unknown Product', item.id);
+          }
+        }
+      } catch (notifError) {
+        console.error("Failed to send stock notifications:", notifError);
+      }
     }
   } catch (error) {
     console.error("❌ [Stock] Failed to reduce stock:", error);

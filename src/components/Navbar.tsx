@@ -1,17 +1,16 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Menu, X, User, ScanFace, MessageSquare, Search } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, ScanFace, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useSystem } from '../context/SystemContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Logo } from './Logo';
 import { ThemeToggle } from './ThemeToggle';
+import { NotificationBell } from './NotificationBell';
 
 export const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
   const { state, dispatch } = useCart();
   const { settings } = useSystem();
@@ -32,15 +31,6 @@ export const Navbar: React.FC = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/shop?search=${encodeURIComponent(searchQuery)}`);
-      setIsSearchOpen(false);
-      setSearchQuery('');
-    }
-  };
 
   return (
     <>
@@ -81,28 +71,7 @@ export const Navbar: React.FC = () => {
           {/* Icons & Actions */}
           <div className="flex items-center space-x-2 sm:space-x-4">
             
-            {/* Desktop Search Bar */}
-            <div className="hidden lg:block relative group">
-                <form onSubmit={handleSearch}>
-                    <input 
-                        type="text" 
-                        placeholder="Search..." 
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-40 focus:w-60 transition-all duration-300 pl-9 pr-4 py-1.5 text-sm bg-slate-100 dark:bg-slate-800 border-none rounded-full focus:ring-2 focus:ring-brand-500/50 dark:text-white"
-                    />
-                    <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                </form>
-            </div>
-
-            {/* Mobile Search Toggle */}
-            <button 
-                onClick={() => setIsSearchOpen(!isSearchOpen)}
-                className="lg:hidden text-slate-500 hover:text-brand-600 dark:text-slate-400"
-            >
-                <Search className="w-5 h-5" />
-            </button>
-
+            <NotificationBell />
             <ThemeToggle />
 
             <Link to="/profile" className="text-slate-500 hover:text-brand-600 transition-colors p-2 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 rounded-full">
@@ -138,32 +107,6 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Mobile Search Bar (Expandable) */}
-      <AnimatePresence>
-        {isSearchOpen && (
-            <motion.div 
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="lg:hidden bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 overflow-hidden"
-            >
-                <form onSubmit={handleSearch} className="p-4">
-                    <div className="relative">
-                        <input 
-                            type="text" 
-                            placeholder="Search products..." 
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            autoFocus
-                            className="w-full pl-10 pr-4 py-3 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
-                        />
-                        <Search className="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-                    </div>
-                </form>
-            </motion.div>
-        )}
-      </AnimatePresence>
 
       <AnimatePresence>
         {isMobileMenuOpen && (

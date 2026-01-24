@@ -110,6 +110,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [state, user]);
 
   const addToCart = (product: Product, lens: LensOption, prescriptionFile?: File | null, manualPrescription?: ManualPrescription | null) => {
+    if (product.stock <= 0) {
+      console.warn("Cannot add out of stock product to cart");
+      return;
+    }
     dispatch({ 
       type: 'ADD_ITEM', 
       payload: { 

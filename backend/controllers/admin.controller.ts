@@ -23,6 +23,7 @@ import {
     getAnalyticsData
 } from '../services/db.js';
 import { sendDeliveryEmail } from '../services/emailService.js';
+import { sendOrderStatusNotification } from '../services/notificationService.js';
 import type { AuthRequest } from '../middleware/authMiddleware.js';
 
 export const getDashboardStatistics = async (req: Request, res: Response) => {
@@ -92,9 +93,17 @@ export const manageOrderStatus = async (req: Request, res: Response) => {
         await updateOrderInDB(orderId, { status });
         await logAdminAction(adminId, 'UPDATE_ORDER_STATUS', `Order: ${orderId} -> ${status}`);
         
-        if (status === 'delivered') {
-            const updatedOrder = await getOrderById(orderId);
-            if (updatedOrder) {
+        // Fetch order to get user ID for notification
+        const updatedOrder = await getOrderById(orderId);
+        
+        if (updatedOrder) {
+            // Send Notification
+            if (updatedOrder.userId) {
+                 await sendOrderStatusNotification(updatedOrder.userId, orderId, status);
+            }
+
+            // Send Email if delivered
+            if (status === 'delivered') {
                 await sendDeliveryEmail(updatedOrder);
             }
         }

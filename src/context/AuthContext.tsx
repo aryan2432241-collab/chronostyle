@@ -79,6 +79,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                   timeout
                 ]);
 
+                // Check if user has changed while fetching
+                if (auth?.currentUser?.uid !== fbUser.uid) {
+                  return;
+                }
+
                 if (snap.exists()) {
                   const data = snap.data() as any;
                   let role = data.role || (fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user');
@@ -111,7 +116,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 }
               } catch (err: any) {
                 console.warn("[Auth] Firestore profile fetch failed/timed out, using basic auth data.", err.message);
-                setUser(mapUser(fbUser));
+                if (auth?.currentUser?.uid === fbUser.uid) {
+                  setUser(mapUser(fbUser));
+                }
               } finally {
                 setIsLoading(false);
               }

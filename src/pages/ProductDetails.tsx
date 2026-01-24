@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { LENS_OPTIONS } from '../constants';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -15,6 +15,7 @@ import { fetchProductsWithCache } from '../services/productService';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const [product, setProduct] = useState<Product | null>(null);
   const { addToCart } = useCart();
   const { user } = useAuth();
@@ -393,6 +394,18 @@ export const ProductDetails: React.FC = () => {
     }
   };
 
+  const handleBuyNow = () => {
+    if (product) {
+      addToCart(
+        product, 
+        selectedLens, 
+        prescriptionMethod === 'upload' ? prescriptionFile : null,
+        prescriptionMethod === 'manual' ? manualPrescription : null
+      );
+      navigate('/checkout');
+    }
+  };
+
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32 md:pb-12">
       {productStructuredData && (
@@ -526,8 +539,11 @@ export const ProductDetails: React.FC = () => {
                   )}
                 </div>
                 <div className="flex items-center gap-3">
-                  <Button size="md" className="px-8" onClick={handleAddToCart} disabled={product!.stock === 0}>
-                    {product!.stock === 0 ? 'Out of Stock' : 'Add to Bag'}
+                  <Button size="md" className="px-8" onClick={handleBuyNow} disabled={product!.stock === 0}>
+                    {product!.stock === 0 ? 'Out of Stock' : 'Buy Now'}
+                  </Button>
+                  <Button size="md" variant="outline" className="px-8" onClick={handleAddToCart} disabled={product!.stock === 0}>
+                    Add to Bag
                   </Button>
                   <button
                     type="button"
