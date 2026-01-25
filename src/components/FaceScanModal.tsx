@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Camera, ScanFace, CheckCircle, Upload, AlertCircle } from 'lucide-react';
+import { X, Camera, ScanFace, CheckCircle, Upload, AlertCircle, Activity, Ruler, Grid, ShieldCheck } from 'lucide-react';
 import { Button } from './Button';
 
 interface FaceScanModalProps {
@@ -8,12 +8,83 @@ interface FaceScanModalProps {
   onClose: () => void;
 }
 
+interface ScanResult {
+  shape: string;
+  measurements: {
+    faceLengthWidth: string;
+    jawCheek: string;
+    foreheadJaw: string;
+  };
+  features: string[];
+  symmetry: 'Low' | 'Moderate' | 'High';
+  summary: string;
+  confidence: number;
+  recommendedFrames: string[];
+}
+
+const MOCK_RESULTS: Record<string, ScanResult> = {
+  Oval: {
+    shape: 'Oval',
+    measurements: {
+      faceLengthWidth: '1.48 (Balanced)',
+      jawCheek: '0.82 (Soft Taper)',
+      foreheadJaw: '1.15 (Proportional)',
+    },
+    features: ['Balanced proportions', 'Softly curved jawline', 'Cheekbones widest part'],
+    symmetry: 'High',
+    summary: 'Your face length is greater than the width, with a forehead slightly wider than the jaw. The jawline is rounded rather than sharp.',
+    confidence: 94,
+    recommendedFrames: ['Square', 'Rectangle', 'Aviator']
+  },
+  Round: {
+    shape: 'Round',
+    measurements: {
+      faceLengthWidth: '1.05 (Near Equal)',
+      jawCheek: '0.95 (Full)',
+      foreheadJaw: '1.02 (Symmetric)',
+    },
+    features: ['Soft angles', 'Full cheeks', 'Curved chin'],
+    symmetry: 'High',
+    summary: 'Face width and length are roughly equal. Features are soft and rounded with no sharp angles at the jaw.',
+    confidence: 92,
+    recommendedFrames: ['Square', 'Rectangle', 'Geometric']
+  },
+  Square: {
+    shape: 'Square',
+    measurements: {
+      faceLengthWidth: '1.08 (Compact)',
+      jawCheek: '0.98 (Strong)',
+      foreheadJaw: '1.00 (Equal)',
+    },
+    features: ['Strong jawline', 'Broad forehead', 'Angular features'],
+    symmetry: 'Moderate',
+    summary: 'Forehead, cheekbones, and jawline are all approximately the same width. The jawline is sharp and defined.',
+    confidence: 95,
+    recommendedFrames: ['Round', 'Oval', 'Cat-Eye']
+  },
+  Heart: {
+    shape: 'Heart',
+    measurements: {
+      faceLengthWidth: '1.35 (Tapered)',
+      jawCheek: '0.70 (Narrow)',
+      foreheadJaw: '1.40 (Wide Top)',
+    },
+    features: ['Wide forehead', 'High cheekbones', 'Pointed chin'],
+    symmetry: 'Moderate',
+    summary: 'Your forehead is the widest part of your face, tapering down to a narrower, sometimes pointed chin.',
+    confidence: 91,
+    recommendedFrames: ['Aviator', 'Round', 'Wayfarer']
+  }
+};
+
 export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose }) => {
   const [step, setStep] = useState<'camera' | 'scanning' | 'result'>('camera');
   const [progress, setProgress] = useState(0);
+  const [scanStatus, setScanStatus] = useState("Initializing...");
   const [stream, setStream] = useState<MediaStream | null>(null);
   const [imageSrc, setImageSrc] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [result, setResult] = useState<ScanResult | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -23,6 +94,7 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
       setProgress(0);
       setImageSrc(null);
       setError(null);
+      setResult(null);
       startCamera();
     } else {
       stopCamera();
@@ -87,19 +159,41 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
     }
 
     setStep('scanning');
-    let p = 0;
-    const interval = setInterval(() => {
-      p += 2;
-      setProgress(p);
-      if (p >= 100) {
-        clearInterval(interval);
-        setTimeout(() => setStep('result'), 500);
-      }
-    }, 50);
-  };
+    
+    // Simulate complex analysis steps
+    const steps = [
+      { p: 10, text: "Detecting facial landmarks..." },
+      { p: 30, text: "Mapping eyes, nose, and lips..." },
+      { p: 50, text: "Measuring facial ratios (Length/Width)..." },
+      { p: 70, text: "Analyzing jawline geometry..." },
+      { p: 90, text: "Classifying face structure..." },
+      { p: 100, text: "Finalizing report..." }
+    ];
 
-  const recommendedShape = "Round"; // Mock result
-  const matchPercentage = 94;
+    let currentStepIndex = 0;
+    
+    // Pick a random result for simulation
+    const shapes = Object.keys(MOCK_RESULTS);
+    const randomShape = shapes[Math.floor(Math.random() * shapes.length)];
+    setResult(MOCK_RESULTS[randomShape]);
+
+    const interval = setInterval(() => {
+      setProgress(prev => {
+        const next = prev + 2;
+        
+        // Update status text based on progress
+        const step = steps.find(s => next >= s.p && next < s.p + 20);
+        if (step) setScanStatus(step.text);
+        
+        if (next >= 100) {
+          clearInterval(interval);
+          setTimeout(() => setStep('result'), 800);
+          return 100;
+        }
+        return next;
+      });
+    }, 60);
+  };
 
   return (
     <AnimatePresence>
@@ -109,59 +203,70 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+            className="fixed inset-0 bg-black/90 backdrop-blur-md z-50 flex items-center justify-center p-4"
             onClick={onClose}
           >
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-white dark:bg-slate-900 w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700"
+              initial={{ scale: 0.95, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.95, opacity: 0, y: 20 }}
+              className="bg-white dark:bg-slate-900 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col"
               onClick={e => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800">
-                <div className="flex items-center gap-2">
-                  <ScanFace className="w-5 h-5 text-brand-600" />
-                  <h3 className="font-bold text-slate-900 dark:text-white">AI Face Analysis</h3>
+              <div className="flex items-center justify-between p-4 border-b border-slate-100 dark:border-slate-800 sticky top-0 bg-white/95 dark:bg-slate-900/95 backdrop-blur z-10">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-brand-50 dark:bg-brand-900/20 rounded-lg">
+                    <ScanFace className="w-5 h-5 text-brand-600" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 dark:text-white">AI Vision Analysis</h3>
+                    <p className="text-xs text-slate-500">v2.4.0 • Biometric Estimation</p>
+                  </div>
                 </div>
-                <button onClick={onClose} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Content */}
-              <div className="p-6">
+              <div className="p-6 flex-1">
                 {step === 'camera' && (
-                  <div className="flex flex-col items-center text-center">
-                    <div className="w-64 h-64 bg-slate-100 dark:bg-slate-800 rounded-full mb-6 flex items-center justify-center relative overflow-hidden border-4 border-dashed border-slate-300 dark:border-slate-700">
+                  <div className="flex flex-col items-center text-center max-w-md mx-auto">
+                    <div className="w-full aspect-square max-w-sm bg-slate-100 dark:bg-slate-800 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden border-2 border-dashed border-slate-300 dark:border-slate-700 group">
                       {imageSrc ? (
                         <img src={imageSrc} alt="Captured" className="w-full h-full object-cover" />
                       ) : stream ? (
                         <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover transform scale-x-[-1]" />
                       ) : (
-                        <>
-                           <Camera className="w-16 h-16 text-slate-400" />
-                           <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-transparent pointer-events-none" />
-                        </>
+                        <div className="flex flex-col items-center p-8">
+                           <Camera className="w-16 h-16 text-slate-300 mb-4" />
+                           <p className="text-sm text-slate-400">Waiting for camera...</p>
+                        </div>
                       )}
+                      
+                      {/* Overlay Guidelines */}
+                      <div className="absolute inset-0 border-[20px] border-black/30 pointer-events-none rounded-[3rem]"></div>
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-50">
+                        <ScanFace className="w-32 h-32 text-white/50" />
+                      </div>
                     </div>
 
                     {error && (
-                      <div className="flex items-center gap-2 text-red-500 text-sm mb-4 bg-red-50 dark:bg-red-900/20 px-4 py-2 rounded-lg">
+                      <div className="flex items-center gap-2 text-red-500 text-sm mb-4 bg-red-50 dark:bg-red-900/20 px-4 py-2 rounded-lg w-full justify-center">
                         <AlertCircle className="w-4 h-4" />
                         {error}
                       </div>
                     )}
 
-                    <h4 className="text-xl font-bold mb-2 dark:text-white">Ready to Scan?</h4>
-                    <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm max-w-xs">
-                      Position your face in the center or upload a clear photo. Our AI will analyze your facial features.
+                    <h4 className="text-xl font-bold mb-2 dark:text-white">Face Analysis Input</h4>
+                    <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm">
+                      Ensure neutral expression, good lighting, and no obstructions.
                     </p>
                     
                     <div className="flex flex-col gap-3 w-full">
-                       <Button onClick={startScan} className="w-full">
-                         {imageSrc ? 'Analyze Photo' : 'Capture & Analyze'}
+                       <Button onClick={startScan} size="lg" className="w-full shadow-lg shadow-brand-500/20">
+                         {imageSrc ? 'Start Analysis' : 'Capture & Analyze'}
                        </Button>
                        
                        <div className="relative">
@@ -172,9 +277,9 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                             onChange={handleFileUpload}
                             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                           />
-                          <Button variant="outline" className="w-full">
+                          <Button variant="outline" className="w-full border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">
                              <Upload className="w-4 h-4 mr-2" />
-                             Upload Photo
+                             Upload Image
                           </Button>
                        </div>
                     </div>
@@ -182,72 +287,147 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                 )}
 
                 {step === 'scanning' && (
-                  <div className="flex flex-col items-center text-center py-8">
-                    <div className="relative w-48 h-48 mb-8">
+                  <div className="flex flex-col items-center justify-center py-12">
+                    <div className="relative w-64 h-64 mb-8">
                       {/* Image Background */}
-                      <div className="absolute inset-2 rounded-full overflow-hidden opacity-50">
+                      <div className="absolute inset-4 rounded-full overflow-hidden opacity-30 blur-sm">
                          {imageSrc && <img src={imageSrc} alt="Scanning" className="w-full h-full object-cover" />}
                       </div>
 
-                      {/* Scanning Ring */}
-                      <svg className="w-full h-full transform -rotate-90">
+                      {/* Scanning Grid Animation */}
+                      <div className="absolute inset-0 grid grid-cols-4 grid-rows-4 gap-1 opacity-20 animate-pulse">
+                         {[...Array(16)].map((_, i) => (
+                           <div key={i} className="bg-brand-500/30 border border-brand-500/50"></div>
+                         ))}
+                      </div>
+
+                      {/* Scanning Laser */}
+                      <motion.div 
+                        className="absolute top-0 left-0 right-0 h-1 bg-brand-500 shadow-[0_0_15px_rgba(37,99,235,0.8)] z-10"
+                        animate={{ top: ['0%', '100%', '0%'] }}
+                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
+                      />
+
+                      {/* Circular Progress */}
+                      <svg className="absolute inset-0 w-full h-full transform -rotate-90">
                         <circle
-                          cx="96"
-                          cy="96"
-                          r="88"
-                          className="stroke-slate-200 dark:stroke-slate-700"
-                          strokeWidth="8"
+                          cx="128"
+                          cy="128"
+                          r="120"
+                          className="stroke-slate-200 dark:stroke-slate-800"
+                          strokeWidth="4"
                           fill="none"
                         />
                         <circle
-                          cx="96"
-                          cy="96"
-                          r="88"
+                          cx="128"
+                          cy="128"
+                          r="120"
                           className="stroke-brand-600"
-                          strokeWidth="8"
+                          strokeWidth="4"
                           fill="none"
-                          strokeDasharray={553}
-                          strokeDashoffset={553 - (553 * progress) / 100}
+                          strokeDasharray={753}
+                          strokeDashoffset={753 - (753 * progress) / 100}
                           strokeLinecap="round"
                         />
                       </svg>
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <span className="text-3xl font-bold text-brand-600">{progress}%</span>
+                      
+                      <div className="absolute inset-0 flex items-center justify-center flex-col">
+                        <span className="text-4xl font-bold text-brand-600">{progress}%</span>
                       </div>
                     </div>
-                    <h4 className="text-lg font-medium animate-pulse dark:text-white">Analyzing facial structure...</h4>
+                    
+                    <div className="text-center space-y-2">
+                       <h4 className="text-xl font-bold dark:text-white animate-pulse">Processing Image</h4>
+                       <p className="text-slate-500 font-mono text-sm">{scanStatus}</p>
+                    </div>
                   </div>
                 )}
 
-                {step === 'result' && (
-                  <div className="text-center">
-                    <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
-                    </div>
-                    <h4 className="text-xl font-bold mb-1 dark:text-white">Analysis Complete!</h4>
-                    <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
-                      Based on your measurements, you have an <strong>Oval Face Shape</strong>.
-                    </p>
-                    
-                    <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 text-left">
-                      <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">Recommended For You</p>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-medium dark:text-white">{recommendedShape} Frames</span>
-                        <span className="text-green-600 text-sm font-bold">{matchPercentage}% Match</span>
+                {step === 'result' && result && (
+                  <div className="animate-in fade-in zoom-in duration-500">
+                    <div className="flex items-center gap-4 mb-8 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
+                      <div className="w-20 h-20 rounded-lg overflow-hidden border-2 border-white dark:border-slate-700 shadow-md">
+                        {imageSrc && <img src={imageSrc} alt="Analyzed" className="w-full h-full object-cover" />}
                       </div>
-                      <div className="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                        <div className="bg-green-500 h-full" style={{ width: `${matchPercentage}%` }}></div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-1">
+                          <h4 className="text-2xl font-bold text-slate-900 dark:text-white">{result.shape} Face</h4>
+                          <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-bold border border-green-200">
+                            {result.confidence}% Confidence
+                          </span>
+                        </div>
+                        <p className="text-slate-500 dark:text-slate-400 text-sm">Analysis ID: #{Math.floor(Math.random() * 1000000)}</p>
                       </div>
                     </div>
 
-                    <div className="flex gap-3">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                      {/* Measurements */}
+                      <div className="space-y-4">
+                        <h5 className="font-semibold flex items-center gap-2 text-slate-900 dark:text-white">
+                          <Ruler className="w-4 h-4 text-brand-600" />
+                          Key Measurements
+                        </h5>
+                        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4 space-y-3 text-sm">
+                          <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
+                            <span className="text-slate-500">Length/Width Ratio</span>
+                            <span className="font-mono font-medium dark:text-slate-200">{result.measurements.faceLengthWidth}</span>
+                          </div>
+                          <div className="flex justify-between border-b border-slate-200 dark:border-slate-700 pb-2">
+                            <span className="text-slate-500">Jaw/Cheek Width</span>
+                            <span className="font-mono font-medium dark:text-slate-200">{result.measurements.jawCheek}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-500">Forehead/Jaw Width</span>
+                            <span className="font-mono font-medium dark:text-slate-200">{result.measurements.foreheadJaw}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Features */}
+                      <div className="space-y-4">
+                        <h5 className="font-semibold flex items-center gap-2 text-slate-900 dark:text-white">
+                          <Activity className="w-4 h-4 text-brand-600" />
+                          Dominant Features
+                        </h5>
+                        <div className="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-4">
+                          <ul className="space-y-2">
+                            {result.features.map((feature, i) => (
+                              <li key={i} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+                                <CheckCircle className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+                                {feature}
+                              </li>
+                            ))}
+                            <li className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
+                               <Grid className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+                               Symmetry: <span className="font-semibold">{result.symmetry}</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 p-4 rounded-xl mb-8">
+                       <h5 className="font-semibold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
+                         <ShieldCheck className="w-4 h-4" />
+                         Structure Summary
+                       </h5>
+                       <p className="text-sm text-blue-700 dark:text-blue-400 leading-relaxed">
+                         {result.summary}
+                       </p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
                       <Button variant="outline" className="flex-1" onClick={onClose}>
-                        Close
+                        Close Analysis
                       </Button>
-                      <Button className="flex-1" onClick={() => window.location.href = '/shop?shape=round'}>
-                        Shop {recommendedShape}
+                      <Button className="flex-1" onClick={() => window.location.href = `/shop?shape=${result.recommendedFrames[0].toLowerCase()}`}>
+                        Shop {result.recommendedFrames[0]} Frames
                       </Button>
                     </div>
+                    
+                    <p className="text-[10px] text-slate-400 text-center mt-6">
+                      *Results are computer-vision estimations. Not for medical use.
+                    </p>
                   </div>
                 )}
               </div>
