@@ -290,21 +290,23 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                   <div className="flex flex-col items-center justify-center py-12">
                     <div className="relative w-64 h-64 mb-8">
                       {/* Image Background */}
-                      <div className="absolute inset-4 rounded-full overflow-hidden opacity-30 blur-sm">
+                      <div className="absolute inset-4 rounded-full overflow-hidden border-2 border-slate-200 dark:border-slate-700 z-0">
                          {imageSrc && <img src={imageSrc} alt="Scanning" className="w-full h-full object-cover" />}
                       </div>
 
                       {/* Scanning Grid Animation */}
-                      <div className="absolute inset-0 grid grid-cols-4 grid-rows-4 gap-1 opacity-20 animate-pulse">
-                         {[...Array(16)].map((_, i) => (
-                           <div key={i} className="bg-brand-500/30 border border-brand-500/50"></div>
-                         ))}
+                      <div className="absolute inset-4 rounded-full overflow-hidden z-10 opacity-50">
+                        <div className="w-full h-full grid grid-cols-4 grid-rows-4 gap-1 animate-pulse">
+                           {[...Array(16)].map((_, i) => (
+                             <div key={i} className="bg-brand-500/10 border border-brand-500/20"></div>
+                           ))}
+                        </div>
                       </div>
 
                       {/* Scanning Laser */}
                       <motion.div 
-                        className="absolute top-0 left-0 right-0 h-1 bg-brand-500 shadow-[0_0_15px_rgba(37,99,235,0.8)] z-10"
-                        animate={{ top: ['0%', '100%', '0%'] }}
+                        className="absolute left-4 right-4 h-0.5 bg-brand-400 shadow-[0_0_15px_rgba(59,130,246,0.8)] z-20"
+                        animate={{ top: ['10%', '90%', '10%'] }}
                         transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
                       />
 
