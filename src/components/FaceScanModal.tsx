@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Camera, ScanFace, CheckCircle, Loader } from 'lucide-react';
+import { X, Camera, ScanFace, CheckCircle, Upload, AlertCircle } from 'lucide-react';
 import { Button } from './Button';
 
 interface FaceScanModalProps {
@@ -11,15 +11,81 @@ interface FaceScanModalProps {
 export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose }) => {
   const [step, setStep] = useState<'camera' | 'scanning' | 'result'>('camera');
   const [progress, setProgress] = useState(0);
+  const [stream, setStream] = useState<MediaStream | null>(null);
+  const [imageSrc, setImageSrc] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (isOpen) {
       setStep('camera');
       setProgress(0);
+      setImageSrc(null);
+      setError(null);
+      startCamera();
+    } else {
+      stopCamera();
     }
+    return () => stopCamera();
   }, [isOpen]);
 
+  const startCamera = async () => {
+    try {
+      const mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      setStream(mediaStream);
+      if (videoRef.current) {
+        videoRef.current.srcObject = mediaStream;
+      }
+      setError(null);
+    } catch (err) {
+      console.error("Camera access denied:", err);
+      setError("Camera access denied. Please upload a photo instead.");
+    }
+  };
+
+  const stopCamera = () => {
+    if (stream) {
+      stream.getTracks().forEach(track => track.stop());
+      setStream(null);
+    }
+  };
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImageSrc(reader.result as string);
+        stopCamera();
+        setError(null);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const captureImage = () => {
+    if (videoRef.current && stream) {
+      const canvas = document.createElement('canvas');
+      canvas.width = videoRef.current.videoWidth;
+      canvas.height = videoRef.current.videoHeight;
+      const ctx = canvas.getContext('2d');
+      if (ctx) {
+        ctx.drawImage(videoRef.current, 0, 0);
+        setImageSrc(canvas.toDataURL('image/png'));
+        stopCamera();
+      }
+    }
+  };
+
   const startScan = () => {
+    if (!imageSrc && stream) {
+       captureImage();
+    } else if (!imageSrc) {
+       setError("Please enable camera or upload a photo.");
+       return;
+    }
+
     setStep('scanning');
     let p = 0;
     const interval = setInterval(() => {
@@ -69,22 +135,60 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                 {step === 'camera' && (
                   <div className="flex flex-col items-center text-center">
                     <div className="w-64 h-64 bg-slate-100 dark:bg-slate-800 rounded-full mb-6 flex items-center justify-center relative overflow-hidden border-4 border-dashed border-slate-300 dark:border-slate-700">
-                      <Camera className="w-16 h-16 text-slate-400" />
-                      <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-transparent pointer-events-none" />
+                      {imageSrc ? (
+                        <img src={imageSrc} alt="Captured" className="w-full h-full object-cover" />
+                      ) : stream ? (
+                        <video ref={videoRef} autoPlay playsInline muted className="w-full h-full object-cover transform scale-x-[-1]" />
+                      ) : (
+                        <>
+                           <Camera className="w-16 h-16 text-slate-400" />
+                           <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/10 to-transparent pointer-events-none" />
+                        </>
+                      )}
                     </div>
+
+                    {error && (
+                      <div className="flex items-center gap-2 text-red-500 text-sm mb-4 bg-red-50 dark:bg-red-900/20 px-4 py-2 rounded-lg">
+                        <AlertCircle className="w-4 h-4" />
+                        {error}
+                      </div>
+                    )}
+
                     <h4 className="text-xl font-bold mb-2 dark:text-white">Ready to Scan?</h4>
-                    <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm">
-                      Position your face in the center. Our AI will analyze your facial features to find the perfect frame shape.
+                    <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm max-w-xs">
+                      Position your face in the center or upload a clear photo. Our AI will analyze your facial features.
                     </p>
-                    <Button onClick={startScan} className="w-full">
-                      Start Analysis
-                    </Button>
+                    
+                    <div className="flex flex-col gap-3 w-full">
+                       <Button onClick={startScan} className="w-full">
+                         {imageSrc ? 'Analyze Photo' : 'Capture & Analyze'}
+                       </Button>
+                       
+                       <div className="relative">
+                          <input
+                            type="file"
+                            accept="image/*"
+                            ref={fileInputRef}
+                            onChange={handleFileUpload}
+                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                          />
+                          <Button variant="outline" className="w-full">
+                             <Upload className="w-4 h-4 mr-2" />
+                             Upload Photo
+                          </Button>
+                       </div>
+                    </div>
                   </div>
                 )}
 
                 {step === 'scanning' && (
                   <div className="flex flex-col items-center text-center py-8">
                     <div className="relative w-48 h-48 mb-8">
+                      {/* Image Background */}
+                      <div className="absolute inset-2 rounded-full overflow-hidden opacity-50">
+                         {imageSrc && <img src={imageSrc} alt="Scanning" className="w-full h-full object-cover" />}
+                      </div>
+
                       {/* Scanning Ring */}
                       <svg className="w-full h-full transform -rotate-90">
                         <circle

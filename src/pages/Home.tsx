@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
 import { Skeleton } from '../components/Skeleton';
@@ -19,6 +19,7 @@ import { FaceScanModal } from '../components/FaceScanModal';
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [trendingProducts, setTrendingProducts] = useState<Product[]>([]);
   const [loadingTrending, setLoadingTrending] = useState(true);
@@ -88,6 +89,14 @@ export const Home: React.FC = () => {
       setLoadingRecent(false);
     }
   }, []);
+
+  const handleStartFaceScan = () => {
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    setShowFaceScan(true);
+  };
 
   const handleRefreshTrending = async () => {
     setRefreshingTrending(true);
@@ -300,13 +309,15 @@ export const Home: React.FC = () => {
                  Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                 <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 border-none" onClick={() => setShowFaceScan(true)}>
+                 <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 border-none" onClick={handleStartFaceScan}>
                    <ScanFace className="w-5 h-5 mr-2" />
                    Start Face Scan
                  </Button>
-                 <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-white/10 hover:border-white">
-                   Learn More
-                 </Button>
+                 <Link to="/about">
+                    <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-white/10 hover:border-white">
+                      Learn More
+                    </Button>
+                 </Link>
               </div>
               <p className="mt-6 text-sm text-slate-400">
                  *Privacy focused. Your photos are processed locally and never stored.
