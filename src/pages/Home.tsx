@@ -309,7 +309,7 @@ export const Home: React.FC = () => {
                  Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                 <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 border-none" onClick={handleStartFaceScan}>
+                 <Button size="lg" className="bg-brand-600 text-white hover:bg-brand-700 border-none shadow-lg shadow-brand-600/20" onClick={handleStartFaceScan}>
                    <ScanFace className="w-5 h-5 mr-2" />
                    Start Face Scan
                  </Button>
