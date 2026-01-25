@@ -67,6 +67,7 @@ const PrivacyPolicy = React.lazy(() => import('./pages/PrivacyPolicy').then(m =>
 const TermsConditions = React.lazy(() => import('./pages/TermsConditions').then(m => ({ default: m.TermsConditions })));
 const ShippingPolicy = React.lazy(() => import('./pages/ShippingPolicy').then(m => ({ default: m.ShippingPolicy })));
 const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
+const About = React.lazy(() => import('./pages/About').then(m => ({ default: m.About })));
 
 // Layout component extracts logic requiring useAuth context
 const Layout: React.FC = () => {
@@ -200,6 +201,14 @@ const Layout: React.FC = () => {
                 element={
                   <ErrorBoundary>
                     <Contact />
+                  </ErrorBoundary>
+                }
+              />
+              <Route
+                path="/about"
+                element={
+                  <ErrorBoundary>
+                    <About />
                   </ErrorBoundary>
                 }
               />

@@ -136,10 +136,23 @@ export const Contact: React.FC = () => {
                   </div>
                   <div>
                     <p className="font-medium text-slate-900 dark:text-white">Headquarters</p>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                    <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-4">
                       Eye Care Optical, Near Gahoi Vatika, Peetambra Road,<br/>
                        Datia-475661, Madhya Pradesh
                     </p>
+                    <div className="w-full h-48 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
+                      <iframe 
+                        width="100%" 
+                        height="100%" 
+                        frameBorder="0" 
+                        scrolling="no" 
+                        marginHeight={0} 
+                        marginWidth={0} 
+                        src="https://maps.google.com/maps?q=Eye%20Care%20Optical%2C%20Near%20Gahoi%20Vatika%2C%20Peetambra%20Road%2C%20Datia-475661%2C%20Madhya%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        title="Eye Care Optical Location"
+                        className="w-full h-full"
+                      ></iframe>
+                    </div>
                   </div>
                 </div>
               </div>

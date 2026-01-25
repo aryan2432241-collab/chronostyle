@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace } from 'lucide-react';
+import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
@@ -183,8 +183,7 @@ export const Home: React.FC = () => {
               transition={{ delay: 0.3, duration: 0.6 }}
               className="text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-[1.1] font-heading"
             >
-              Vision,<br />
-              <span className="text-brand-600 dark:text-brand-400">Refined.</span>
+              Style Your Vision with <span className="text-brand-600 dark:text-brand-400">OptiStyle</span>
             </motion.h1>
             
             <motion.p 
@@ -193,7 +192,7 @@ export const Home: React.FC = () => {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="text-lg text-slate-600 dark:text-slate-300 mb-10 leading-relaxed max-w-lg font-light"
             >
-              Experience the perfect blend of style and clarity. Precision-crafted lenses, premium Italian acetate frames, and honest Indian prices.
+              Affordable. Premium. Fast. The smartest way to buy eyewear in India. Experience premium Italian acetate frames and precision lenses without the premium price tag.
             </motion.p>
             
 
@@ -201,15 +200,21 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="mt-10"
+              className="mt-10 flex flex-col sm:flex-row gap-4"
             >
               <Link 
-                to="/eye-test"
+                to="/shop"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-1 active:scale-95 group"
               >
-                <ScanFace className="w-6 h-6 mr-3" />
-                Free Eye Test
+                Shop Now
                 <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link 
+                to="/shop?filter=try-on"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 dark:text-white transition-all duration-300 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:border-brand-600 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 active:scale-95"
+              >
+                <ScanFace className="w-5 h-5 mr-2" />
+                Try Frames
               </Link>
             </motion.div>
             
@@ -279,19 +284,20 @@ export const Home: React.FC = () => {
             initial="hidden"
             whileInView="show"
             viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12"
           >
             {[
-              { icon: ShieldCheck, title: "1 Year Warranty", desc: "Comprehensive coverage on frames and lens coating quality." },
-              { icon: Zap, title: "Express Delivery", desc: "Priority shipping partners ensure your glasses arrive in 3-5 days." },
-              { icon: Truck, title: "14-Day Returns", desc: "No questions asked. If it doesn't fit perfectly, send it back." }
+              { icon: Tag, title: "Affordable", desc: "Direct-to-consumer model. No middleman markups." },
+              { icon: Award, title: "Premium Quality", desc: "Italian acetate & certified lenses for superior clarity." },
+              { icon: Zap, title: "Fast Delivery", desc: "Priority shipping. Get your glasses in 3-5 days." },
+              { icon: ShieldCheck, title: "Trusted Brand", desc: "10,000+ happy customers across India." }
             ].map((feature, i) => (
-              <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+              <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
                 <div className="w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20 dark:shadow-white/10">
                   <feature.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading">{feature.title}</h3>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed">{feature.desc}</p>
+                <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">{feature.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -300,6 +306,80 @@ export const Home: React.FC = () => {
 
       {/* Categories Grid */}
       <HomeCategoryGrid />
+
+      {/* AI Recommendation Section */}
+      <section className="py-24 bg-gradient-to-br from-slate-900 to-slate-800 text-white relative overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/20 rounded-full blur-3xl"></div>
+           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/20 rounded-full blur-3xl"></div>
+        </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row items-center gap-16">
+            <div className="w-full md:w-1/2">
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 mb-8">
+                 <ScanFace className="w-4 h-4 text-brand-400" />
+                 <span className="text-xs font-bold uppercase tracking-widest text-brand-100">AI-Powered</span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 font-heading">Find Your Perfect Fit with AI</h2>
+              <p className="text-lg text-slate-300 mb-8 leading-relaxed">
+                 Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                 <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 border-none">
+                   <ScanFace className="w-5 h-5 mr-2" />
+                   Start Face Scan
+                 </Button>
+                 <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-white/10 hover:border-white">
+                   Learn More
+                 </Button>
+              </div>
+              <p className="mt-6 text-sm text-slate-400">
+                 *Privacy focused. Your photos are processed locally and never stored.
+              </p>
+            </div>
+            <div className="w-full md:w-1/2">
+              <div className="relative aspect-square max-w-md mx-auto">
+                 {/* Abstract Face Scan UI Representation */}
+                 <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                 <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                 <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-64 h-64 bg-gradient-to-tr from-brand-600 to-blue-600 rounded-full opacity-20 blur-xl animate-pulse"></div>
+                    <ScanFace className="w-32 h-32 text-white/80" />
+                 </div>
+                 
+                 {/* Floating Cards */}
+                 <motion.div 
+                   animate={{ y: [0, -10, 0] }}
+                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                   className="absolute top-10 -right-4 bg-white text-slate-900 p-4 rounded-xl shadow-xl max-w-[150px]"
+                 >
+                    <div className="flex items-center gap-2 mb-2">
+                       <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                       <span className="text-xs font-bold">Match Found</span>
+                    </div>
+                    <p className="text-xs font-medium">Rectangular Frames</p>
+                    <p className="text-[10px] text-slate-500">98% Compatibility</p>
+                 </motion.div>
+
+                 <motion.div 
+                   animate={{ y: [0, 10, 0] }}
+                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                   className="absolute bottom-10 -left-4 bg-white text-slate-900 p-4 rounded-xl shadow-xl max-w-[150px]"
+                 >
+                    <div className="flex items-center gap-2 mb-2">
+                       <ScanFace className="w-3 h-3 text-brand-600" />
+                       <span className="text-xs font-bold">Face Shape</span>
+                    </div>
+                    <p className="text-xs font-medium">Oval Face</p>
+                    <div className="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
+                       <div className="bg-brand-600 w-[80%] h-full"></div>
+                    </div>
+                 </motion.div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Featured Products */}
       <section className="py-24 bg-slate-50 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
@@ -365,6 +445,43 @@ export const Home: React.FC = () => {
               ))
             )}
           </motion.div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 font-heading">What Our Customers Say</h2>
+            <p className="text-slate-500 dark:text-slate-400">Join the OptiStyle family.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              { name: "Rahul Sharma", role: "Software Engineer", text: "I was skeptical about buying glasses online, but OptiStyle changed my mind. The Virtual Try-On was accurate, and the lenses are crystal clear." },
+              { name: "Priya Patel", role: "Fashion Designer", text: "The frame quality matches high-end designer brands I've bought in Europe. Absolutely stunning collection at unbeatable prices." },
+              { name: "Vikram Singh", role: "Student", text: "Got my Blue-Cut glasses in 3 days. My eye strain has reduced significantly. Highly recommend for anyone working on screens." }
+            ].map((testimonial, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                viewport={{ once: true }}
+                className="bg-slate-50 dark:bg-slate-800 p-8 rounded-2xl relative"
+              >
+                <Quote className="w-8 h-8 text-brand-200 dark:text-brand-900 absolute top-6 right-6" />
+                <div className="flex gap-1 text-yellow-400 mb-4">
+                  {[...Array(5)].map((_, j) => <Star key={j} className="w-4 h-4 fill-current" />)}
+                </div>
+                <p className="text-slate-700 dark:text-slate-300 mb-6 italic leading-relaxed">"{testimonial.text}"</p>
+                <div>
+                  <h4 className="font-bold text-slate-900 dark:text-white">{testimonial.name}</h4>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{testimonial.role}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -473,6 +590,32 @@ export const Home: React.FC = () => {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Newsletter Section */}
+      <section className="py-24 bg-brand-600 dark:bg-brand-900 text-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
+          <Mail className="w-12 h-12 mx-auto mb-6 opacity-80" />
+          <h2 className="text-3xl md:text-4xl font-bold mb-4 font-heading">Stay in the Loop</h2>
+          <p className="text-brand-100 mb-8 max-w-lg mx-auto">
+            Subscribe to our newsletter for exclusive offers, style tips, and new arrival alerts. Get 10% off your first order!
+          </p>
+          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+            <input 
+              type="email" 
+              placeholder="Enter your email address" 
+              className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
+              required
+            />
+            <Button size="lg" className="bg-white text-brand-600 hover:bg-brand-50 border-none">
+              Subscribe
+            </Button>
+          </form>
+          <p className="text-xs text-brand-200 mt-4">
+            We respect your privacy. Unsubscribe at any time.
+          </p>
         </div>
       </section>
     </PageTransition>

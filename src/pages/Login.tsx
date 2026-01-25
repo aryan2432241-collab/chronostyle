@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 
 export const Login: React.FC = () => {
@@ -11,6 +11,7 @@ export const Login: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const [formData, setFormData] = useState({ email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
   const [mode] = useState<'email'>('email');
   
   // Get redirect path or default to profile
@@ -39,13 +40,13 @@ export const Login: React.FC = () => {
   return (
     <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4 transition-colors duration-300">
       <div className="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
-        <h2 className="text-3xl font-serif font-bold text-center mb-2 dark:text-white">Welcome Back</h2>
+        <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Welcome Back</h2>
         <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Sign in to access your prescriptions and orders.</p>
         
         {error && (
           <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-lg flex items-center gap-2 text-sm animate-pulse">
-            <AlertCircle className="w-4 h-4" />
-            {error}
+            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <span>{error}</span>
           </div>
         )}
 
@@ -60,7 +61,7 @@ export const Login: React.FC = () => {
               <input 
                 type="email" 
                 required
-                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:placeholder-slate-500"
+                className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all dark:bg-slate-900 dark:text-white dark:placeholder-slate-500"
                 value={formData.email}
                 onChange={(e) => setFormData({...formData, email: e.target.value})}
                 placeholder="you@example.com"
@@ -73,14 +74,23 @@ export const Login: React.FC = () => {
                   Forgot Password?
                 </Link>
               </div>
-              <input 
-                type="password" 
-                required
-                className="w-full p-3 border rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all dark:bg-slate-900 dark:border-slate-700 dark:text-white dark:placeholder-slate-500"
-                value={formData.password}
-                onChange={(e) => setFormData({...formData, password: e.target.value})}
-                placeholder="••••••••"
-              />
+              <div className="relative">
+                <input 
+                  type={showPassword ? "text" : "password"} 
+                  required
+                  className="w-full p-3 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-all dark:bg-slate-900 dark:text-white dark:placeholder-slate-500 pr-10"
+                  value={formData.password}
+                  onChange={(e) => setFormData({...formData, password: e.target.value})}
+                  placeholder="••••••••"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
             <Button type="submit" className="w-full" size="lg" loading={isLoading}>Sign In</Button>
           </form>

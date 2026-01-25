@@ -44,6 +44,21 @@ export const ProductDetails: React.FC = () => {
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [wishlistUpdating, setWishlistUpdating] = useState(false);
   const [shareMessage, setShareMessage] = useState<string | null>(null);
+  const [isTryOnOpen, setIsTryOnOpen] = useState(false);
+
+  const getFaceShapeSuggestion = (shape: string | undefined): string => {
+    if (!shape) return 'Universal fit for most face shapes';
+    switch (shape.toLowerCase()) {
+      case 'round': return 'Best for Square, Rectangular, and Heart-shaped faces';
+      case 'square': return 'Best for Round and Oval faces';
+      case 'aviator': return 'Best for Heart, Oval, and Square faces';
+      case 'cat-eye': return 'Best for Diamond, Heart, and Square faces';
+      case 'rectangle': return 'Best for Round and Oval faces';
+      case 'oval': return 'Best for Square and Rectangular faces';
+      case 'wayfarer': return 'Best for Round, Oval, and Square faces';
+      default: return 'Universal fit for most face shapes';
+    }
+  };
 
   const inWishlist = product ? wishlistIds.includes(product.id) : false;
 
@@ -616,6 +631,24 @@ export const ProductDetails: React.FC = () => {
                     <p className="font-semibold text-slate-900 dark:text-white">Temple</p>
                     <p className="mt-1">135–145 mm</p>
                   </div>
+                </div>
+              </div>
+            </div>
+          )}
+          
+          {!loading && product && (
+            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border border-blue-100 dark:border-blue-800 mt-4">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg text-blue-600 dark:text-blue-300">
+                   <Info className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">
+                    Face Shape Recommendation
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                    {getFaceShapeSuggestion(product.shape)}
+                  </p>
                 </div>
               </div>
             </div>
