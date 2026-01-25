@@ -5,7 +5,7 @@ import { LENS_OPTIONS } from '../constants';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
-import { Star, Check, UploadCloud, Heart, Share2 } from 'lucide-react';
+import { Star, Check, UploadCloud, Heart, Share2, Info } from 'lucide-react';
 import { LensOption, Product, Review, ManualPrescription } from '../types';
 import { PageTransition } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';

@@ -14,6 +14,9 @@ export interface Product {
   description: string;
   colors: string[];
   stock: number;
+  brand?: string;
+  size?: string;
+  reviews?: number;
 }
 
 export interface LensOption {

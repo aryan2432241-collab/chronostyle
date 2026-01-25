@@ -224,7 +224,7 @@ export const Shop: React.FC = () => {
       // Since Product interface might not have size, we can check if it's in description or just a placeholder logic.
       // Let's assume Product has size or we match against description for now.
       const normalizedSelectedSize = selectedSize.toLowerCase();
-      const sizeMatch = normalizedSelectedSize === 'all' || (p.size && p.size.toLowerCase() === normalizedSelectedSize) || true; // Defaulting to true if size missing
+      const sizeMatch = normalizedSelectedSize === 'all' || (p.size ? p.size.toLowerCase() === normalizedSelectedSize : false);
 
       return catMatch && typeMatch && priceMatch && shapeMatch && colorMatch && sizeMatch;
     });
