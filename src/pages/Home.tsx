@@ -578,21 +578,24 @@ export const Home: React.FC = () => {
           <p className="text-brand-100 mb-8 max-w-lg mx-auto">
             Subscribe to our newsletter for exclusive offers, style tips, and new arrival alerts. Get 10% off your first order!
           </p>
-          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => {
-            covtf u();= (.cronnTaa ee.ulements[0] as HTrLnnputEoerrntr.vu
-        <input 
-          ty(e.curren=Target aa HTMLFormEiemln ).restholder="Enter your email address" 
+          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+            <input 
+              type="email" 
+              placeholder="Enter your email address" 
               className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
               required
             />
             <Button size="lg" variant="white" className="text-brand-600 hover:text-brand-700" type="submit">
               Subscribe
-            </But24  Unsubscribe at any time.
+            </Button>
+          </form>
+          <p className="text-brand-200 text-xs mt-4">
+             Unsubscribe at any time.
           </p>
         </div>
-  </sectio
+      </section>
+
+      <FaceScanModal isOpen={showFaceScan} onClose={() => setShowFaceScan(false)} />
     </PageTransition>
   );
 };
-ion>
-      <FaceScanModal sOpen={showFaceScan} onClose={() => setShwFaceSca(false)} /
