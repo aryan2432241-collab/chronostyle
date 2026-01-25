@@ -1,55 +1,19 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { PageTransition } from '../components/PageTransition';
 import { Button } from '../components/Button';
-import { Mail, MapPin, Phone, MessageSquare, Send, CheckCircle, Loader } from 'lucide-react';
+import { Mail, MapPin, Phone, MessageSquare, Send, CheckCircle, Loader, MessageCircle, Clock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { api, endpoints } from '../services/api';
+import { SEO } from '../components/SEO';
 
 export const Contact: React.FC = () => {
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'General Inquiry',
+    subject: '',
     message: ''
   });
-
-  useEffect(() => {
-    const title = 'Contact OptiStyle | Customer Support & Store Location';
-    const description =
-      'Reach OptiStyle customer support for orders, prescriptions and feedback. Call, email or visit our optical store in Datia, Madhya Pradesh.';
-    const url = 'https://optistyle.com/contact';
-
-    document.title = title;
-
-    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
-      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(key, value);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    upsertMetaTag('name', 'description', description);
-    upsertMetaTag('property', 'og:title', title);
-    upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag('property', 'og:type', 'website');
-    upsertMetaTag('property', 'og:url', url);
-    upsertMetaTag('name', 'twitter:title', title);
-    upsertMetaTag('name', 'twitter:description', description);
-
-    const canonicalSelector = 'link[rel="canonical"]';
-    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', url);
-  }, []);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -57,7 +21,7 @@ export const Contact: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+    setStatus('sending');
 
     try {
       // Using FormSubmit with AJAX to prevent page redirect
@@ -90,6 +54,11 @@ export const Contact: React.FC = () => {
 
   return (
     <PageTransition className="bg-slate-50 dark:bg-slate-900 min-h-screen py-12 transition-colors duration-300">
+      <SEO 
+        title="Contact Us | OptiStyle Customer Support"
+        description="Get in touch with OptiStyle India. Reach us via phone, email or visit our store in Datia, MP. We are here to help with your eyewear needs."
+        url="https://optistyle.com/contact"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

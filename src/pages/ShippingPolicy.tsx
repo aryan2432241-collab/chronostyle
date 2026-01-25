@@ -1,9 +1,15 @@
 import React from 'react';
 import { Truck, MapPin, Clock, ShieldCheck } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export const ShippingPolicy: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
+      <SEO 
+        title="Shipping Policy | OptiStyle"
+        description="Check our shipping policy, delivery times and serviceable locations across India. We offer fast and secure delivery."
+        url="https://optistyle.com/shipping"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center p-3 bg-brand-100 rounded-full text-brand-600 mb-4">

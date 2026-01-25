@@ -7,6 +7,7 @@ import { Order } from '../types';
 import { Button } from '../components/Button';
 import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore';
 import { db } from '../firebase';
+import { SEO } from '../components/SEO';
 
 export const Orders: React.FC = () => {
   const { user } = useAuth();

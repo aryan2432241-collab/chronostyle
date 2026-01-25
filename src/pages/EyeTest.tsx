@@ -11,6 +11,7 @@ import { Button } from '../components/Button';
 import { calculateEstimation, generateCertificateId, AdvancedVisionProfile } from '../services/eyeTestLogic';
 import { getEyeTestAnalysis } from '../services/aiService';
 import { generateEyeTestCertificate } from '../services/pdfService';
+import { SEO } from '../components/SEO';
 import { api, endpoints } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 
@@ -62,42 +63,6 @@ export const EyeTest: React.FC = () => {
     contrastScore: 1, leftScore: 0, rightScore: 0, nearIssue: false, 
     screenHours: 0, symptoms: []
   });
-
-  useEffect(() => {
-    const title = 'Online Eye Test & Vision Screening | OptiStyle India';
-    const description =
-      'Take a clinically-inspired online eye test by OptiStyle. Check visual acuity, contrast and digital eye strain before ordering your glasses.';
-    const url = 'https://optistyle.com/eye-test';
-
-    document.title = title;
-
-    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
-      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(key, value);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    upsertMetaTag('name', 'description', description);
-    upsertMetaTag('property', 'og:title', title);
-    upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag('property', 'og:type', 'website');
-    upsertMetaTag('property', 'og:url', url);
-    upsertMetaTag('name', 'twitter:title', title);
-    upsertMetaTag('name', 'twitter:description', description);
-
-    const canonicalSelector = 'link[rel="canonical"]';
-    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', url);
-  }, []);
 
   useEffect(() => {
     if (user?.name) {
@@ -222,6 +187,11 @@ export const EyeTest: React.FC = () => {
   // --- RENDER ---
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 font-sans text-slate-900 dark:text-white selection:bg-blue-100 selection:text-blue-900 transition-colors duration-300">
+      <SEO 
+        title="Online Eye Test & Vision Screening | OptiStyle India"
+        description="Take a clinically-inspired online eye test by OptiStyle. Check visual acuity, contrast and digital eye strain before ordering your glasses."
+        url="https://optistyle.com/eye-test"
+      />
       
       {/* CLINICAL HEADER */}
       <header className="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 h-16 transition-colors duration-300">

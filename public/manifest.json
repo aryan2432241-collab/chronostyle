@@ -1,0 +1,17 @@
+{
+  "short_name": "OptiStyle",
+  "name": "OptiStyle India",
+  "icons": [
+    {
+      "src": "optistyle-logo.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#2563EB",
+  "background_color": "#ffffff",
+  "description": "OptiStyle is India's trusted online optical store for prescription glasses, computer glasses and sunglasses.",
+  "orientation": "portrait"
+}

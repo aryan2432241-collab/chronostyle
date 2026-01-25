@@ -1,9 +1,15 @@
 import React from 'react';
 import { Shield, Lock, Eye, Mail, Phone, MapPin } from 'lucide-react';
+import { SEO } from '../components/SEO';
 
 export const PrivacyPolicy: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
+      <SEO 
+        title="Privacy Policy | OptiStyle"
+        description="Learn how OptiStyle India collects, uses and protects your personal data. We are committed to your privacy and data security."
+        url="https://optistyle.com/privacy"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

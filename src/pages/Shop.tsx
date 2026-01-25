@@ -13,6 +13,8 @@ import { LENS_OPTIONS } from '../constants';
 import { fetchProductsWithCache } from '../services/productService';
 import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
+import { useSEO } from '../hooks/useSEO';
+import { SEO } from '../components/SEO';
 
 export const Shop: React.FC = () => {
   const { user } = useAuth();
@@ -28,6 +30,12 @@ export const Shop: React.FC = () => {
   const categoryParam = searchParams.get('category');
   const genderParam = searchParams.get('gender');
   const typeParam = searchParams.get('type');
+
+  useSEO({
+    title: 'Shop Eyewear | OptiStyle',
+    description: 'Browse our collection of premium eyeglasses, sunglasses and contact lenses.',
+    url: 'https://optistyle.com/shop'
+  });
   
   // Determine initial states based on URL params
   const getInitialCategory = () => {
@@ -83,42 +91,6 @@ export const Shop: React.FC = () => {
     setSelectedCategory(getInitialCategory());
     setSelectedType(getInitialType());
   }, [categoryParam, genderParam, typeParam]);
-
-   useEffect(() => {
-     const title = 'Shop Eyeglasses & Sunglasses Online | OptiStyle India';
-     const description =
-       'Browse OptiStyle eyeglasses, sunglasses and computer glasses. Filter by shape, price and category to find your perfect frame.';
-     const url = 'https://optistyle.com/shop';
-
-     document.title = title;
-
-     const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
-       let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
-       if (!element) {
-         element = document.createElement('meta');
-         element.setAttribute(key, value);
-         document.head.appendChild(element);
-       }
-       element.setAttribute('content', content);
-     };
-
-     upsertMetaTag('name', 'description', description);
-     upsertMetaTag('property', 'og:title', title);
-     upsertMetaTag('property', 'og:description', description);
-     upsertMetaTag('property', 'og:type', 'website');
-     upsertMetaTag('property', 'og:url', url);
-     upsertMetaTag('name', 'twitter:title', title);
-     upsertMetaTag('name', 'twitter:description', description);
-
-     const canonicalSelector = 'link[rel="canonical"]';
-     let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
-     if (!canonical) {
-       canonical = document.createElement('link');
-       canonical.setAttribute('rel', 'canonical');
-       document.head.appendChild(canonical);
-     }
-     canonical.setAttribute('href', url);
-   }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -289,8 +261,13 @@ export const Shop: React.FC = () => {
   };
 
   return (
-    <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="flex flex-col md:flex-row gap-12">
+    <PageTransition className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen">
+      <SEO 
+        title="Shop Eyewear | Buy Glasses & Sunglasses Online"
+        description="Browse our extensive collection of prescription glasses, sunglasses, and computer glasses. Find your perfect style at OptiStyle."
+        url="https://optistyle.com/shop"
+      />
+      <div className="flex flex-col lg:flex-row gap-8 relative">
         {/* Mobile Filter Toggle */}
         <div className="md:hidden flex justify-between items-center bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
            <span className="font-bold text-slate-900 dark:text-white">Filters</span>

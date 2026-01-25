@@ -1,10 +1,16 @@
 import React from 'react';
 import { FileText, AlertTriangle, HelpCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SEO } from '../components/SEO';
 
 export const TermsConditions: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
+      <SEO 
+        title="Terms & Conditions | OptiStyle"
+        description="Read the terms and conditions for using OptiStyle India. Information on orders, payments, shipping, returns and eye test disclaimer."
+        url="https://optistyle.com/terms"
+      />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}

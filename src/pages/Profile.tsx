@@ -9,6 +9,7 @@ import { SavedAddressList } from '../components/SavedAddressList';
 import { db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { saveUserAddress } from '../services/addressService';
+import { SEO } from '../components/SEO';
 
 export const Profile: React.FC = () => {
   const { user, uid, logout } = useAuth();
@@ -192,6 +193,7 @@ export const Profile: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+      <SEO title="My Account" noIndex={true} />
       <div className="max-w-7xl mx-auto px-4 py-12">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-serif font-bold text-slate-900 dark:text-white">My Account</h1>

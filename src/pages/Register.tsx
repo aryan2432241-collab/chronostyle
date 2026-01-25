@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, Eye, EyeOff, Check, X } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
 import { api, endpoints } from '../services/api';
+import { SEO } from '../components/SEO';
 
 export const Register: React.FC = () => {
   const { register, loginWithGoogle, isLoading, error: authError } = useAuth();
@@ -88,6 +89,11 @@ export const Register: React.FC = () => {
 
   return (
     <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4 transition-colors duration-300">
+      <SEO 
+        title="Register | Create OptiStyle Account"
+        description="Join OptiStyle today. Create an account to track orders, save prescriptions and get exclusive offers."
+        url="https://optistyle.com/register"
+      />
       <div className="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
         <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Join OptiStyle</h2>
         <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Create an account to track orders and save prescriptions.</p>

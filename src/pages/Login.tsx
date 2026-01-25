@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
+import { SEO } from '../components/SEO';
 
 export const Login: React.FC = () => {
   const { login, loginWithGoogle, isLoading, error } = useAuth();
@@ -39,6 +40,11 @@ export const Login: React.FC = () => {
 
   return (
     <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4 transition-colors duration-300">
+      <SEO 
+        title="Login | OptiStyle Account"
+        description="Sign in to your OptiStyle account to manage orders, prescriptions and wishlist."
+        url="https://optistyle.com/login"
+      />
       <div className="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
         <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Welcome Back</h2>
         <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Sign in to access your prescriptions and orders.</p>

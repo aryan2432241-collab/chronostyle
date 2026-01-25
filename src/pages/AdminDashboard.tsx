@@ -31,6 +31,7 @@ import { AdminApprovals } from '../components/admin/AdminApprovals';
 import { AdminContent } from '../components/admin/AdminContent';
 import { AdminCoupons } from '../components/admin/AdminCoupons';
 import { Logo } from '../components/Logo';
+import { SEO } from '../components/SEO';
 
 type View = 'overview' | 'products' | 'orders' | 'refunds' | 'users' | 'system' | 'logs' | 'approvals' | 'content' | 'coupons';
 
@@ -72,6 +73,7 @@ export const AdminDashboard: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex font-sans text-slate-900 dark:text-slate-100 selection:bg-brand-500/30">
+      <SEO title="Admin Dashboard" noIndex={true} />
       
       {/* SIDEBAR */}
       <aside 

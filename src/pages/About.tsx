@@ -1,47 +1,12 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { PageTransition } from '../components/PageTransition';
 import { motion } from 'framer-motion';
 import { ShieldCheck, Heart, Eye, Users, Award, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { SEO } from '../components/SEO';
 
 export const About: React.FC = () => {
-  useEffect(() => {
-    const title = 'About OptiStyle | Our Story & Mission';
-    const description =
-      'Learn about OptiStyle India - our mission to provide affordable, premium eyewear to everyone. Discover our journey, values, and commitment to quality vision.';
-    const url = 'https://optistyle.com/about';
-
-    document.title = title;
-
-    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
-      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(key, value);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    upsertMetaTag('name', 'description', description);
-    upsertMetaTag('property', 'og:title', title);
-    upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag('property', 'og:type', 'website');
-    upsertMetaTag('property', 'og:url', url);
-    upsertMetaTag('name', 'twitter:title', title);
-    upsertMetaTag('name', 'twitter:description', description);
-
-    const canonicalSelector = 'link[rel="canonical"]';
-    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', url);
-  }, []);
-
   const containerVariants = {
     hidden: { opacity: 0 },
     show: {
@@ -58,7 +23,12 @@ export const About: React.FC = () => {
   };
 
   return (
-    <PageTransition className="w-full">
+    <PageTransition className="w-full bg-white dark:bg-slate-900 transition-colors duration-300">
+      <SEO 
+        title="About OptiStyle | Our Story & Mission"
+        description="Learn about OptiStyle India - our mission to provide affordable, premium eyewear to everyone. Discover our journey, values, and commitment to quality vision."
+        url="https://optistyle.com/about"
+      />
       {/* Hero Section */}
       <section className="relative py-20 bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -133,7 +103,7 @@ export const About: React.FC = () => {
                     </div>
                     <div>
                         <h4 className="font-bold text-slate-900 dark:text-white text-sm">Customer Love</h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">10,000+ happy eyes and counting.</p>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1"> happy eyes and counting.</p>
                     </div>
                 </div>
               </div>

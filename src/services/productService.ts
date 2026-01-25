@@ -19,16 +19,22 @@ const fetchAndCache = async (): Promise<Product[]> => {
     
     // Sanitize and filter products
     products = products
-        .map(p => ({
-            ...p,
-            price: Number(p.price),
-            stock: Number(p.stock),
-            rating: p.rating ? Number(p.rating) : 0,
-            // Ensure properties for filters exist (Mock/Default if missing)
-            size: p.size || ['small', 'medium', 'large'][Math.floor(Math.random() * 3)], 
-            brand: p.brand || 'OptiStyle',
-            reviews: p.reviews || Math.floor(Math.random() * 50)
-        }))
+        .map(p => {
+            // Deterministic mock generation based on ID
+            const idSum = p.id.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+            const sizes = ['small', 'medium', 'large'];
+            
+            return {
+                ...p,
+                price: Number(p.price),
+                stock: Number(p.stock),
+                rating: p.rating ? Number(p.rating) : 0,
+                // Ensure properties for filters exist (Deterministic Mock if missing)
+                size: p.size || sizes[idSum % sizes.length], 
+                brand: p.brand || 'OptiStyle',
+                reviews: p.reviews || (idSum % 50) + 1
+            };
+        })
         .filter(p => p && p.id && p.name && (p.price !== undefined && p.price !== null));
 
     const now = Date.now();

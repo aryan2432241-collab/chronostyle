@@ -4,6 +4,7 @@ import { ShoppingBag, Eye, Heart } from 'lucide-react';
 import { Product } from '../types';
 import { LENS_OPTIONS } from '../constants';
 import { useCart } from '../context/CartContext';
+import { Image } from './Image';
 
 interface ProductCardProps {
   product: Product;
@@ -38,11 +39,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Image Container */}
       <div className="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
-           <img 
+           <Image 
               src={(product.images && product.images[0]) || product.image} 
               alt={product.name}
               className={`w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ${product.stock === 0 ? 'opacity-50 grayscale' : ''}`}
-              loading="lazy"
            />
         </Link>
 

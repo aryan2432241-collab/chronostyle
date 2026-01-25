@@ -13,6 +13,9 @@ import { fetchProductsWithCache } from '../services/productService';
 import { useAuth } from '../context/AuthContext';
 import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
+import { Image } from '../components/Image';
+import { SEO } from '../components/SEO';
+import { FaceScanModal } from '../components/FaceScanModal';
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
@@ -22,42 +25,9 @@ export const Home: React.FC = () => {
   const [refreshingTrending, setRefreshingTrending] = useState(false);
   const [recentProducts, setRecentProducts] = useState<Product[]>([]);
   const [loadingRecent, setLoadingRecent] = useState(true);
-
-  useEffect(() => {
-    const title = 'OptiStyle | Affordable Eyewear & Online Eye Test in India';
-    const description =
-      'Shop prescription glasses, computer glasses and sunglasses online with AI-powered style recommendations, vision screening and fast delivery across India.';
-    const url = 'https://optistyle.com/';
-
-    document.title = title;
-
-    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
-      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(key, value);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    upsertMetaTag('name', 'description', description);
-    upsertMetaTag('property', 'og:title', title);
-    upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag('property', 'og:type', 'website');
-    upsertMetaTag('property', 'og:url', url);
-    upsertMetaTag('name', 'twitter:title', title);
-    upsertMetaTag('name', 'twitter:description', description);
-
-    const canonicalSelector = 'link[rel="canonical"]';
-    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', url);
-  }, []);
+  const [showFaceScan, setShowFaceScan] = useState(false);
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [subscribing, setSubscribing] = useState(false);
 
   useEffect(() => {
     const fetchTrending = async (silent: boolean) => {
@@ -150,6 +120,11 @@ export const Home: React.FC = () => {
 
   return (
     <PageTransition className="w-full">
+      <SEO 
+        title="OptiStyle | Affordable Eyewear & Online Eye Test in India"
+        description="Shop prescription glasses, computer glasses and sunglasses online with AI-powered style recommendations, vision screening and fast delivery across India."
+        url="https://optistyle.com/"
+      />
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
         {/* Abstract Shapes */}
@@ -252,7 +227,7 @@ export const Home: React.FC = () => {
                 transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
                 className="relative z-10 w-full max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
              >
-                 <img 
+                 <Image 
                     src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
                     alt="Man wearing stylish glasses"
                     loading="eager"
@@ -290,7 +265,7 @@ export const Home: React.FC = () => {
               { icon: Tag, title: "Affordable", desc: "Direct-to-consumer model. No middleman markups." },
               { icon: Award, title: "Premium Quality", desc: "Italian acetate & certified lenses for superior clarity." },
               { icon: Zap, title: "Fast Delivery", desc: "Priority shipping. Get your glasses in 3-5 days." },
-              { icon: ShieldCheck, title: "Trusted Brand", desc: "10,000+ happy customers across India." }
+              { icon: ShieldCheck, title: "Trusted Brand", desc: " happy customers across India." }
             ].map((feature, i) => (
               <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
                 <div className="w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20 dark:shadow-white/10">
@@ -325,7 +300,7 @@ export const Home: React.FC = () => {
                  Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                 <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 border-none">
+                 <Button size="lg" className="bg-white text-slate-900 hover:bg-slate-100 border-none" onClick={() => setShowFaceScan(true)}>
                    <ScanFace className="w-5 h-5 mr-2" />
                    Start Face Scan
                  </Button>
@@ -599,25 +574,25 @@ export const Home: React.FC = () => {
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
           <Mail className="w-12 h-12 mx-auto mb-6 opacity-80" />
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-heading">Stay in the Loop</h2>
+
           <p className="text-brand-100 mb-8 max-w-lg mx-auto">
             Subscribe to our newsletter for exclusive offers, style tips, and new arrival alerts. Get 10% off your first order!
           </p>
-          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input 
-              type="email" 
-              placeholder="Enter your email address" 
+          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => {
+            covtf u();= (.cronnTaa ee.ulements[0] as HTrLnnputEoerrntr.vu
+        <input 
+          ty(e.curren=Target aa HTMLFormEiemln ).restholder="Enter your email address" 
               className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
               required
             />
-            <Button size="lg" className="bg-white text-brand-600 hover:bg-brand-50 border-none">
+            <Button size="lg" variant="white" className="text-brand-600 hover:text-brand-700" type="submit">
               Subscribe
-            </Button>
-          </form>
-          <p className="text-xs text-brand-200 mt-4">
-            We respect your privacy. Unsubscribe at any time.
+            </But24  Unsubscribe at any time.
           </p>
         </div>
-      </section>
+  </sectio
     </PageTransition>
   );
 };
+ion>
+      <FaceScanModal sOpen={showFaceScan} onClose={() => setShwFaceSca(false)} /

@@ -105,12 +105,6 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                     </div>
                 ))}
             </div>
-            
-            <div className="flex items-center gap-2 my-4">
-                <div className="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
-                <span className="text-xs text-slate-400 dark:text-slate-500 font-medium">OR</span>
-                <div className="h-px bg-slate-200 dark:bg-slate-700 flex-1"></div>
-            </div>
         </div>
     );
 };

@@ -12,8 +12,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
 import { fetchProductsWithCache } from '../services/productService';
+import { Image } from '../components/Image';
 import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
+import { SEO } from '../components/SEO';
 
 export const ProductDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -202,45 +204,6 @@ export const ProductDetails: React.FC = () => {
       .catch(() => setWishlistIds([]));
   }, [user]);
 
-  useEffect(() => {
-    if (!product) return;
-
-    const title = `${product.name} | ${product.category} Eyewear Online | OptiStyle`;
-    const description =
-      product.description ||
-      'Shop premium eyeglasses and sunglasses from OptiStyle with prescription lenses, free eye test and fast shipping across India.';
-    const url = `https://optistyle.com/product/${product.id}`;
-
-    document.title = title;
-
-    const upsertMetaTag = (key: 'name' | 'property', value: string, content: string) => {
-      let element = document.head.querySelector(`meta[${key}="${value}"]`) as HTMLMetaElement | null;
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(key, value);
-        document.head.appendChild(element);
-      }
-      element.setAttribute('content', content);
-    };
-
-    upsertMetaTag('name', 'description', description);
-    upsertMetaTag('property', 'og:title', title);
-    upsertMetaTag('property', 'og:description', description);
-    upsertMetaTag('property', 'og:type', 'product');
-    upsertMetaTag('property', 'og:url', url);
-    upsertMetaTag('name', 'twitter:title', title);
-    upsertMetaTag('name', 'twitter:description', description);
-
-    const canonicalSelector = 'link[rel="canonical"]';
-    let canonical = document.head.querySelector(canonicalSelector) as HTMLLinkElement | null;
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute('href', url);
-  }, [product]);
-
   const totalReviews = reviews.length;
   const averageRating =
     totalReviews > 0
@@ -426,6 +389,12 @@ export const ProductDetails: React.FC = () => {
 
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32 md:pb-12">
+      <SEO 
+        title={product ? product.name : 'Product Details'}
+        description={product ? product.description : 'View product details and specifications at OptiStyle.'}
+        url={product ? `/product/${product.id}` : ''}
+        image={product ? product.image : undefined}
+      />
       {productStructuredData && (
         <script
           type="application/ld+json"
@@ -468,7 +437,7 @@ export const ProductDetails: React.FC = () => {
                 {product && (
                   <>
                     <div className="aspect-[4/3] bg-slate-100 dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm relative">
-                      <motion.img 
+                      <Image 
                         key={activeImage}
                         src={
                           (product.images && product.images.length > 0
@@ -476,9 +445,6 @@ export const ProductDetails: React.FC = () => {
                             : [product.image])[activeImage]
                         }
                         alt={product.name} 
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.3 }}
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -494,7 +460,7 @@ export const ProductDetails: React.FC = () => {
                               activeImage === index ? 'border-brand-600 dark:border-brand-400' : 'border-transparent'
                             }`}
                           >
-                            <img 
+                            <Image 
                               src={img} 
                               alt={product.name} 
                               className="w-full h-full object-cover" 

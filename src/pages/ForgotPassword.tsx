@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { Link } from 'react-router-dom';
 import { AlertCircle, CheckCircle, ArrowLeft, Mail } from 'lucide-react';
 import { PageTransition } from '../components/PageTransition';
+import { SEO } from '../components/SEO';
 
 export const ForgotPassword: React.FC = () => {
   const { resetPassword, isLoading } = useAuth();
@@ -32,6 +33,7 @@ export const ForgotPassword: React.FC = () => {
 
   return (
     <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 px-4">
+      <SEO title="Forgot Password" />
       <div className="max-w-md w-full bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
         
         {isSuccess ? (

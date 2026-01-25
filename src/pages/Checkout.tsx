@@ -15,6 +15,7 @@ import { startPayment } from '../services/paymentService';
 import { AddressAutocomplete } from '../components/AddressAutocomplete';
 import { SavedAddressList } from '../components/SavedAddressList';
 import { Address, CartItem } from '../types';
+import { SEO } from '../components/SEO';
 
 // Define strict form shape
 interface CheckoutForm {
@@ -334,6 +335,11 @@ export const Checkout: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pb-24 md:pb-12 transition-colors duration-300">
+      <SEO 
+        title="Checkout | Secure Payment"
+        description="Complete your purchase securely at OptiStyle. Multiple payment options available including UPI, Cards and COD."
+        url="https://optistyle.com/checkout"
+      />
       <header className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 transition-colors duration-300">
           <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
               <h1 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
