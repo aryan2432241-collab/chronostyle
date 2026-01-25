@@ -89,6 +89,12 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    if (stream && videoRef.current) {
+      videoRef.current.srcObject = stream;
+    }
+  }, [stream]);
+
+  useEffect(() => {
     if (isOpen) {
       setStep('camera');
       setProgress(0);
@@ -106,9 +112,6 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
     try {
       const mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
       setStream(mediaStream);
-      if (videoRef.current) {
-        videoRef.current.srcObject = mediaStream;
-      }
       setError(null);
     } catch (err) {
       console.error("Camera access denied:", err);
@@ -136,26 +139,99 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
     }
   };
 
-  const captureImage = () => {
-    if (videoRef.current && stream) {
+  const checkFaceInImage = (base64Image: string): Promise<boolean> => {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return resolve(true); // Fallback
+
+        // Resize for faster processing
+        const width = 300;
+        const height = 300;
+        canvas.width = width;
+        canvas.height = height;
+        ctx.drawImage(img, 0, 0, width, height);
+        
+        const imageData = ctx.getImageData(0, 0, width, height);
+        const data = imageData.data;
+        let skinPixels = 0;
+        let totalPixels = 0;
+
+        // Scan center 60% of the image
+        const start = Math.floor(width * 0.2);
+        const end = Math.floor(width * 0.8);
+        const step = 4; // Sample every 4th pixel for performance
+
+        for (let y = start; y < end; y += step) {
+          for (let x = start; x < end; x += step) {
+            const i = (y * width + x) * 4;
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+
+            // Basic skin tone detection (RGB)
+            // Rule: R > 60, G > 40, B > 20, R > G, R > B, |R - G| > 15
+            // This covers a wide range of human skin tones
+            if (r > 60 && g > 40 && b > 20 && r > g && r > b && Math.abs(r - g) > 10) {
+              skinPixels++;
+            }
+            totalPixels++;
+          }
+        }
+
+        // Require at least 2% skin-colored pixels in the center area
+        // This is lenient enough for poor lighting but strict enough for empty walls
+        resolve((skinPixels / totalPixels) > 0.02);
+      };
+      img.onerror = () => resolve(false);
+      img.src = base64Image;
+    });
+  };
+
+  const captureImage = (): string | null => {
+    if (videoRef.current && stream && videoRef.current.readyState === 4) {
       const canvas = document.createElement('canvas');
       canvas.width = videoRef.current.videoWidth;
       canvas.height = videoRef.current.videoHeight;
       const ctx = canvas.getContext('2d');
       if (ctx) {
+        // Mirror the context to match the CSS flip
+        ctx.translate(canvas.width, 0);
+        ctx.scale(-1, 1);
         ctx.drawImage(videoRef.current, 0, 0);
-        setImageSrc(canvas.toDataURL('image/png'));
+        const dataUrl = canvas.toDataURL('image/png');
+        setImageSrc(dataUrl);
         stopCamera();
+        return dataUrl;
       }
     }
+    return null;
   };
 
-  const startScan = () => {
-    if (!imageSrc && stream) {
-       captureImage();
-    } else if (!imageSrc) {
+  const startScan = async () => {
+    let currentImage = imageSrc;
+
+    if (!currentImage && stream) {
+       currentImage = captureImage();
+       if (!currentImage) {
+         setError("Camera not ready. Please wait a moment.");
+         return;
+       }
+    } else if (!currentImage) {
        setError("Please enable camera or upload a photo.");
        return;
+    }
+
+    setScanStatus("Verifying face visibility...");
+    const hasFace = await checkFaceInImage(currentImage);
+    
+    if (!hasFace) {
+      setError("No face detected. Please ensure your face is centered and well-lit.");
+      // Re-enable camera if we were just capturing
+      if (!imageSrc) startCamera(); 
+      return;
     }
 
     setStep('scanning');
