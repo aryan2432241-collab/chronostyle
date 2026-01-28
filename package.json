@@ -11,6 +11,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "server": "npm run build:backend && npm run start:backend",
+    "build:all": "npm run build && npm run build:backend",
     "build:backend": "tsc -p backend/tsconfig.json",
     "start:backend": "node --experimental-specifier-resolution=node dist/backend/server.js",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"

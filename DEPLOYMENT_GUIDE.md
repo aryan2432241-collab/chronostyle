@@ -41,9 +41,12 @@ In this mode, you deploy ONE server. The Node.js backend serves the API at `/api
    ```bash
    node --experimental-specifier-resolution=node dist/backend/server.js
    ```
-   *Note: Ensure you set the environment variable `A_NODE_ENV=production`.*
+   *Note: Ensure you set the environment variable `NODE_ENV=production`.*
 
-2. **File Structure**: Ensure your deployment includes:
+   **Render Build Command**:
+   ```bash
+   npm install && npm run build:all
+   ```
    - `dist/` (The frontend build)
    - `dist/backend/` (The backend build)
    - `package.json`
@@ -65,3 +68,4 @@ After deployment, visit:
 ## 6. Troubleshooting
 - **Build Fails with "Cannot find module node-cron"**: This happens because the backend dependencies weren't installed in the root context. We have now added `node-cron` to the root `package.json` to fix this.
 - **Runtime Crash "Missing parameter name at index 1: *"**: This is due to using Express v5, which changes wildcard syntax. We have downgraded the root `package.json` to Express v4 to match the backend code logic. Ensure `package.json` has `"express": "^4.x"`.
+- **Scheduler says "Skipped: Email automation is disabled"**: The feature is enabled by default in code, but if your database has an old setting, you can enable it instantly by sending a POST request to `/api/admin/system/automation` with body `{"force": true}` (if you want to run it once) or update the settings in DB via POST `/api/admin/system/settings` with `{"emailAutomation": {"enabled": true}}`.
