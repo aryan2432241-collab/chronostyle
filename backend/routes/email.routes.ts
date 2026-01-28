@@ -15,5 +15,7 @@ const emailLimiter = rateLimit({
 
 router.post('/welcome', emailLimiter, sendWelcome);
 router.post('/eye-test', emailLimiter, sendEyeTestCertificate);
+import { sendTestEmail } from '../controllers/email.controller.js';
+router.post('/test', emailLimiter, sendTestEmail);
 
 export default router;
