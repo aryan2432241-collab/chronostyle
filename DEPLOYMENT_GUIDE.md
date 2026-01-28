@@ -62,4 +62,5 @@ After deployment, visit:
 - `https://your-domain.com/api/health` -> Should return "OptiStyle API is Running".
 
 ## 6. Troubleshooting
-- **Build Fails with "Cannot find module node-cron"**: This happens because the backend dependencies weren't installed in the root context. We have now added `node-cron` to the root `package.json` to fix this. If you encounter similar issues with other backend-only packages, allow the dependency in the root `package.json` as well.
+- **Build Fails with "Cannot find module node-cron"**: This happens because the backend dependencies weren't installed in the root context. We have now added `node-cron` to the root `package.json` to fix this.
+- **Runtime Crash "Missing parameter name at index 1: *"**: This is due to using Express v5, which changes wildcard syntax. We have downgraded the root `package.json` to Express v4 to match the backend code logic. Ensure `package.json` has `"express": "^4.x"`.
