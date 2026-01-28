@@ -49,19 +49,42 @@ export const sendTestEmail = async (req: Request, res: Response) => {
 
     if (!email) return res.status(400).json({ message: 'Email is required' });
 
-    const dummyCoupon = {
-      code: 'TEST-COUPON-123',
-      discountValue: '15%',
-      expiryDate: new Date(Date.now() + 86400000 * 7).toLocaleDateString('en-IN')
+    // Generate valid random coupon
+    const randomSuffix = Math.random().toString(36).substr(2, 6).toUpperCase();
+    const code = `TEST-${type === 'anniversary' ? 'ANNIV' : 'BDAY'}-${randomSuffix}`;
+    const expiryDate = new Date();
+    expiryDate.setDate(expiryDate.getDate() + 7); // 7 Days validity
+
+    const discountValue = type === 'anniversary' ? 10 : 15;
+
+    // Save to Database
+    const { createCouponInDB } = await import('../services/db.js');
+    await createCouponInDB({
+      code,
+      type: 'percentage',
+      value: discountValue,
+      minOrderValue: 0,
+      usageCount: 0,
+      maxUsage: 1,
+      isActive: true,
+      createdAt: new Date().toISOString(),
+      expiresAt: expiryDate.toISOString(),
+      userId: 'test-user' // Or leave undefined if global
+    });
+
+    const couponDetails = {
+      code,
+      discountValue: `${discountValue}%`,
+      expiryDate: expiryDate.toLocaleDateString('en-IN')
     };
 
     if (type === 'anniversary') {
-      await import('../services/emailService.js').then(m => m.sendAnniversaryEmail({ name: name || 'Test User', email }, dummyCoupon));
+      await import('../services/emailService.js').then(m => m.sendAnniversaryEmail({ name: name || 'Test User', email }, couponDetails));
     } else {
-      await import('../services/emailService.js').then(m => m.sendBirthdayEmail({ name: name || 'Test User', email }, dummyCoupon));
+      await import('../services/emailService.js').then(m => m.sendBirthdayEmail({ name: name || 'Test User', email }, couponDetails));
     }
 
-    res.json({ success: true, message: `Test ${type || 'birthday'} email sent to ${email}` });
+    res.json({ success: true, message: `Test ${type || 'birthday'} email sent to ${email} with valid coupon ${code}` });
   } catch (error) {
     console.error('[Email Controller] Test email failed:', error);
     res.status(500).json({ message: 'Failed to send test email', error });

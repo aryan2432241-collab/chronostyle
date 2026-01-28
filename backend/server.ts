@@ -40,6 +40,7 @@ verifyEmailConnection();
 initScheduler();
 
 // Enable CORS for all origins (Simplest for production separation)
+app.set('trust proxy', 1); // Trust first proxy (Render/Heroku load balancer)
 app.use(cors());
 app.use(express.json());
 
