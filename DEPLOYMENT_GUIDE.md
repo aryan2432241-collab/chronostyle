@@ -60,6 +60,7 @@ In this mode, you deploy ONE server. The Node.js backend serves the API at `/api
 After deployment, visit:
 - `https://your-domain.com/` -> Should load the website.
 - `https://your-domain.com/api/health` -> Should return "OptiStyle API is Running".
+- **Scheduler**: The email automation runs daily at **09:10 PM IST**. You can check the server logs around this time to verify execution.
 
 ## 6. Troubleshooting
 - **Build Fails with "Cannot find module node-cron"**: This happens because the backend dependencies weren't installed in the root context. We have now added `node-cron` to the root `package.json` to fix this.

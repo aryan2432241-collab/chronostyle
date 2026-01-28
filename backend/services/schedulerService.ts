@@ -141,12 +141,13 @@ export const checkAndSendWishes = async (manualTrigger = false) => {
 };
 
 export const initScheduler = () => {
-    // Run every day at 9:00 AM
-    cron.schedule('0 9 * * *', () => {
-        checkAndSendWishes();
+    // Schedule task for 09:10 PM IST daily
+    cron.schedule('10 21 * * *', async () => {
+        logger.info('⏰ [Scheduler] Running Daily Email Automation Check...');
+        await checkAndSendWishes();
     }, {
         timezone: "Asia/Kolkata"
     });
 
-    logger.info('⏰ [Scheduler] Email Automation Scheduled (Daily 09:00 AM IST)');
+    logger.info('⏰ [Scheduler] Email Automation Scheduled (Daily 09:10 PM IST)');
 };
