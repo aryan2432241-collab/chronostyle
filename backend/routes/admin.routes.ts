@@ -1,8 +1,8 @@
 
 import express from 'express';
-import { 
-    processRefundDecision, 
-    exportData, 
+import {
+    processRefundDecision,
+    exportData,
     getRefundRequests,
     getUsers,
     modifyUser,
@@ -55,7 +55,12 @@ router.post('/users/modify', modifyUser);
 // System Configuration
 router.post('/system', updateSettings);
 
+// Automation
+import { triggerEmailAutomation } from '../controllers/admin.controller.js';
+router.post('/system/automation', triggerEmailAutomation);
+
 // Audit Logs
 router.get('/logs', getLogs);
+
 
 export default router;

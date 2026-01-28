@@ -1,9 +1,9 @@
 import type { Request, Response } from 'express';
-import { 
-  getAllCoupons, 
-  createCouponInDB, 
-  deleteCouponFromDB, 
-  getCouponByCode 
+import {
+  getAllCoupons,
+  createCouponInDB,
+  deleteCouponFromDB,
+  getCouponByCode
 } from '../services/db.js';
 
 export const getCoupons = async (req: Request, res: Response) => {
@@ -19,7 +19,7 @@ export const getCoupons = async (req: Request, res: Response) => {
 export const createCoupon = async (req: Request, res: Response) => {
   try {
     const { code, type, value, minOrderValue, maxDiscount, maxUsage, expiresAt } = req.body;
-    
+
     // Check if coupon already exists
     const existing = await getCouponByCode(code);
     if (existing) {
@@ -82,6 +82,15 @@ export const validateCoupon = async (req: Request, res: Response) => {
       return res.status(400).json({ message: `Minimum order amount of ₹${coupon.minOrderValue} required` });
     }
 
+    // Check Ownership (for automated specific user coupons)
+    if (coupon.userId) {
+      // Need to verify if the requesting user matches
+      const user = (req as any).user;
+      if (!user || user.uid !== coupon.userId) {
+        return res.status(403).json({ message: "This coupon is linked to another account." });
+      }
+    }
+
     // Calculate discount
     let discount = 0;
     if (coupon.type === 'fixed') {
@@ -93,10 +102,10 @@ export const validateCoupon = async (req: Request, res: Response) => {
       }
     }
 
-    res.json({ 
-      valid: true, 
-      discount, 
-      coupon 
+    res.json({
+      valid: true,
+      discount,
+      coupon
     });
 
   } catch (error) {

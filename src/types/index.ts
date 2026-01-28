@@ -71,6 +71,9 @@ export interface User {
   age?: string;
   gender?: string;
   dob?: string;
+  anniversary?: string;
+  lastBirthdayWishYear?: number;
+  lastAnniversaryWishYear?: number;
 }
 
 export interface Address {
@@ -117,12 +120,12 @@ export interface Order {
   currency: string;
   paymentMethod: 'ONLINE' | 'COD';
   status: 'pending' | 'cod_pending' | 'processing' | 'paid' | 'failed' | 'refunded' | 'shipped' | 'delivered' | 'cancelled';
-  
+
   refundStatus?: 'NONE' | 'REQUESTED' | 'APPROVED' | 'REJECTED' | 'REFUNDED' | 'FAILED';
   refundReason?: string;
   refundDate?: string;
   failureReason?: string;
-  
+
   date: string;
 }
 
@@ -150,6 +153,16 @@ export interface SystemSettings {
   aiEnabled: boolean;
   gstEnabled: boolean;
   bannerMessage: string;
+  emailAutomation?: {
+    enabled: boolean;
+    birthdayEnabled: boolean;
+    anniversaryEnabled: boolean;
+    coupons?: {
+      birthdayDiscount: number;
+      anniversaryDiscount: number;
+      validityDays: number;
+    }
+  };
 }
 
 export interface Coupon {
@@ -164,4 +177,5 @@ export interface Coupon {
   maxUsage?: number;
   createdAt: string;
   expiresAt?: string;
+  userId?: string; // For automated specific user coupons
 }

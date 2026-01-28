@@ -21,12 +21,12 @@ export const Shop: React.FC = () => {
   const { addToCart } = useCart();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  
+
   // URL Parameter Handling Logic
   // The Home page links use format: /shop?category=eyeglasses&gender=men
   // Where 'category' param -> Product Type
   // And 'gender' param -> Product Category
-  
+
   const categoryParam = searchParams.get('category');
   const genderParam = searchParams.get('gender');
   const typeParam = searchParams.get('type');
@@ -36,7 +36,7 @@ export const Shop: React.FC = () => {
     description: 'Browse our collection of premium eyeglasses, sunglasses and contact lenses.',
     url: 'https://optistyle.com/shop'
   });
-  
+
   // Determine initial states based on URL params
   const getInitialCategory = () => {
     if (genderParam) return genderParam;
@@ -60,7 +60,7 @@ export const Shop: React.FC = () => {
   const [selectedType, setSelectedType] = useState<string>(getInitialType());
   const [priceRange, setPriceRange] = useState<[number, number]>([0, Infinity]);
   const [selectedShape, setSelectedShape] = useState<string>('all');
-  const [selectedColor, setSelectedColor] = useState<string>('all');
+
   const [selectedSize, setSelectedSize] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
@@ -85,7 +85,7 @@ export const Shop: React.FC = () => {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory, selectedType, priceRange, selectedShape, selectedColor, selectedSize, sortOption]);
+  }, [selectedCategory, selectedType, priceRange, selectedShape, selectedSize, sortOption]);
 
   useEffect(() => {
     setSelectedCategory(getInitialCategory());
@@ -157,8 +157,8 @@ export const Shop: React.FC = () => {
       // Search Filter
       if (debouncedSearchQuery) {
         const query = debouncedSearchQuery.toLowerCase();
-        const searchMatch = 
-          p.name.toLowerCase().includes(query) || 
+        const searchMatch =
+          p.name.toLowerCase().includes(query) ||
           (p.description || '').toLowerCase().includes(query) ||
           (p.brand || '').toLowerCase().includes(query);
         if (!searchMatch) return false;
@@ -168,28 +168,24 @@ export const Shop: React.FC = () => {
       const normalizedSelectedCategory = selectedCategory.toLowerCase();
       const normalizedProductCategory = (p.category || '').toLowerCase();
       const catMatch = normalizedSelectedCategory === 'all' || normalizedProductCategory === normalizedSelectedCategory;
-      
+
       // Normalize Type
       const normalizedSelectedType = selectedType.toLowerCase();
       const normalizedProductType = (p.type || '').toLowerCase();
       const typeMatch = normalizedSelectedType === 'all' || normalizedProductType === normalizedSelectedType;
-      
+
       // Robust Price Check
       const rawPrice = p.price?.toString().replace(/[^0-9.]/g, '') || '0';
       const price = Number(rawPrice);
       const priceMatch = price >= priceRange[0] && price <= priceRange[1];
-      
+
       // Normalize Shape
       const normalizedSelectedShape = selectedShape.toLowerCase();
       const normalizedProductShape = (p.shape || '').toLowerCase();
       // Contact lenses don't have shapes, so ignore shape filter if contact lenses are selected
-      const shapeMatch = normalizedSelectedType === 'contact-lenses' 
-        ? true 
+      const shapeMatch = normalizedSelectedType === 'contact-lenses'
+        ? true
         : normalizedSelectedShape === 'all' || normalizedProductShape === normalizedSelectedShape;
-        
-      // Color Filter
-      const normalizedSelectedColor = selectedColor.toLowerCase();
-      const colorMatch = normalizedSelectedColor === 'all' || (p.colors && p.colors.some(c => c.toLowerCase() === normalizedSelectedColor));
 
       // Size Filter (Simulated based on tags or attributes if available, else ignored for now as mock data might not have it)
       // Assuming 'size' property might exist or we infer it. 
@@ -198,33 +194,33 @@ export const Shop: React.FC = () => {
       const normalizedSelectedSize = selectedSize.toLowerCase();
       const sizeMatch = normalizedSelectedSize === 'all' || (p.size ? p.size.toLowerCase() === normalizedSelectedSize : false);
 
-      return catMatch && typeMatch && priceMatch && shapeMatch && colorMatch && sizeMatch;
+      return catMatch && typeMatch && priceMatch && shapeMatch && sizeMatch;
     });
 
     let sorted = [...base];
 
     if (sortOption === 'priceAsc') {
       sorted.sort((a, b) => {
-         const priceA = Number(a.price?.toString().replace(/[^0-9.]/g, '') || '0');
-         const priceB = Number(b.price?.toString().replace(/[^0-9.]/g, '') || '0');
-         return priceA - priceB;
+        const priceA = Number(a.price?.toString().replace(/[^0-9.]/g, '') || '0');
+        const priceB = Number(b.price?.toString().replace(/[^0-9.]/g, '') || '0');
+        return priceA - priceB;
       });
     } else if (sortOption === 'priceDesc') {
       sorted.sort((a, b) => {
-         const priceA = Number(a.price?.toString().replace(/[^0-9.]/g, '') || '0');
-         const priceB = Number(b.price?.toString().replace(/[^0-9.]/g, '') || '0');
-         return priceB - priceA;
+        const priceA = Number(a.price?.toString().replace(/[^0-9.]/g, '') || '0');
+        const priceB = Number(b.price?.toString().replace(/[^0-9.]/g, '') || '0');
+        return priceB - priceA;
       });
     } else if (sortOption === 'popularity') {
-       sorted.sort((a, b) => (b.reviews || 0) - (a.reviews || 0));
+      sorted.sort((a, b) => (b.reviews || 0) - (a.reviews || 0));
     } else if (sortOption === 'newest') {
-       // Assuming newer items are at the end of the original list or have a date field
-       // For now, just reversing the ID order or random shuffle if no date
-       sorted.reverse(); 
+      // Assuming newer items are at the end of the original list or have a date field
+      // For now, just reversing the ID order or random shuffle if no date
+      sorted.reverse();
     }
-    
+
     return sorted;
-  }, [products, selectedCategory, selectedType, priceRange, selectedShape, selectedColor, selectedSize, sortOption, debouncedSearchQuery]);
+  }, [products, selectedCategory, selectedType, priceRange, selectedShape, selectedSize, sortOption, debouncedSearchQuery]);
 
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
   const paginatedProducts = useMemo(() => {
@@ -262,7 +258,7 @@ export const Shop: React.FC = () => {
 
   return (
     <PageTransition className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen">
-      <SEO 
+      <SEO
         title="Shop Eyewear | Buy Glasses & Sunglasses Online"
         description="Browse our extensive collection of prescription glasses, sunglasses, and computer glasses. Find your perfect style at OptiStyle."
         url="https://optistyle.com/shop"
@@ -270,175 +266,141 @@ export const Shop: React.FC = () => {
       <div className="flex flex-col lg:flex-row gap-8 relative">
         {/* Mobile Filter Toggle */}
         <div className="md:hidden flex justify-between items-center bg-slate-50 dark:bg-slate-800 p-4 rounded-xl">
-           <span className="font-bold text-slate-900 dark:text-white">Filters</span>
-           <button 
-             onClick={() => setShowMobileFilters(!showMobileFilters)}
-             className="flex items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-400"
-           >
-             <SlidersHorizontal className="w-4 h-4" />
-             {showMobileFilters ? 'Hide' : 'Show'}
-           </button>
+          <span className="font-bold text-slate-900 dark:text-white">Filters</span>
+          <button
+            onClick={() => setShowMobileFilters(!showMobileFilters)}
+            className="flex items-center gap-2 text-sm font-medium text-brand-600 dark:text-brand-400"
+          >
+            <SlidersHorizontal className="w-4 h-4" />
+            {showMobileFilters ? 'Hide' : 'Show'}
+          </button>
         </div>
 
         {/* Sidebar Filters */}
         <div className={`w-full md:w-64 shrink-0 space-y-8 ${showMobileFilters ? 'block' : 'hidden md:block'}`}>
-            {/* Gender / Category */}
-            <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Gender</h3>
-                <div className="space-y-2">
-                    {['all', 'men', 'women', 'kids', 'unisex'].map(cat => (
-                        <label key={cat} className="flex items-center gap-2 cursor-pointer group">
-                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedCategory === cat ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
-                                {selectedCategory === cat && <div className="w-2 h-2 rounded-full bg-white" />}
-                            </div>
-                            <input 
-                                type="radio" 
-                                name="category" 
-                                className="hidden" 
-                                checked={selectedCategory === cat} 
-                                onChange={() => setSelectedCategory(cat)} 
-                            />
-                            <span className={`text-sm capitalize ${selectedCategory === cat ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
-                                {cat}
-                            </span>
-                        </label>
-                    ))}
-                </div>
+          {/* Gender / Category */}
+          <div>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Gender</h3>
+            <div className="space-y-2">
+              {['all', 'men', 'women', 'kids', 'unisex'].map(cat => (
+                <label key={cat} className="flex items-center gap-2 cursor-pointer group">
+                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedCategory === cat ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
+                    {selectedCategory === cat && <div className="w-2 h-2 rounded-full bg-white" />}
+                  </div>
+                  <input
+                    type="radio"
+                    name="category"
+                    className="hidden"
+                    checked={selectedCategory === cat}
+                    onChange={() => setSelectedCategory(cat)}
+                  />
+                  <span className={`text-sm capitalize ${selectedCategory === cat ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
+                    {cat}
+                  </span>
+                </label>
+              ))}
             </div>
+          </div>
 
-            {/* Product Type */}
-            <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Product Type</h3>
-                <div className="space-y-2">
-                    {['all', 'eyeglasses', 'sunglasses', 'contact-lenses', 'computer-glasses'].map(type => (
-                        <label key={type} className="flex items-center gap-2 cursor-pointer group">
-                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedType === type ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
-                                {selectedType === type && <div className="w-2 h-2 rounded-full bg-white" />}
-                            </div>
-                            <input 
-                                type="radio" 
-                                name="type" 
-                                className="hidden" 
-                                checked={selectedType === type} 
-                                onChange={() => setSelectedType(type)} 
-                            />
-                            <span className={`text-sm capitalize ${selectedType === type ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
-                                {type.replace('-', ' ')}
-                            </span>
-                        </label>
-                    ))}
-                </div>
+          {/* Product Type */}
+          <div>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Product Type</h3>
+            <div className="space-y-2">
+              {['all', 'eyeglasses', 'sunglasses', 'contact-lenses', 'computer-glasses'].map(type => (
+                <label key={type} className="flex items-center gap-2 cursor-pointer group">
+                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedType === type ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
+                    {selectedType === type && <div className="w-2 h-2 rounded-full bg-white" />}
+                  </div>
+                  <input
+                    type="radio"
+                    name="type"
+                    className="hidden"
+                    checked={selectedType === type}
+                    onChange={() => setSelectedType(type)}
+                  />
+                  <span className={`text-sm capitalize ${selectedType === type ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
+                    {type.replace('-', ' ')}
+                  </span>
+                </label>
+              ))}
             </div>
+          </div>
 
-            {/* Price Range */}
-            <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Price Range</h3>
-                <div className="space-y-2">
-                    {[
-                        { label: 'All Prices', value: [0, Infinity] },
-                        { label: 'Under ₹1000', value: [0, 1000] },
-                        { label: '₹1000 - ₹3000', value: [1000, 3000] },
-                        { label: '₹3000 - ₹5000', value: [3000, 5000] },
-                        { label: 'Above ₹5000', value: [5000, Infinity] }
-                    ].map((range, idx) => (
-                         <label key={idx} className="flex items-center gap-2 cursor-pointer group">
-                            <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${
-                                priceRange[0] === range.value[0] && priceRange[1] === range.value[1] 
-                                ? 'border-brand-600 bg-brand-600' 
-                                : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'
-                            }`}>
-                                {priceRange[0] === range.value[0] && priceRange[1] === range.value[1] && <div className="w-2 h-2 rounded-full bg-white" />}
-                            </div>
-                            <input 
-                                type="radio" 
-                                name="price" 
-                                className="hidden" 
-                                checked={priceRange[0] === range.value[0] && priceRange[1] === range.value[1]} 
-                                onChange={() => setPriceRange(range.value as [number, number])} 
-                            />
-                            <span className={`text-sm ${
-                                priceRange[0] === range.value[0] && priceRange[1] === range.value[1]
-                                ? 'font-semibold text-brand-600 dark:text-brand-400' 
-                                : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'
-                            }`}>
-                                {range.label}
-                            </span>
-                        </label>
-                    ))}
-                </div>
+          {/* Price Range */}
+          <div>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Price Range</h3>
+            <div className="space-y-2">
+              {[
+                { label: 'All Prices', value: [0, Infinity] },
+                { label: 'Under ₹1000', value: [0, 1000] },
+                { label: '₹1000 - ₹3000', value: [1000, 3000] },
+                { label: '₹3000 - ₹5000', value: [3000, 5000] },
+                { label: 'Above ₹5000', value: [5000, Infinity] }
+              ].map((range, idx) => (
+                <label key={idx} className="flex items-center gap-2 cursor-pointer group">
+                  <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${priceRange[0] === range.value[0] && priceRange[1] === range.value[1]
+                    ? 'border-brand-600 bg-brand-600'
+                    : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'
+                    }`}>
+                    {priceRange[0] === range.value[0] && priceRange[1] === range.value[1] && <div className="w-2 h-2 rounded-full bg-white" />}
+                  </div>
+                  <input
+                    type="radio"
+                    name="price"
+                    className="hidden"
+                    checked={priceRange[0] === range.value[0] && priceRange[1] === range.value[1]}
+                    onChange={() => setPriceRange(range.value as [number, number])}
+                  />
+                  <span className={`text-sm ${priceRange[0] === range.value[0] && priceRange[1] === range.value[1]
+                    ? 'font-semibold text-brand-600 dark:text-brand-400'
+                    : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'
+                    }`}>
+                    {range.label}
+                  </span>
+                </label>
+              ))}
             </div>
+          </div>
 
-            {/* Shape */}
-            <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Shape</h3>
-                <div className="flex flex-wrap gap-2">
-                    {['all', 'rectangle', 'round', 'cat-eye', 'aviator', 'square'].map(shape => (
-                        <button
-                            key={shape}
-                            onClick={() => setSelectedShape(shape)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                                selectedShape === shape
-                                ? 'bg-brand-600 border-brand-600 text-white'
-                                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-300 dark:hover:border-brand-700'
-                            }`}
-                        >
-                            <span className="capitalize">{shape.replace('-', ' ')}</span>
-                        </button>
-                    ))}
-                </div>
+          {/* Shape */}
+          <div>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Shape</h3>
+            <div className="flex flex-wrap gap-2">
+              {['all', 'rectangle', 'round', 'cat-eye', 'aviator', 'square'].map(shape => (
+                <button
+                  key={shape}
+                  onClick={() => setSelectedShape(shape)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${selectedShape === shape
+                    ? 'bg-brand-600 border-brand-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-300 dark:hover:border-brand-700'
+                    }`}
+                >
+                  <span className="capitalize">{shape.replace('-', ' ')}</span>
+                </button>
+              ))}
             </div>
+          </div>
 
-            {/* Color */}
-            <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Color</h3>
-                <div className="flex flex-wrap gap-3">
-                    {['all', 'black', 'brown', 'gold', 'silver', 'blue', 'red', 'tortoise', 'grey', 'transparent'].map(color => (
-                        <button
-                            key={color}
-                            onClick={() => setSelectedColor(color)}
-                            title={color}
-                            className={`w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all ${
-                                selectedColor === color
-                                ? 'border-brand-600 ring-2 ring-brand-100 dark:ring-brand-900 scale-110'
-                                : 'border-slate-200 dark:border-slate-700 hover:scale-105'
-                            }`}
-                            style={{
-                              backgroundColor: color === 'all' ? 'transparent' : color === 'tortoise' ? '#8B4513' : color === 'transparent' ? '#f8fafc' : color,
-                              backgroundImage: color === 'all' 
-                                ? 'linear-gradient(45deg, #ef4444 50%, #3b82f6 50%)' 
-                                : color === 'tortoise' 
-                                  ? 'repeating-linear-gradient(45deg, #606dbc 0, #606dbc 10px, #465298 10px, #465298 20px)' 
-                                  : 'none'
-                            }}
-                        >
-                           {color === 'all' && <span className="sr-only">All</span>}
-                           {selectedColor === color && (
-                             <div className="w-2 h-2 rounded-full bg-white shadow-sm" />
-                           )}
-                        </button>
-                    ))}
-                </div>
-            </div>
 
-            {/* Size */}
-            <div>
-                <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Size</h3>
-                <div className="flex flex-wrap gap-2">
-                    {['all', 'small', 'medium', 'large'].map(size => (
-                        <button
-                            key={size}
-                            onClick={() => setSelectedSize(size)}
-                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                                selectedSize === size
-                                ? 'bg-brand-600 border-brand-600 text-white'
-                                : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-300 dark:hover:border-brand-700'
-                            }`}
-                        >
-                            <span className="capitalize">{size}</span>
-                        </button>
-                    ))}
-                </div>
+
+          {/* Size */}
+          <div>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Size</h3>
+            <div className="flex flex-wrap gap-2">
+              {['all', 'small', 'medium', 'large'].map(size => (
+                <button
+                  key={size}
+                  onClick={() => setSelectedSize(size)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${selectedSize === size
+                    ? 'bg-brand-600 border-brand-600 text-white'
+                    : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-brand-300 dark:hover:border-brand-700'
+                    }`}
+                >
+                  <span className="capitalize">{size}</span>
+                </button>
+              ))}
             </div>
+          </div>
         </div>
 
         {/* Product Grid */}
@@ -465,7 +427,7 @@ export const Shop: React.FC = () => {
                   <p>{`${filteredProducts.length} styles found`}</p>
                 )}
               </div>
-              
+
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="w-4 h-4 text-slate-500 dark:text-slate-400" />
                 <select
@@ -488,7 +450,7 @@ export const Shop: React.FC = () => {
 
           <AnimatePresence mode="wait">
             {loading ? (
-              <div 
+              <div
                 key="loader"
                 className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
               >
@@ -498,7 +460,7 @@ export const Shop: React.FC = () => {
               </div>
             ) : (
               <>
-                <motion.div 
+                <motion.div
                   key="grid"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -507,7 +469,7 @@ export const Shop: React.FC = () => {
                 >
                   {paginatedProducts.map((product) => (
                     <div key={product.id} className="h-full">
-                      <ProductCard 
+                      <ProductCard
                         product={product}
                         wishlistIds={wishlistIds}
                         onToggleWishlist={handleToggleWishlist}
@@ -527,16 +489,15 @@ export const Shop: React.FC = () => {
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
-                    
+
                     {[...Array(totalPages)].map((_, i) => (
                       <button
                         key={i}
                         onClick={() => setCurrentPage(i + 1)}
-                        className={`w-10 h-10 rounded-lg font-medium transition-colors ${
-                          currentPage === i + 1
-                            ? 'bg-brand-600 text-white'
-                            : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
-                        }`}
+                        className={`w-10 h-10 rounded-lg font-medium transition-colors ${currentPage === i + 1
+                          ? 'bg-brand-600 text-white'
+                          : 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          }`}
                       >
                         {i + 1}
                       </button>
@@ -556,7 +517,7 @@ export const Shop: React.FC = () => {
           </AnimatePresence>
 
           {!loading && filteredProducts.length === 0 && (
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               className="text-center py-20 bg-slate-50 dark:bg-slate-800 rounded-xl"

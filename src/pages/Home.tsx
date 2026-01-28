@@ -16,6 +16,8 @@ import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 import { Image } from '../components/Image';
 import { SEO } from '../components/SEO';
 import { FaceScanModal } from '../components/FaceScanModal';
+import { HeroScene } from '../components/3d/HeroScene';
+import { TiltCard } from '../components/3d/TiltCard';
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
@@ -71,8 +73,8 @@ export const Home: React.FC = () => {
       const fetchRecent = async () => {
         try {
           const products = await fetchProductsWithCache();
-      const map = new Map(products.map((p: Product) => [p.id, p]));
-      const ordered = ids
+          const map = new Map(products.map((p: Product) => [p.id, p]));
+          const ordered = ids
             .map(id => map.get(id))
             .filter((p): p is Product => Boolean(p));
           setRecentProducts(ordered);
@@ -115,7 +117,7 @@ export const Home: React.FC = () => {
       setWishlistIds([]);
       return;
     }
-    getWishlist().then(items => setWishlistIds(items.map(p => p.id))).catch(() => {});
+    getWishlist().then(items => setWishlistIds(items.map(p => p.id))).catch(() => { });
   }, [user]);
 
   const handleToggleWishlist = async (e: React.MouseEvent, id: string) => {
@@ -124,12 +126,12 @@ export const Home: React.FC = () => {
     try {
       const result = await toggleWishlist(id);
       setWishlistIds(result.productIds);
-    } catch {}
+    } catch { }
   };
 
   return (
     <PageTransition className="w-full">
-      <SEO 
+      <SEO
         title="OptiStyle | Affordable Eyewear & Online Eye Test in India"
         description="Shop prescription glasses, computer glasses and sunglasses online with AI-powered style recommendations, vision screening and fast delivery across India."
         url="https://optistyle.com/"
@@ -138,30 +140,30 @@ export const Home: React.FC = () => {
       <section className="relative min-h-[90vh] flex items-center bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
         {/* Abstract Shapes */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.6 }}
-              transition={{ duration: 2 }}
-              className="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl"
-            ></motion.div>
-            <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 0.6 }}
+            transition={{ duration: 2 }}
+            className="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl"
+          ></motion.div>
+          <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
         </div>
-        
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col-reverse md:flex-row items-center gap-12">
-          
+
           {/* Text Content */}
           <div className="w-full md:w-1/2 z-10 pt-10 md:pt-0">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
               className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-1.5 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-8"
             >
-                <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Premium Eyewear</span>
+              <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Premium Eyewear</span>
             </motion.div>
-            
-            <motion.h1 
+
+            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
@@ -169,8 +171,8 @@ export const Home: React.FC = () => {
             >
               Style Your Vision with <span className="text-brand-600 dark:text-brand-400">OptiStyle</span>
             </motion.h1>
-            
-            <motion.p 
+
+            <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
@@ -178,22 +180,22 @@ export const Home: React.FC = () => {
             >
               Affordable. Premium. Fast. The smartest way to buy eyewear in India. Experience premium Italian acetate frames and precision lenses without the premium price tag.
             </motion.p>
-            
 
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
               className="mt-10 flex flex-col sm:flex-row gap-4"
             >
-              <Link 
+              <Link
                 to="/shop"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-1 active:scale-95 group"
               >
                 Shop Now
                 <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link 
+              <Link
                 to="/shop?filter=try-on"
                 className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 dark:text-white transition-all duration-300 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:border-brand-600 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 active:scale-95"
               >
@@ -201,61 +203,61 @@ export const Home: React.FC = () => {
                 Try Frames
               </Link>
             </motion.div>
-            
-            <motion.div 
+
+            <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7 }}
               className="mt-12 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 font-medium"
             >
-                <div className="flex -space-x-3">
-                    {[1,2,3].map(i => (
-                        <div key={i} className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 border-2 border-white dark:border-slate-800 flex items-center justify-center overflow-hidden shadow-sm">
-                           <User className="w-5 h-5 text-slate-400 dark:text-slate-500" />
-                        </div>
-                    ))}
+              <div className="flex -space-x-3">
+                {[1, 2, 3].map(i => (
+                  <div key={i} className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-700 border-2 border-white dark:border-slate-800 flex items-center justify-center overflow-hidden shadow-sm">
+                    <User className="w-5 h-5 text-slate-400 dark:text-slate-500" />
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-col">
+                <div className="flex gap-0.5 text-yellow-500 mb-0.5">
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <Star className="w-3.5 h-3.5 fill-current" />
                 </div>
-                <div className="flex flex-col">
-                   <div className="flex gap-0.5 text-yellow-500 mb-0.5">
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                      <Star className="w-3.5 h-3.5 fill-current" />
-                   </div>
-                   <p className="text-xs">Trusted by Customers</p>
-                </div>
+                <p className="text-xs">Trusted by Customers</p>
+              </div>
             </motion.div>
           </div>
 
           {/* Hero Image */}
           <div className="w-full md:w-1/2 relative h-[50vh] md:h-[700px] flex justify-center items-center">
-             <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-                className="relative z-10 w-full max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
-             >
-                 <Image 
-                    src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
-                    alt="Man wearing stylish glasses"
-                    loading="eager"
-                    className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[1.5s]"
-                 />
-                 {/* Glass Badge */}
-                 <motion.div 
-                    initial={{ y: 20, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 1, duration: 0.5 }}
-                    className="absolute bottom-8 left-8 right-8 bg-white/10 dark:bg-black/20 backdrop-blur-xl border border-white/20 dark:border-white/10 p-5 rounded-2xl shadow-xl"
-                 >
-                    <p className="text-sm font-medium text-white/90">"The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer."</p>
-                    <div className="mt-3 flex items-center gap-2">
-                       <div className="w-6 h-6 rounded-full bg-white/20"></div>
-                       <p className="text-xs font-bold text-white uppercase tracking-wide">Verified Buyer</p>
-                    </div>
-                 </motion.div>
-             </motion.div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
+              className="relative z-10 w-full max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
+            >
+              <Image
+                src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
+                alt="Man wearing stylish glasses"
+                loading="eager"
+                className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[1.5s]"
+              />
+              {/* Glass Badge */}
+              <motion.div
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 1, duration: 0.5 }}
+                className="absolute bottom-8 left-8 right-8 bg-white/10 dark:bg-black/20 backdrop-blur-xl border border-white/20 dark:border-white/10 p-5 rounded-2xl shadow-xl"
+              >
+                <p className="text-sm font-medium text-white/90">"The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer."</p>
+                <div className="mt-3 flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-white/20"></div>
+                  <p className="text-xs font-bold text-white uppercase tracking-wide">Verified Buyer</p>
+                </div>
+              </motion.div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -263,7 +265,7 @@ export const Home: React.FC = () => {
       {/* Value Props - Minimalist */}
       <section className="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
@@ -294,73 +296,73 @@ export const Home: React.FC = () => {
       {/* AI Recommendation Section */}
       <section className="py-24 bg-gradient-to-br from-slate-900 to-slate-800 text-white relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-           <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/20 rounded-full blur-3xl"></div>
-           <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/20 rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/20 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/20 rounded-full blur-3xl"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-center gap-16">
             <div className="w-full md:w-1/2">
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 mb-8">
-                 <ScanFace className="w-4 h-4 text-brand-400" />
-                 <span className="text-xs font-bold uppercase tracking-widest text-brand-100">AI-Powered</span>
+                <ScanFace className="w-4 h-4 text-brand-400" />
+                <span className="text-xs font-bold uppercase tracking-widest text-brand-100">AI-Powered</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-bold mb-6 font-heading">Find Your Perfect Fit with AI</h2>
               <p className="text-lg text-slate-300 mb-8 leading-relaxed">
-                 Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
+                Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
-                 <Button size="lg" className="bg-brand-600 text-white hover:bg-brand-700 border-none shadow-lg shadow-brand-600/20" onClick={handleStartFaceScan}>
-                   <ScanFace className="w-5 h-5 mr-2" />
-                   Start Face Scan
-                 </Button>
-                 <Link to="/about">
-                    <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-white/10 hover:border-white">
-                      Learn More
-                    </Button>
-                 </Link>
+                <Button size="lg" className="bg-brand-600 text-white hover:bg-brand-700 border-none shadow-lg shadow-brand-600/20" onClick={handleStartFaceScan}>
+                  <ScanFace className="w-5 h-5 mr-2" />
+                  Start Face Scan
+                </Button>
+                <Link to="/about">
+                  <Button size="lg" variant="outline" className="border-slate-600 text-white hover:bg-white/10 hover:border-white">
+                    Learn More
+                  </Button>
+                </Link>
               </div>
               <p className="mt-6 text-sm text-slate-400">
-                 *Privacy focused. Your photos are processed locally and never stored.
+                *Privacy focused. Your photos are processed locally and never stored.
               </p>
             </div>
             <div className="w-full md:w-1/2">
               <div className="relative aspect-square max-w-md mx-auto">
-                 {/* Abstract Face Scan UI Representation */}
-                 <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
-                 <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
-                 <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-64 h-64 bg-gradient-to-tr from-brand-600 to-blue-600 rounded-full opacity-20 blur-xl animate-pulse"></div>
-                    <ScanFace className="w-32 h-32 text-white/80" />
-                 </div>
-                 
-                 {/* Floating Cards */}
-                 <motion.div 
-                   animate={{ y: [0, -10, 0] }}
-                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                   className="absolute top-10 -right-4 bg-white text-slate-900 p-4 rounded-xl shadow-xl max-w-[150px]"
-                 >
-                    <div className="flex items-center gap-2 mb-2">
-                       <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                       <span className="text-xs font-bold">Match Found</span>
-                    </div>
-                    <p className="text-xs font-medium">Rectangular Frames</p>
-                    <p className="text-[10px] text-slate-500">98% Compatibility</p>
-                 </motion.div>
+                {/* Abstract Face Scan UI Representation */}
+                <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
+                <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-64 h-64 bg-gradient-to-tr from-brand-600 to-blue-600 rounded-full opacity-20 blur-xl animate-pulse"></div>
+                  <ScanFace className="w-32 h-32 text-white/80" />
+                </div>
 
-                 <motion.div 
-                   animate={{ y: [0, 10, 0] }}
-                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                   className="absolute bottom-10 -left-4 bg-white text-slate-900 p-4 rounded-xl shadow-xl max-w-[150px]"
-                 >
-                    <div className="flex items-center gap-2 mb-2">
-                       <ScanFace className="w-3 h-3 text-brand-600" />
-                       <span className="text-xs font-bold">Face Shape</span>
-                    </div>
-                    <p className="text-xs font-medium">Oval Face</p>
-                    <div className="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
-                       <div className="bg-brand-600 w-[80%] h-full"></div>
-                    </div>
-                 </motion.div>
+                {/* Floating Cards */}
+                <motion.div
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute top-10 -right-4 bg-white text-slate-900 p-4 rounded-xl shadow-xl max-w-[150px]"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="w-2 h-2 rounded-full bg-green-500"></div>
+                    <span className="text-xs font-bold">Match Found</span>
+                  </div>
+                  <p className="text-xs font-medium">Rectangular Frames</p>
+                  <p className="text-[10px] text-slate-500">98% Compatibility</p>
+                </motion.div>
+
+                <motion.div
+                  animate={{ y: [0, 10, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                  className="absolute bottom-10 -left-4 bg-white text-slate-900 p-4 rounded-xl shadow-xl max-w-[150px]"
+                >
+                  <div className="flex items-center gap-2 mb-2">
+                    <ScanFace className="w-3 h-3 text-brand-600" />
+                    <span className="text-xs font-bold">Face Shape</span>
+                  </div>
+                  <p className="text-xs font-medium">Oval Face</p>
+                  <div className="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
+                    <div className="bg-brand-600 w-[80%] h-full"></div>
+                  </div>
+                </motion.div>
               </div>
             </div>
           </div>
@@ -396,7 +398,7 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          <motion.div 
+          <motion.div
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
@@ -421,12 +423,14 @@ export const Home: React.FC = () => {
             ) : (
               trendingProducts.map((product) => (
                 <motion.div variants={staggerItem} key={product.id}>
-                  <ProductCard 
-                    product={product}
-                    wishlistIds={wishlistIds}
-                    onToggleWishlist={handleToggleWishlist}
-                    className="h-full"
-                  />
+                  <TiltCard>
+                    <ProductCard
+                      product={product}
+                      wishlistIds={wishlistIds}
+                      onToggleWishlist={handleToggleWishlist}
+                      className="h-full"
+                    />
+                  </TiltCard>
                 </motion.div>
               ))
             )}
@@ -448,7 +452,7 @@ export const Home: React.FC = () => {
               { name: "Priya Patel", role: "Fashion Designer", text: "The frame quality matches high-end designer brands I've bought in Europe. Absolutely stunning collection at unbeatable prices." },
               { name: "Vikram Singh", role: "Student", text: "Got my Blue-Cut glasses in 3 days. My eye strain has reduced significantly. Highly recommend for anyone working on screens." }
             ].map((testimonial, i) => (
-              <motion.div 
+              <motion.div
                 key={i}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -471,54 +475,58 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {(recentProducts.length > 0 || loadingRecent) && (
-        <section className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex justify-between items-end mb-12">
-              <div>
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 font-heading">
-                  Recently viewed
-                </h2>
-                <p className="text-slate-500 dark:text-slate-400 text-sm">
-                  Pick up where you left off. Frames you recently explored.
-                </p>
+      {
+        (recentProducts.length > 0 || loadingRecent) && (
+          <section className="py-24 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 transition-colors duration-300">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-end mb-12">
+                <div>
+                  <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 font-heading">
+                    Recently viewed
+                  </h2>
+                  <p className="text-slate-500 dark:text-slate-400 text-sm">
+                    Pick up where you left off. Frames you recently explored.
+                  </p>
+                </div>
+                <Link
+                  to="/shop"
+                  className="text-brand-600 dark:text-brand-400 font-bold text-sm hover:text-brand-800 dark:hover:text-brand-300 flex items-center group transition-colors"
+                >
+                  Continue shopping
+                  <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
-              <Link
-                to="/shop"
-                className="text-brand-600 dark:text-brand-400 font-bold text-sm hover:text-brand-800 dark:hover:text-brand-300 flex items-center group transition-colors"
-              >
-                Continue shopping
-                <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
 
-            <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: '-50px' }}
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-            >
-              {loadingRecent ? (
-                [...Array(4)].map((_, i) => (
-                  <ProductCardSkeleton key={i} className="h-full" />
-                ))
-              ) : (
-                recentProducts.map(product => (
-                  <motion.div variants={staggerItem} key={product.id}>
-                    <ProductCard 
-                      product={product}
-                      wishlistIds={wishlistIds}
-                      onToggleWishlist={handleToggleWishlist}
-                      className="h-full"
-                    />
-                  </motion.div>
-                ))
-              )}
-            </motion.div>
-          </div>
-        </section>
-      )}
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="show"
+                viewport={{ once: true, margin: '-50px' }}
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+              >
+                {loadingRecent ? (
+                  [...Array(4)].map((_, i) => (
+                    <ProductCardSkeleton key={i} className="h-full" />
+                  ))
+                ) : (
+                  recentProducts.map(product => (
+                    <motion.div variants={staggerItem} key={product.id}>
+                      <TiltCard>
+                        <ProductCard
+                          product={product}
+                          wishlistIds={wishlistIds}
+                          onToggleWishlist={handleToggleWishlist}
+                          className="h-full"
+                        />
+                      </TiltCard>
+                    </motion.div>
+                  ))
+                )}
+              </motion.div>
+            </div>
+          </section>
+        )
+      }
 
       <section className="py-24 bg-slate-900 dark:bg-black transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -590,9 +598,9 @@ export const Home: React.FC = () => {
             Subscribe to our newsletter for exclusive offers, style tips, and new arrival alerts. Get 10% off your first order!
           </p>
           <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
-            <input 
-              type="email" 
-              placeholder="Enter your email address" 
+            <input
+              type="email"
+              placeholder="Enter your email address"
               className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
               required
             />
@@ -601,12 +609,12 @@ export const Home: React.FC = () => {
             </Button>
           </form>
           <p className="text-brand-200 text-xs mt-4">
-             Unsubscribe at any time.
+            Unsubscribe at any time.
           </p>
         </div>
       </section>
 
       <FaceScanModal isOpen={showFaceScan} onClose={() => setShowFaceScan(false)} />
-    </PageTransition>
+    </PageTransition >
   );
 };

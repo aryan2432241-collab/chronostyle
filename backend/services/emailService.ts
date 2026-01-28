@@ -328,9 +328,9 @@ let forceMockMode = false;
 
 export const verifyEmailConnection = async () => {
   if (!emailConfig.SENDGRID_API_KEY) {
-     logger.warn('⚠️ [Email Service] No SendGrid API Key configured. Emails will be logged to console only.');
-     forceMockMode = true;
-     return false;
+    logger.warn('⚠️ [Email Service] No SendGrid API Key configured. Emails will be logged to console only.');
+    forceMockMode = true;
+    return false;
   }
 
   // SendGrid doesn't have a direct "ping" API without sending an email.
@@ -345,8 +345,8 @@ export const verifyEmailConnection = async () => {
 const sendMail = async (mailOptions: { from?: string; to: string; subject: string; html: string; attachments?: any[] }) => {
   try {
     if (forceMockMode) {
-        logger.info(`[Mock Email (Forced)] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
-        return true;
+      logger.info(`[Mock Email (Forced)] To: ${mailOptions.to}, Subject: ${mailOptions.subject}`);
+      return true;
     }
 
     if (!emailConfig.SENDGRID_API_KEY) {
@@ -730,6 +730,154 @@ export const sendEyeTestCertificateEmail = async (payload: EyeTestEmailPayload) 
     to: payload.email,
     subject: `Your OptiStyle Vision Screening Report – ${payload.certId}`,
     html,
+  });
+
+};
+
+interface CouponDetails {
+  code: string;
+  discountValue: string;
+  expiryDate: string;
+}
+
+export const sendBirthdayEmail = async (user: { name: string; email: string }, coupon?: CouponDetails) => {
+  if (!user.email) return;
+
+  const textColor = '#0f172a';
+  const mutedText = '#64748b';
+  const accentColor = '#2563EB';
+
+  const safeName = user.name && user.name.trim().length > 0 ? user.name.trim() : 'Customer';
+
+  let couponHtml = '';
+  if (coupon) {
+    couponHtml = `
+      <div style="background:#fff0f5;border:1px dashed #f43f5e;padding:20px;border-radius:12px;margin:24px 0;display:inline-block;min-width:280px;">
+         <div style="font-weight:bold;color:#be123c;font-size:16px;margin-bottom:8px;">🎁 Your Birthday Gift</div>
+         <div style="font-size:24px;font-weight:bold;color:#e11d48;letter-spacing:1px;background:#ffffff;padding:8px 16px;border-radius:6px;border:1px solid #fecdd3;margin:8px 0;display:inline-block;">${coupon.code}</div>
+         <div style="font-size:14px;color:#881337;font-weight:bold;margin-top:8px;">Flat ${coupon.discountValue} OFF</div>
+         <div style="font-size:12px;color:#9f1239;margin-top:4px;">Valid till: ${coupon.expiryDate}</div>
+      </div>
+     `;
+  } else {
+    couponHtml = `
+      <div style="background:#fff0f5;border:1px dashed #f43f5e;padding:15px;border-radius:8px;margin:20px 0;display:inline-block;">
+          <div style="font-weight:bold;color:#9f1239;font-size:14px;">A GIFT JUST FOR YOU</div>
+          <div style="font-size:13px;color:#881337;margin-top:4px;">Log in to check for any special birthday offers!</div>
+      </div>
+     `;
+  }
+
+  const html = `
+    <div style="background:#fff1f2;padding:24px 0;">
+      <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:8px;border:1px solid #fecdd3;font-family:Arial,Helvetica,sans-serif;color:${textColor};">
+        <div style="padding:18px 20px;border-bottom:2px solid #e11d48;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:22px;font-weight:bold;letter-spacing:0.03em;color:#e11d48;">OptiStyle</div>
+          <div style="font-size:11px;color:${mutedText};text-align:right;line-height:1.4;">
+            <div>Special Wish</div>
+            <div>${new Date().toLocaleDateString('en-IN')}</div>
+          </div>
+        </div>
+
+        <div style="padding:30px 22px 20px 22px;text-align:center;">
+          <div style="font-size:40px;margin-bottom:10px;">🎂</div>
+          <h1 style="margin:0 0 10px 0;font-size:24px;color:#be123c;">Happy Birthday, ${safeName}!</h1>
+          <p style="margin:0 auto 20px auto;max-width:400px;line-height:1.6;color:${mutedText};">
+            The OptiStyle team wishes you a very Happy Birthday! 🎉
+            May your day be filled with happiness, confidence, and great style.
+          </p>
+          
+          ${couponHtml}
+
+          <p style="margin:20px 0 0 0;font-size:13px;color:${mutedText};">
+            Upgrade your style with premium eyewear crafted just for you.
+          </p>
+        </div>
+
+        <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #fecdd3;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
+          <div>
+            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span>
+          </div>
+          <div style="text-align:right;">
+             <div style="font-weight:bold;color:${textColor};margin-bottom:4px;">Team OptiStyle</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  await sendMail({
+    from: `"OptiStyle Team" <${ENV.EMAIL.SENDER || 'optistyle.india@gmail.com'}>`,
+    to: user.email,
+    subject: `🎂 Happy Birthday ${safeName} – Your Special Gift from OptiStyle!`,
+    html
+  });
+};
+
+export const sendAnniversaryEmail = async (user: { name: string; email: string }, coupon?: CouponDetails) => {
+  if (!user.email) return;
+
+  const textColor = '#0f172a';
+  const mutedText = '#64748b';
+  const accentColor = '#2563EB';
+
+  const safeName = user.name && user.name.trim().length > 0 ? user.name.trim() : 'Customer';
+
+  let couponHtml = '';
+  if (coupon) {
+    couponHtml = `
+      <div style="background:#f0f9ff;border:1px dashed #0284c7;padding:20px;border-radius:12px;margin:24px 0;display:inline-block;min-width:280px;">
+         <div style="font-weight:bold;color:#0369a1;font-size:16px;margin-bottom:8px;">🎁 Your Anniversary Gift</div>
+         <div style="font-size:24px;font-weight:bold;color:#0ea5e9;letter-spacing:1px;background:#ffffff;padding:8px 16px;border-radius:6px;border:1px solid #bae6fd;margin:8px 0;display:inline-block;">${coupon.code}</div>
+         <div style="font-size:14px;color:#0284c7;font-weight:bold;margin-top:8px;">Flat ${coupon.discountValue} OFF</div>
+         <div style="font-size:12px;color:#38bdf8;margin-top:4px;">Valid till: ${coupon.expiryDate}</div>
+      </div>
+     `;
+  }
+
+  const html = `
+    <div style="background:#f0f9ff;padding:24px 0;">
+      <div style="max-width:640px;margin:0 auto;background:#ffffff;border-radius:8px;border:1px solid #bae6fd;font-family:Arial,Helvetica,sans-serif;color:${textColor};">
+        <div style="padding:18px 20px;border-bottom:2px solid #0284c7;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:22px;font-weight:bold;letter-spacing:0.03em;color:#0284c7;">OptiStyle</div>
+          <div style="font-size:11px;color:${mutedText};text-align:right;line-height:1.4;">
+            <div>Celebration</div>
+            <div>${new Date().toLocaleDateString('en-IN')}</div>
+          </div>
+        </div>
+
+        <div style="padding:30px 22px 20px 22px;text-align:center;">
+          <div style="font-size:40px;margin-bottom:10px;">💐</div>
+          <h1 style="margin:0 0 10px 0;font-size:24px;color:#0369a1;">Happy Anniversary, ${safeName}!</h1>
+          <p style="margin:0 auto 20px auto;max-width:400px;line-height:1.6;color:${mutedText};">
+            Wishing you continued happiness and beautiful moments ahead. 💖
+            To celebrate this special occasion, enjoy an exclusive OptiStyle discount.
+          </p>
+          
+          ${couponHtml}
+
+          <p style="margin:20px 0 0 0;font-size:13px;color:${mutedText};">
+            Thank you for being a valued member of the OptiStyle family.
+          </p>
+        </div>
+
+        <div style="padding:14px 22px 18px 22px;font-size:12px;border-top:1px solid #bae6fd;display:flex;justify-content:space-between;align-items:center;color:${mutedText};">
+           <div>
+            Customer Support: <span style="color:${accentColor};">optistyle.india@gmail.com</span>
+           </div>
+           <div style="text-align:right;">
+             <div style="font-weight:bold;color:${textColor};margin-bottom:4px;">Team OptiStyle</div>
+           </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  await sendMail({
+    from: `"OptiStyle Team" <${ENV.EMAIL.SENDER || 'optistyle.india@gmail.com'}>`,
+    to: user.email,
+    subject: `💐 Happy Anniversary ${safeName} – Celebrate with OptiStyle!`,
+    html
   });
 };
 

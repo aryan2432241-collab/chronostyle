@@ -40,97 +40,96 @@ export const Navbar: React.FC = () => {
           {settings.bannerMessage}
         </div>
       )}
-      <nav className={`sticky top-0 z-50 transition-colors duration-300 font-sans py-3 ${
-      scrolled 
-        ? 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50 shadow-sm' 
-        : 'bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-12">
-          
-          {/* SINGLE LOGO SOURCE */}
-          <Link to="/" className="group flex-shrink-0">
-            <Logo animated size="md" variant="full" />
-          </Link>
+      <nav className={`sticky top-0 z-50 transition-all duration-500 font-sans py-3 ${scrolled
+        ? 'bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-white/20 dark:border-white/5 shadow-md'
+        : 'bg-transparent border-b border-transparent'
+        }`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-12">
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex space-x-6 items-center">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name} 
-                to={link.path}
-                className="relative text-sm font-medium transition-colors hover:text-brand-600 py-2 group"
-              >
-                <span className={location.pathname === link.path ? 'text-brand-600 font-bold' : 'text-slate-600 dark:text-slate-300'}>
-                   {link.name}
-                </span>
-                <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left ${location.pathname === link.path ? 'scale-x-100' : ''}`}></span>
-              </Link>
-            ))}
-          </div>
-
-          {/* Icons & Actions */}
-          <div className="flex items-center space-x-2 sm:space-x-4">
-            
-            <NotificationBell />
-            <ThemeToggle />
-
-            <Link to="/profile" className="text-slate-500 hover:text-brand-600 transition-colors p-2 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 rounded-full">
-              <User className="w-5 h-5" />
+            {/* SINGLE LOGO SOURCE */}
+            <Link to="/" className="group flex-shrink-0">
+              <Logo animated size="md" variant="full" />
             </Link>
-            
-            <motion.button 
-              whileTap={{ scale: 0.9 }}
-              onClick={() => dispatch({ type: 'TOGGLE_CART' })}
-              className="relative text-slate-700 hover:text-brand-600 transition-colors bg-slate-50 p-2.5 rounded-full hover:bg-brand-50 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
-            >
-              <ShoppingBag className="w-5 h-5" />
-              <AnimatePresence>
-                {state.items.length > 0 && (
-                  <motion.span 
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    exit={{ scale: 0 }}
-                    className="absolute -top-1 -right-1 bg-brand-600 text-white text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full ring-2 ring-white"
-                  >
-                    {state.items.reduce((acc, i) => acc + i.quantity, 0)}
-                  </motion.span>
-                )}
-              </AnimatePresence>
-            </motion.button>
-            
-            <button 
-              className="md:hidden text-slate-700 dark:text-slate-200 p-1"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            >
-              {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
-            </button>
-          </div>
-        </div>
-      </div>
 
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg absolute top-full left-0 right-0"
-          >
-            <div className="px-4 pt-2 pb-6 space-y-2">
+            {/* Desktop Nav */}
+            <div className="hidden md:flex space-x-6 items-center">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   to={link.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block px-4 py-4 text-base font-medium text-slate-800 dark:text-slate-200 border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 active:bg-slate-100 dark:active:bg-slate-700 transition-colors"
+                  className="relative text-sm font-medium transition-colors hover:text-brand-600 py-2 group"
                 >
-                  {link.name}
+                  <span className={location.pathname === link.path ? 'text-brand-600 font-bold' : 'text-slate-600 dark:text-slate-300'}>
+                    {link.name}
+                  </span>
+                  <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-600 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left ${location.pathname === link.path ? 'scale-x-100' : ''}`}></span>
                 </Link>
               ))}
-               
-               <div className="grid grid-cols-2 gap-3 mt-4 px-2">
-                 <Link
+            </div>
+
+            {/* Icons & Actions */}
+            <div className="flex items-center space-x-2 sm:space-x-4">
+
+              <NotificationBell />
+              <ThemeToggle />
+
+              <Link to="/profile" className="text-slate-500 hover:text-brand-600 transition-colors p-2 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-slate-800 rounded-full">
+                <User className="w-5 h-5" />
+              </Link>
+
+              <motion.button
+                whileTap={{ scale: 0.9 }}
+                onClick={() => dispatch({ type: 'TOGGLE_CART' })}
+                className="relative text-slate-700 hover:text-brand-600 transition-colors bg-slate-50 p-2.5 rounded-full hover:bg-brand-50 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                <AnimatePresence>
+                  {state.items.length > 0 && (
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      className="absolute -top-1 -right-1 bg-brand-600 text-white text-[10px] font-bold h-4 w-4 flex items-center justify-center rounded-full ring-2 ring-white"
+                    >
+                      {state.items.reduce((acc, i) => acc + i.quantity, 0)}
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </motion.button>
+
+              <button
+                className="md:hidden text-slate-700 dark:text-slate-200 p-1"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              >
+                {isMobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden glass border-t border-white/20 dark:border-slate-800 overflow-hidden shadow-lg absolute top-full left-0 right-0 bg-white/90 dark:bg-slate-900/95 backdrop-blur-xl"
+            >
+              <div className="px-4 pt-2 pb-6 space-y-2">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.path}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block px-4 py-4 text-base font-medium text-slate-800 dark:text-slate-200 border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 active:bg-slate-100 dark:active:bg-slate-700 transition-colors"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+
+                <div className="grid grid-cols-2 gap-3 mt-4 px-2">
+                  <Link
                     to="/eye-test"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="flex items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white bg-brand-600 dark:bg-brand-500 rounded-lg shadow-sm"
@@ -144,12 +143,12 @@ export const Navbar: React.FC = () => {
                   >
                     <MessageSquare className="w-4 h-4" /> Support
                   </Link>
-               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
     </>
   );
 };

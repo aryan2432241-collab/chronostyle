@@ -4,6 +4,7 @@ dotenv.config();
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
+import fs from 'fs';
 import PDFDocument from 'pdfkit';
 import { generateAIResponse } from './services/deepseekClient.js';
 import paymentRoutes from './routes/payment.routes.js';
@@ -15,9 +16,9 @@ import contentRoutes from './routes/content.routes.js';
 import couponRoutes from './routes/coupon.routes.js';
 import './config/firebase.js';
 import { ENV } from './config/env.js';
-import { 
-  getAllProducts, 
-  getAllOrders, 
+import {
+  getAllProducts,
+  getAllOrders,
   getSystemSettings,
   getUserOrders,
   getUserWishlist,
@@ -26,6 +27,7 @@ import {
   upsertReview
 } from './services/db.js';
 import { verifyEmailConnection } from './services/emailService.js';
+import { initScheduler } from './services/schedulerService.js';
 import { verifyUser, type AuthRequest } from './middleware/authMiddleware.js';
 import { optionalAuth } from './middleware/optionalAuth.js';
 import { maintenanceMiddleware } from './middleware/maintenanceMiddleware.js';
@@ -35,6 +37,7 @@ const app = express();
 
 // Verify Email Connection on Startup
 verifyEmailConnection();
+initScheduler();
 
 // Enable CORS for all origins (Simplest for production separation)
 app.use(cors());
@@ -52,6 +55,8 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/email', emailRoutes);
 app.use('/api/content', contentRoutes);
 app.use('/api/coupons', couponRoutes);
+import userRoutes from './routes/user.routes.js';
+app.use('/api/users', userRoutes);
 
 // Public System Settings
 app.get('/api/system/settings', async (req, res) => {
@@ -224,9 +229,29 @@ app.post('/api/certificate', async (req, res) => {
 });
 
 // Health Check
-app.get('/', (req, res) => {
+app.get('/api/health', (req, res) => {
   res.send('OptiStyle API is Running');
 });
+
+// Serve Static Frontend (Production Only)
+const __dirname = path.resolve();
+if (process.env.NODE_ENV === 'production' || process.env.SERVE_STATIC === 'true') {
+  const distPath = path.join(__dirname, 'dist');
+  if (fs.existsSync(distPath)) {
+    app.use(express.static(distPath));
+    app.get('*', (req, res) => {
+      res.sendFile(path.resolve(distPath, 'index.html'));
+    });
+    console.log(`📂 [Server] Serving static files from ${distPath}`);
+  } else {
+    // Fallback if dist doesn't exist (e.g. backend-only deploy)
+    app.get('/', (req, res) => res.send('OptiStyle API Running (Frontend not built)'));
+  }
+} else {
+  app.get('/', (req, res) => {
+    res.send('OptiStyle API is Running (Dev Mode)');
+  });
+}
 
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`Backend running on port ${PORT}`);

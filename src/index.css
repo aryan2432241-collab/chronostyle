@@ -4,6 +4,31 @@
 
 @layer base {
   body {
-    @apply text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 transition-colors duration-300;
+    @apply text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 transition-colors duration-300 antialiased overflow-x-hidden;
   }
+  
+  /* Smooth Scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 3D Canvas Container */
+.canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  @apply bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-xl;
+}
+
+.glass-card {
+  @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-md border border-white/40 dark:border-slate-700 shadow-lg;
 }

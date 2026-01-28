@@ -16,7 +16,10 @@
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.5.0",
     "@sendgrid/mail": "^8.1.6",
+    "@types/three": "^0.182.0",
     "axios": "^1.13.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
@@ -25,6 +28,7 @@
     "firebase": "^12.7.0",
     "firebase-admin": "^13.6.0",
     "framer-motion": "^12.24.10",
+    "framer-motion-3d": "^12.4.13",
     "google-auth-library": "^9.15.1",
     "googleapis": "^170.1.0",
     "jspdf": "^2.5.2",
@@ -37,6 +41,7 @@
     "react-dom": "^19.2.3",
     "react-helmet-async": "^2.0.5",
     "react-router-dom": "^7.11.0",
+    "three": "^0.182.0",
     "workbox-window": "^7.4.0"
   },
   "devDependencies": {

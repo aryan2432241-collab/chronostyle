@@ -15,12 +15,12 @@ export const api = axios.create({
 
 // Request Interceptor: Attach ID Token for protected routes AND whenever user is logged in (for optional auth)
 api.interceptors.request.use(async (config) => {
-    const user = auth?.currentUser;
-    if (user) {
-        const token = await user.getIdToken();
-        config.headers.Authorization = `Bearer ${token}`;
-    }
-    return config;
+  const user = auth?.currentUser;
+  if (user) {
+    const token = await user.getIdToken();
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 // Response Interceptor
@@ -38,9 +38,9 @@ export const endpoints = {
   product: (id: string) => `/products/${id}`,
   orders: '/orders',
   ordersMy: '/orders/my-orders',
-   productReviews: (id: string) => `/products/${id}/reviews`,
-   wishlist: '/wishlist',
-   wishlistToggle: '/wishlist/toggle',
+  productReviews: (id: string) => `/products/${id}/reviews`,
+  wishlist: '/wishlist',
+  wishlistToggle: '/wishlist/toggle',
   createOrder: '/create-order',
   generateCertificate: '/certificate',
   chat: '/chat',
@@ -87,61 +87,61 @@ export const requestOrderRefund = async (orderId: string, reason: string) => {
 
 // Admin Methods
 export const getAdminRefundRequests = async () => {
-    const res = await api.get('/admin/refunds');
-    return res.data;
+  const res = await api.get('/admin/refunds');
+  return res.data;
 };
 
 export const processAdminRefund = async (orderId: string, decision: 'APPROVE' | 'REJECT') => {
-    return api.post('/admin/refund-decision', { orderId, decision });
+  return api.post('/admin/refund-decision', { orderId, decision });
 };
 
 export const exportAdminData = async (type: 'orders' | 'refunds') => {
-    const response = await api.get(`/admin/export?type=${type}`, {
-        responseType: 'blob'
-    });
-    const url = window.URL.createObjectURL(new Blob([response.data]));
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `OptiStyle_${type}_Export.csv`);
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+  const response = await api.get(`/admin/export?type=${type}`, {
+    responseType: 'blob'
+  });
+  const url = window.URL.createObjectURL(new Blob([response.data]));
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', `OptiStyle_${type}_Export.csv`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 };
 
 export const getAdminUsers = async () => {
-    const res = await api.get('/admin/users');
-    return res.data;
+  const res = await api.get('/admin/users');
+  return res.data;
 };
 
 export const modifyAdminUser = async (uid: string, action: string) => {
-    return api.post('/admin/users/modify', { uid, action });
+  return api.post('/admin/users/modify', { uid, action });
 };
 
 export const getSystemSettings = async () => {
-    const res = await api.get('/system/settings');
-    return res.data;
+  const res = await api.get('/system/settings');
+  return res.data;
 };
 
 export const updateSystemSettings = async (settings: any) => {
-    return api.post('/admin/system', settings);
+  return api.post('/admin/system', settings);
 };
 
 export const createApprovalRequest = async (type: string, data: any) => {
-    return api.post('/admin/approvals/create', { type, data });
+  return api.post('/admin/approvals/create', { type, data });
 };
 
 export const getPendingApprovals = async () => {
-    const res = await api.get('/admin/approvals');
-    return res.data;
+  const res = await api.get('/admin/approvals');
+  return res.data;
 };
 
 export const decideApproval = async (requestId: string, decision: 'APPROVED' | 'REJECTED') => {
-    return api.post('/admin/approvals/decide', { requestId, decision });
+  return api.post('/admin/approvals/decide', { requestId, decision });
 };
 
 export const getAuditLogs = async () => {
-    const res = await api.get('/admin/logs');
-    return res.data;
+  const res = await api.get('/admin/logs');
+  return res.data;
 };
 
 export const getWishlist = async (): Promise<Product[]> => {
@@ -154,4 +154,8 @@ export const toggleWishlist = async (
 ): Promise<{ success: boolean; productIds: string[] }> => {
   const res = await api.post(endpoints.wishlistToggle, { productId });
   return res.data as { success: boolean; productIds: string[] };
+};
+export const updateProfile = async (data: { age?: string; gender?: string; dob?: string; anniversary?: string }) => {
+  const res = await api.post('/users/profile', data);
+  return res.data;
 };
