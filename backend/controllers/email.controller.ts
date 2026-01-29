@@ -58,7 +58,9 @@ export const sendTestEmail = async (req: Request, res: Response) => {
     const discountValue = type === 'anniversary' ? 10 : 15;
 
     // Save to Database
-    const { createCouponInDB } = await import('../services/db.js');
+    const { createCouponInDB, getUserByEmail } = await import('../services/db.js');
+    const user = await getUserByEmail(email);
+
     await createCouponInDB({
       code,
       type: 'percentage',
@@ -69,7 +71,7 @@ export const sendTestEmail = async (req: Request, res: Response) => {
       isActive: true,
       createdAt: new Date().toISOString(),
       expiresAt: expiryDate.toISOString(),
-      userId: 'test-user' // Or leave undefined if global
+      userId: user ? user.id : undefined // Link to user if found, in-memory global fallback
     });
 
     const couponDetails = {

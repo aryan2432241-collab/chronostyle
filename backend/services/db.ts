@@ -367,6 +367,12 @@ export const updateUser = async (uid: string, updates: Record<string, any>) => {
   usersCache.clear();
 };
 
+export const getUserByEmail = async (email: string): Promise<User | null> => {
+  // Try to find in cache first
+  const allUsers = await getAllUsers();
+  return allUsers.find(u => u.email === email) || null;
+};
+
 
 // --- SYSTEM & GOVERNANCE ---
 

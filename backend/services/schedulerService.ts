@@ -141,13 +141,6 @@ export const checkAndSendWishes = async (manualTrigger = false) => {
 };
 
 export const initScheduler = () => {
-    // Schedule task for 09:10 PM IST daily
-    cron.schedule('10 21 * * *', async () => {
-        logger.info('⏰ [Scheduler] Running Daily Email Automation Check...');
-        await checkAndSendWishes();
-    }, {
-        timezone: "Asia/Kolkata"
-    });
-
-    logger.info('⏰ [Scheduler] Email Automation Scheduled (Daily 09:10 PM IST)');
+    // Scheduler is disabled as per requirement for Real-Time only checks.
+    logger.info('⏰ [Scheduler] Daily Automation is DISABLED. Real-time triggers are active.');
 };
