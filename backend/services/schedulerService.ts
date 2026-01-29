@@ -119,7 +119,10 @@ export const checkAndSendWishes = async (manualTrigger = false) => {
 
     try {
         const settings = await getSystemSettings();
-        if (!manualTrigger && (!settings.emailAutomation || !settings.emailAutomation.enabled)) {
+        // Default to ENABLED if config is missing or undefined (Fail Open)
+        const isEnabled = settings.emailAutomation?.enabled !== false;
+
+        if (!manualTrigger && !isEnabled) {
             logger.info(`[Scheduler] Skipped: Email automation is disabled.`);
             return { success: true, message: 'Automation Disabled', sentCount: 0 };
         }

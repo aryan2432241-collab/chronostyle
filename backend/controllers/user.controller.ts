@@ -48,7 +48,10 @@ export const updateProfile = async (req: Request, res: Response) => {
         const currentUserData = { id: user.uid, ...userDoc.data() } as any;
 
         const settings = await getSystemSettings();
-        if (settings.emailAutomation?.enabled) {
+        // Default to ENABLED if config is missing or undefined
+        const isEnabled = settings.emailAutomation?.enabled !== false;
+
+        if (isEnabled) {
             logger.info(`[Profile] Checking wishes for ${user.email} (DOB: ${updates.dob || currentUserData.dob})...`);
             const sent = await processUserWishes(currentUserData, settings);
             if (sent > 0) logger.info(`[Profile] ✨ Real-time wish sent to ${user.email}!`);
