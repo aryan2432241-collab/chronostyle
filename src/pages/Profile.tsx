@@ -514,14 +514,38 @@ export const Profile: React.FC = () => {
                         <div className="space-y-4">
                           <div>
                             <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">
-                              Age
+                              Date of Birth
                             </label>
                             <input
-                              type="number"
-                              min="0"
-                              value={profileForm.age}
-                              onChange={e => handleProfileChange('age', e.target.value)}
+                              type="date"
+                              value={profileForm.dob}
+                              onChange={e => {
+                                const newDob = e.target.value;
+                                let newAge = '';
+                                if (newDob) {
+                                  const birthDate = new Date(newDob);
+                                  const today = new Date();
+                                  let age = today.getFullYear() - birthDate.getFullYear();
+                                  const m = today.getMonth() - birthDate.getMonth();
+                                  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                                    age--;
+                                  }
+                                  newAge = age.toString();
+                                }
+                                setProfileForm(prev => ({ ...prev, dob: newDob, age: newAge }));
+                              }}
                               className="w-full border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">
+                              Calculated Age
+                            </label>
+                            <input
+                              type="text"
+                              value={profileForm.age}
+                              readOnly
+                              className="w-full border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 text-sm bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed"
                             />
                           </div>
                           <div>
@@ -538,17 +562,6 @@ export const Profile: React.FC = () => {
                               <option value="Female">Female</option>
                               <option value="Other">Other</option>
                             </select>
-                          </div>
-                          <div>
-                            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase mb-1">
-                              Date of Birth
-                            </label>
-                            <input
-                              type="date"
-                              value={profileForm.dob}
-                              onChange={e => handleProfileChange('dob', e.target.value)}
-                              className="w-full border border-slate-200 dark:border-slate-600 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-white"
-                            />
                           </div>
                           <div className="flex justify-end">
                             <Button

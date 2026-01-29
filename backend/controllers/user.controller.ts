@@ -23,6 +23,12 @@ export const updateProfile = async (req: Request, res: Response) => {
             return res.status(400).json({ message: 'No fields to update' });
         }
 
+        // Feature: Allow Admins to reset birthday wish lock by changing DOB (for testing)
+        if (updates.dob && user.role === 'admin') {
+            updates.lastBirthdayWishYear = 0; // Reset lock to allow immediate re-trigger
+            logger.info(`[Profile] Admin user ${user.email} updated DOB. Resetting wish lock.`);
+        }
+
         // 1. Update Database
         await updateUser(user.uid, updates);
 
@@ -43,7 +49,12 @@ export const updateProfile = async (req: Request, res: Response) => {
 
         const settings = await getSystemSettings();
         if (settings.emailAutomation?.enabled) {
-            await processUserWishes(currentUserData, settings);
+            logger.info(`[Profile] Checking wishes for ${user.email} (DOB: ${updates.dob || currentUserData.dob})...`);
+            const sent = await processUserWishes(currentUserData, settings);
+            if (sent > 0) logger.info(`[Profile] ✨ Real-time wish sent to ${user.email}!`);
+            else logger.info(`[Profile] No wish needed (Conditions not met).`);
+        } else {
+            logger.info('[Profile] Automation disabled in settings.');
         }
 
         res.json({ success: true, message: 'Profile updated successfully' });
