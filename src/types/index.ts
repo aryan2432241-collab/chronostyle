@@ -19,6 +19,32 @@ export interface Product {
   reviews?: number;
 }
 
+// Lens Selection Types
+
+export interface LensFeature {
+  id: string;
+  name: string;
+  description?: string;
+}
+
+export interface LensPackage {
+  id: string;
+  name: string;
+  price: number;
+  description: string;
+  features: string[]; // List of feature IDs or names
+  recommendedFor?: string;
+  isBestSeller?: boolean;
+}
+
+export interface VisionType {
+  id: 'single_vision' | 'bifocal' | 'zero_power' | 'frame_only';
+  name: string;
+  description: string;
+  packages: LensPackage[];
+}
+
+// Retain legacy LensOption for backward compatibility if needed, but we will migrate away
 export interface LensOption {
   id: string;
   name: string;
@@ -53,7 +79,8 @@ export interface HomeCategory {
 // Separate CartItem (Frontend state) vs OrderItem (Backend persistence)
 export interface CartItem extends Product {
   quantity: number;
-  selectedLens?: LensOption;
+  selectedLens?: LensOption; // Legacy / Simple Power
+  selectedLensPackage?: LensPackage; // New Hierarchical Lens
   // File object cannot be sent to backend directly via JSON, so we handle it separately in upload logic
   prescriptionFile?: File | null;
   manualPrescription?: ManualPrescription | null;

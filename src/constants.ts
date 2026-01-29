@@ -1,135 +1,105 @@
-import { Product, LensOption } from './types/index.js';
+import { Product, LensOption, VisionType } from './types/index.js';
 
-// --- HELPER DATA FOR GENERATION ---
-const ADJECTIVES = [
-  'Urban', 'Classic', 'Retro', 'Modern', 'Elite', 'Prime', 'Neo', 'Tech', 
-  'Bold', 'Sleek', 'Air', 'Pro', 'Vista', 'Swift', 'Grand', 'Luxe', 
-  'Smart', 'Cool', 'Vintage', 'Metro', 'Fusion', 'Nova', 'Zen', 'Hyper'
-];
+// ... (existing helper data)
 
-const NOUNS = [
-  'Horizon', 'Pilot', 'Wayfarer', 'Scholar', 'Vision', 'Sight', 'Spectra', 
-  'Frame', 'Lens', 'View', 'Focus', 'Ranger', 'Scout', 'Master', 'Ace', 
-  'Drifter', 'Voyager', 'Nomad', 'Maverick', 'Legend', 'Icon', 'Glide'
-];
-
-const SHAPES: ('round' | 'square' | 'aviator' | 'cat-eye' | 'rectangle')[] = 
-  ['round', 'square', 'aviator', 'cat-eye', 'rectangle'];
-
-const CATEGORIES: ('men' | 'women' | 'unisex' | 'kids')[] = 
-  ['men', 'women', 'unisex', 'men', 'women', 'unisex', 'kids']; // Weighted mix
-
-const COLORS = ['Black', 'Gold', 'Silver', 'Tortoise', 'Gunmetal', 'Blue', 'Transparent', 'Rose Gold'];
-
-// --- GENERATOR FUNCTION ---
-export const generateProducts = (count: number): Product[] => {
-  const products: Product[] = [];
-  
-  // Add specific featured items first (High Quality manually defined)
-  products.push(
-    {
-      id: 'featured_1',
-      name: 'OptiStyle Horizon Pro',
-      price: 1,
-      category: 'men',
-      type: 'eyeglasses',
-      shape: 'rectangle',
-      rating: 4.9,
-      image: 'https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&q=80&w=800',
-      description: 'Our signature lightweight titanium frames. Perfect for office wear.',
-      colors: ['Black', 'Gunmetal'],
-      stock: 15
-    },
-    {
-      id: 'featured_2',
-      name: 'Bella Vista Luxe',
-      price: 1999,
-      category: 'women',
-      type: 'sunglasses',
-      shape: 'cat-eye',
-      rating: 4.8,
-      image: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&q=80&w=800',
-      description: 'Oversized statement sunglasses with polarized protection.',
-      colors: ['Tortoise', 'Black'],
-      stock: 20
-    },
-    {
-        id: 'featured_3',
-        name: 'Scholar Round Classic',
-        price: 999,
-        category: 'unisex',
-        type: 'eyeglasses',
-        shape: 'round',
-        rating: 4.7,
-        image: 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=800',
-        description: 'The intellectual look. Harry Potter style frames for the modern genius.',
-        colors: ['Gold', 'Black'],
-        stock: 10
-    },
-    {
-      id: 'featured_4',
-      name: 'AquaSoft Daily Comfort',
-      price: 1200,
-      category: 'unisex',
-      type: 'contact-lenses',
-      shape: 'round',
-      rating: 4.8,
-      image: 'https://images.unsplash.com/photo-1629452033622-793d562479e3?auto=format&fit=crop&q=80&w=800',
-      description: 'Daily disposable contact lenses for maximum hydration and comfort.',
-      colors: ['Transparent'],
-      stock: 50
-    }
-  );
-
-  // Generate remaining
-  for (let i = 0; i < count; i++) {
-    const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
-    const category = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
-    
-    const rand = Math.random();
-    let type: 'eyeglasses' | 'sunglasses' | 'contact-lenses' = 'eyeglasses';
-    if (rand > 0.85) type = 'contact-lenses';
-    else if (rand > 0.6) type = 'sunglasses';
-
-    const adj = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)];
-    const noun = NOUNS[Math.floor(Math.random() * NOUNS.length)];
-    const price = Math.floor(Math.random() * (35 - 5) + 5) * 100 + 99; // 599 to 3599 roughly
-    
-    // Deterministic random image based on shape/type
-    let image = '';
-    if (type === 'sunglasses') {
-        image = `https://source.unsplash.com/random/800x600/?sunglasses,${shape},fashion&sig=${i}`;
-        // Fallback to picsum if unsplash source is flaky or strict
-        if (i % 2 === 0) image = 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&q=80&w=800';
-        else image = 'https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&q=80&w=800';
-    } else if (type === 'contact-lenses') {
-        image = 'https://images.unsplash.com/photo-1629452033622-793d562479e3?auto=format&fit=crop&q=80&w=800';
-    } else {
-        if (category === 'men') image = 'https://images.unsplash.com/photo-1563907572-c28383a1529c?auto=format&fit=crop&q=80&w=800';
-        else if (category === 'women') image = 'https://images.unsplash.com/photo-1614713568917-41a9705a6875?auto=format&fit=crop&q=80&w=800';
-        else image = 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&q=80&w=800';
-    }
-
-    products.push({
-      id: `gen_${i}`,
-      name: `${adj} ${noun} ${shape.charAt(0).toUpperCase() + shape.slice(1)}`,
-      price: price,
-      category: category,
-      type: type,
-      shape: shape,
-      rating: parseFloat((4 + Math.random()).toFixed(1)),
-      image: `${image}&random=${i}`, // Cache buster
-      description: `Premium ${type} designed for ${category}. Features durable hinges and ${Math.random() > 0.5 ? 'matte' : 'glossy'} finish.`,
-      colors: COLORS.slice(Math.floor(Math.random() * 3), Math.floor(Math.random() * 3) + 3),
-      stock: Math.floor(Math.random() * 50) + 1
-    });
+export const VISION_TYPES: VisionType[] = [
+  {
+    id: 'zero_power',
+    name: 'Zero Power',
+    description: 'For style or protection. No prescription needed.',
+    packages: [
+      {
+        id: 'zero_basic',
+        name: 'Anti-Glare Basic',
+        price: 500,
+        description: 'Standard anti-glare lenses.',
+        features: ['Anti-Glare Coating', 'Scratch Resistant', 'UV Protection'],
+      },
+      {
+        id: 'zero_blue',
+        name: 'Blu-Cut Computer',
+        price: 800,
+        description: 'Blocks harmful blue light from digital screens.',
+        features: ['Blue Light Filter', 'Anti-Glare', 'UV 400 Protection', 'Dust Repellent'],
+        isBestSeller: true
+      }
+    ]
+  },
+  {
+    id: 'single_vision',
+    name: 'Single Vision',
+    description: 'For distance OR near vision (Myopia/Hyperopia).',
+    packages: [
+      {
+        id: 'single_basic',
+        name: 'Clear Standard',
+        price: 700,
+        description: 'Basic prescription lenses.',
+        features: ['Scratch Resistant', 'Standard Index 1.56']
+      },
+      {
+        id: 'single_anti_glare',
+        name: 'Premium Anti-Glare',
+        price: 1200,
+        description: 'Reduces reflections for clearer vision.',
+        features: ['Anti-Glare Coating', 'Smudge Resistant', 'UV Protection', '1 Year Warranty'],
+        isBestSeller: true
+      },
+      {
+        id: 'single_blue',
+        name: 'Blu-Cut Digital',
+        price: 1500,
+        description: 'Essential for computer & phone users.',
+        features: ['Blue Light Block', 'Anti-Glare', 'UV 400', 'Water Repellent']
+      },
+      {
+        id: 'single_photo',
+        name: 'Photochromic',
+        price: 2000,
+        description: 'Light-adaptive: Dark outside, clear inside.',
+        features: ['Auto-Tint', 'Anti-Glare', 'UV 400']
+      }
+    ]
+  },
+  {
+    id: 'bifocal',
+    name: 'Bifocal / Progressive',
+    description: 'For both distance AND reading.',
+    packages: [
+      {
+        id: 'prog_basic',
+        name: 'Standard Bifocal',
+        price: 2000,
+        description: 'Traditional lined bifocals.',
+        features: ['Distance & Near', 'Scratch Resistant']
+      },
+      {
+        id: 'prog_premium',
+        name: 'Premium Progressive',
+        price: 3500,
+        description: 'No visible line. Smooth transition.',
+        features: ['Wide Corridor', 'Anti-Glare', 'Digital Surfacing', 'Thin Lenses'],
+        isBestSeller: true
+      }
+    ]
+  },
+  {
+    id: 'frame_only',
+    name: 'Frame Only',
+    description: 'Buy just the frame. No lenses included.',
+    packages: [
+      {
+        id: 'frame_only_pkg',
+        name: 'Frame Only',
+        price: 0,
+        description: 'Demo lenses only.',
+        features: ['Original Demo Lenses']
+      }
+    ]
   }
+];
 
-  return products;
-};
-
-export const PRODUCTS: Product[] = [];
-
+// Legacy Support (Mapping new structure to old flat list for backward compatibility if needed)
 export const LENS_OPTIONS: LensOption[] = [
   { id: 'frame_only', name: 'Frame Only', price: 0, description: 'No power. Just style.' },
   { id: 'single_vision', name: 'Single Vision (Power)', price: 500, description: 'For distance or reading. Standard Index 1.56.' },

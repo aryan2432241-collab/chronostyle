@@ -6,8 +6,8 @@ import { Button } from '../components/Button';
 import { useNavigate } from 'react-router-dom';
 import { saveUserAddress } from '../services/addressService';
 import { api, downloadOrderInvoice } from '../services/api';
-import { 
-  CheckCircle, AlertTriangle, ShieldCheck, CreditCard, Banknote, 
+import {
+  CheckCircle, AlertTriangle, ShieldCheck, CreditCard, Banknote,
   ChevronDown, ChevronUp, Truck, Download, MessageCircle, Save, Loader
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -33,19 +33,19 @@ export const Checkout: React.FC = () => {
   const { state, dispatch } = useCart();
   const { user, uid } = useAuth();
   const navigate = useNavigate();
-  
+
   const [loading, setLoading] = useState(false);
   const [paymentStatus, setPaymentStatus] = useState<'idle' | 'success' | 'failed'>('idle');
   const [orderId, setOrderId] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showMobileSummary, setShowMobileSummary] = useState(false);
-  
+
   const [paymentMethod, setPaymentMethod] = useState<'ONLINE' | 'COD'>('ONLINE');
   const [selectedSavedAddressId, setSelectedSavedAddressId] = useState<string | null>(null);
   const [saveNewAddress, setSaveNewAddress] = useState(true);
   const [setAsDefault, setSetAsDefault] = useState(false);
 
-  const [deliveryInfo, setDeliveryInfo] = useState<{available: boolean, message: string, type?: string, cod?: boolean} | null>(null);
+  const [deliveryInfo, setDeliveryInfo] = useState<{ available: boolean, message: string, type?: string, cod?: boolean } | null>(null);
   const [checkingDelivery, setCheckingDelivery] = useState(false);
 
   const [orderItems, setOrderItems] = useState<CartItem[]>(state.items);
@@ -89,11 +89,11 @@ export const Checkout: React.FC = () => {
           setDeliveryInfo(data);
           // If COD not available but selected, switch to ONLINE
           if (data.available && !data.cod && paymentMethod === 'COD') {
-             setPaymentMethod('ONLINE');
+            setPaymentMethod('ONLINE');
           }
         } catch (e) {
-           console.error("Delivery check failed", e);
-           setDeliveryInfo(null);
+          console.error("Delivery check failed", e);
+          setDeliveryInfo(null);
         } finally {
           setCheckingDelivery(false);
         }
@@ -108,42 +108,42 @@ export const Checkout: React.FC = () => {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    
+
     // Clear error for this field
     if (errors[name as keyof CheckoutForm]) {
-      setErrors(prev => { 
-        const n = {...prev}; 
-        delete n[name as keyof CheckoutForm]; 
-        return n; 
+      setErrors(prev => {
+        const n = { ...prev };
+        delete n[name as keyof CheckoutForm];
+        return n;
       });
     }
-    
+
     // If user types manually, deselect saved address
     if (selectedSavedAddressId) setSelectedSavedAddressId(null);
   };
 
   const handleAddressSelect = (suggestion: any) => {
-      setFormData(prev => ({
-          ...prev,
-          address: suggestion.main_text || suggestion.description.split(',')[0],
-          city: suggestion.city || prev.city,
-          state: suggestion.state || prev.state,
-          zip: suggestion.zip || prev.zip
-      }));
+    setFormData(prev => ({
+      ...prev,
+      address: suggestion.main_text || suggestion.description.split(',')[0],
+      city: suggestion.city || prev.city,
+      state: suggestion.state || prev.state,
+      zip: suggestion.zip || prev.zip
+    }));
   };
 
   const handleSavedAddressSelect = (addr: Address) => {
-      setSelectedSavedAddressId(addr.id);
-      setFormData({
-          firstName: addr.name.split(' ')[0] || '',
-          lastName: addr.name.split(' ')[1] || '',
-          phone: addr.phone,
-          address: addr.street,
-          city: addr.city,
-          state: addr.state,
-          zip: addr.zip,
-          email: formData.email // Keep email from auth or current input
-      });
+    setSelectedSavedAddressId(addr.id);
+    setFormData({
+      firstName: addr.name.split(' ')[0] || '',
+      lastName: addr.name.split(' ')[1] || '',
+      phone: addr.phone,
+      address: addr.street,
+      city: addr.city,
+      state: addr.state,
+      zip: addr.zip,
+      email: formData.email // Keep email from auth or current input
+    });
   };
 
   const handleApplyCoupon = async () => {
@@ -158,9 +158,9 @@ export const Checkout: React.FC = () => {
     setCouponError(null);
 
     try {
-      const { data } = await api.post('/coupons/validate', { 
-        code, 
-        orderAmount: cartTotal 
+      const { data } = await api.post('/coupons/validate', {
+        code,
+        orderAmount: cartTotal
       });
 
       if (data.valid) {
@@ -188,12 +188,12 @@ export const Checkout: React.FC = () => {
     if (!formData.zip || formData.zip.length !== 6) newErrors.zip = "6-digit Pincode required";
     if (!formData.city) newErrors.city = "City is required";
     if (!formData.state) newErrors.state = "State is required";
-    
+
     // Logical Validation
     if (deliveryInfo && !deliveryInfo.available) {
-        newErrors.zip = "Delivery not available to this PIN";
+      newErrors.zip = "Delivery not available to this PIN";
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -201,8 +201,8 @@ export const Checkout: React.FC = () => {
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
 
     setLoading(true);
@@ -210,20 +210,20 @@ export const Checkout: React.FC = () => {
 
     // Save address if new and requested
     if (uid && saveNewAddress && !selectedSavedAddressId) {
-        try {
-            await saveUserAddress(uid, {
-                name: `${formData.firstName} ${formData.lastName}`,
-                phone: formData.phone,
-                street: formData.address,
-                city: formData.city,
-                state: formData.state,
-                zip: formData.zip,
-                isDefault: setAsDefault
-            });
-        } catch (e) {
-            console.error("Failed to save address", e);
-            // Non-blocking error
-        }
+      try {
+        await saveUserAddress(uid, {
+          name: `${formData.firstName} ${formData.lastName}`,
+          phone: formData.phone,
+          street: formData.address,
+          city: formData.city,
+          state: formData.state,
+          zip: formData.zip,
+          isDefault: setAsDefault
+        });
+      } catch (e) {
+        console.error("Failed to save address", e);
+        // Non-blocking error
+      }
     }
 
     const result = await startPayment({
@@ -247,7 +247,7 @@ export const Checkout: React.FC = () => {
       setErrorMsg(result.error || "Payment failed. Please try again.");
     }
   };
-  
+
   const retryPayment = async () => {
     setLoading(true);
     setErrorMsg(null);
@@ -277,307 +277,307 @@ export const Checkout: React.FC = () => {
   };
 
   const handleWhatsAppConfirm = () => {
-      const message = `Hi OptiStyle, I confirm my order #${orderId}. Delivery to: ${formData.firstName}, ${formData.address}, ${formData.city} - ${formData.zip}. Contact: ${formData.phone}`;
-      const url = `https://wa.me/918005343226?text=${encodeURIComponent(message)}`;
-      window.open(url, '_blank');
+    const message = `Hi OptiStyle, I confirm my order #${orderId}. Delivery to: ${formData.firstName}, ${formData.address}, ${formData.city} - ${formData.zip}. Contact: ${formData.phone}`;
+    const url = `https://wa.me/918005343226?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank');
   };
 
   const handleDownloadInvoice = () => {
-      if (!orderId) return;
-      downloadOrderInvoice(orderId);
+    if (!orderId) return;
+    downloadOrderInvoice(orderId);
   };
 
   const handleFinish = () => {
-      dispatch({ type: 'CLEAR_CART' });
-      navigate('/');
+    dispatch({ type: 'CLEAR_CART' });
+    navigate('/');
   };
 
   // --- SUCCESS VIEW ---
   if (paymentStatus === 'success') {
-      return (
-        <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4">
-            <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }} 
-                animate={{ opacity: 1, scale: 1 }} 
-                className="bg-white dark:bg-slate-800 max-w-md w-full rounded-2xl shadow-xl p-8 text-center"
-            >
-                <motion.div 
-                    initial={{ scale: 0 }} 
-                    animate={{ scale: 1 }} 
-                    transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                    className="w-20 h-20 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center text-green-600 dark:text-green-400 mx-auto mb-6"
-                >
-                    <CheckCircle className="w-10 h-10" />
-                </motion.div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Order Confirmed!</h1>
-                <p className="text-slate-500 dark:text-slate-400 mb-6">
-                    Thank you, {formData.firstName}.<br/>
-                    Your order <span className="font-mono font-bold text-slate-900 dark:text-white">#{orderId}</span> has been placed and your order details have been emailed.<br/>
-                    If you do not see the email, check your Spam/Promotions folder and mark it as &quot;Not spam&quot; to keep future updates in your inbox.
-                </p>
-                
-                <div className="space-y-3">
-                    <Button onClick={handleWhatsAppConfirm} className="w-full bg-[#25D366] hover:bg-[#128C7E] flex items-center justify-center gap-2">
-                        <MessageCircle className="w-5 h-5" /> Confirm via WhatsApp
-                    </Button>
-                    
-                    <Button onClick={handleDownloadInvoice} variant="outline" className="w-full flex items-center justify-center gap-2 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700">
-                        <Download className="w-4 h-4" /> Download Invoice
-                    </Button>
-                    <Button onClick={handleFinish} variant="ghost" className="w-full dark:text-slate-400 dark:hover:text-white">
-                        Continue Shopping
-                    </Button>
-                </div>
-            </motion.div>
-        </div>
-      );
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-900 flex items-center justify-center p-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="bg-white dark:bg-slate-800 max-w-md w-full rounded-2xl shadow-xl p-8 text-center"
+        >
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 200, damping: 15 }}
+            className="w-20 h-20 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center text-green-600 dark:text-green-400 mx-auto mb-6"
+          >
+            <CheckCircle className="w-10 h-10" />
+          </motion.div>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Order Confirmed!</h1>
+          <p className="text-slate-500 dark:text-slate-400 mb-6">
+            Thank you, {formData.firstName}.<br />
+            Your order <span className="font-mono font-bold text-slate-900 dark:text-white">#{orderId}</span> has been placed and your order details have been emailed.<br />
+            If you do not see the email, check your Spam/Promotions folder and mark it as &quot;Not spam&quot; to keep future updates in your inbox.
+          </p>
+
+          <div className="space-y-3">
+            <Button onClick={handleWhatsAppConfirm} className="w-full bg-[#25D366] hover:bg-[#128C7E] flex items-center justify-center gap-2">
+              <MessageCircle className="w-5 h-5" /> Confirm via WhatsApp
+            </Button>
+
+            <Button onClick={handleDownloadInvoice} variant="outline" className="w-full flex items-center justify-center gap-2 dark:border-slate-600 dark:text-slate-300 dark:hover:bg-slate-700">
+              <Download className="w-4 h-4" /> Download Invoice
+            </Button>
+            <Button onClick={handleFinish} variant="ghost" className="w-full dark:text-slate-400 dark:hover:text-white">
+              Continue Shopping
+            </Button>
+          </div>
+        </motion.div>
+      </div>
+    );
   }
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900 pb-24 md:pb-12 transition-colors duration-300">
-      <SEO 
+      <SEO
         title="Checkout | Secure Payment"
         description="Complete your purchase securely at OptiStyle. Multiple payment options available including UPI, Cards and COD."
         url="https://optistyle.com/checkout"
       />
       <header className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 sticky top-0 z-30 transition-colors duration-300">
-          <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-              <h1 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-green-600 dark:text-green-400" /> Secure Checkout
-              </h1>
-              <span className="text-sm text-slate-500 dark:text-slate-400 hidden sm:block">Step 2 of 2</span>
-          </div>
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+          <h1 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-green-600 dark:text-green-400" /> Secure Checkout
+          </h1>
+          <span className="text-sm text-slate-500 dark:text-slate-400 hidden sm:block">Step 2 of 2</span>
+        </div>
       </header>
 
       <div className="max-w-4xl mx-auto px-4 py-6 md:py-10">
         <div className="flex flex-col gap-8">
-          
+
           <div className="w-full space-y-6">
             <AnimatePresence>
-                {paymentStatus === 'failed' && (
-                <motion.div 
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, height: 0 }}
-                    className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 rounded-xl flex items-start gap-3"
+              {paymentStatus === 'failed' && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, height: 0 }}
+                  className="p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 rounded-xl flex items-start gap-3"
                 >
-                    <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" /> 
-                    <div>
-                        <p className="font-bold text-sm">Transaction Failed</p>
-                        <p className="text-sm">{errorMsg}</p>
-                        <div className="mt-3 flex flex-wrap gap-2">
-                            <Button 
-                              type="button" 
-                              variant="outline" 
-                              onClick={retryPayment}
-                              loading={loading}
-                              className="dark:border-red-800 dark:text-red-300 dark:hover:bg-red-900/30"
-                            >
-                              Retry Payment
-                            </Button>
-                            <Button 
-                              type="button" 
-                              onClick={payWithCOD}
-                              loading={loading}
-                              className="bg-red-600 hover:bg-red-700 text-white border-none"
-                            >
-                              Switch to COD
-                            </Button>
-                        </div>
+                  <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="font-bold text-sm">Transaction Failed</p>
+                    <p className="text-sm">{errorMsg}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={retryPayment}
+                        loading={loading}
+                        className="dark:border-red-800 dark:text-red-300 dark:hover:bg-red-900/30"
+                      >
+                        Retry Payment
+                      </Button>
+                      <Button
+                        type="button"
+                        onClick={payWithCOD}
+                        loading={loading}
+                        className="bg-red-600 hover:bg-red-700 text-white border-none"
+                      >
+                        Switch to COD
+                      </Button>
                     </div>
+                  </div>
                 </motion.div>
-                )}
+              )}
             </AnimatePresence>
 
             <form id="checkout-form" onSubmit={handleCheckout} className="space-y-8">
-                <section className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-xs">1</div>
-                        Delivery Details
-                    </h2>
-                    
-                    {uid && (
-                        <SavedAddressList 
-                            userId={uid} 
-                            selectedId={selectedSavedAddressId || undefined}
-                            onSelect={handleSavedAddressSelect}
-                            onAddNew={() => {
-                                setSelectedSavedAddressId(null);
-                                setFormData({
-                                  firstName: user?.name?.split(' ')[0] || '',
-                                  lastName: user?.name?.split(' ')[1] || '',
-                                  address: '',
-                                  city: '',
-                                  state: '',
-                                  zip: '',
-                                  email: user?.email || formData.email,
-                                  phone: ''
-                                });
-                            }}
-                        />
-                    )}
-                    
-                    {(!uid || !selectedSavedAddressId) && (
-                        <div className="grid grid-cols-2 gap-3">
-                            <InputGroup label="First Name" name="firstName" value={formData.firstName} onChange={handleInputChange} error={errors.firstName} />
-                            <InputGroup label="Last Name" name="lastName" value={formData.lastName} onChange={handleInputChange} error={errors.lastName} />
-                            
-                            <div className="col-span-2">
-                                <InputGroup 
-                                    label="Phone Number" 
-                                    name="phone" 
-                                    type="tel" 
-                                    value={formData.phone} 
-                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                        const val = e.target.value.replace(/\D/g, '').slice(0, 10);
-                                        setFormData(prev => ({...prev, phone: val}));
-                                    }} 
-                                    prefix="+91"
-                                    error={errors.phone}
-                                    inputMode="numeric"
-                                />
-                            </div>
+              <section className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-xs">1</div>
+                  Delivery Details
+                </h2>
 
-                            <div className="col-span-2">
-                                <AddressAutocomplete 
-                                    name="address"
-                                    value={formData.address}
-                                    onChange={(val) => setFormData(prev => ({...prev, address: val}))}
-                                    onSelect={handleAddressSelect}
-                                    placeholder="Start typing address..."
-                                    error={errors.address}
-                                />
-                            </div>
+                {uid && (
+                  <SavedAddressList
+                    userId={uid}
+                    selectedId={selectedSavedAddressId || undefined}
+                    onSelect={handleSavedAddressSelect}
+                    onAddNew={() => {
+                      setSelectedSavedAddressId(null);
+                      setFormData({
+                        firstName: user?.name?.split(' ')[0] || '',
+                        lastName: user?.name?.split(' ')[1] || '',
+                        address: '',
+                        city: '',
+                        state: '',
+                        zip: '',
+                        email: user?.email || formData.email,
+                        phone: ''
+                      });
+                    }}
+                  />
+                )}
 
-                            <div>
-                                <InputGroup 
-                                    label="Pincode" 
-                                    name="zip" 
-                                    value={formData.zip} 
-                                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                                        const val = e.target.value.replace(/\D/g, '').slice(0, 6);
-                                        setFormData(prev => ({...prev, zip: val}));
-                                    }} 
-                                    error={errors.zip}
-                                    inputMode="numeric"
-                                    isLoading={checkingDelivery}
-                                />
-                                {deliveryInfo && (
-                                    <motion.div 
-                                        initial={{ opacity: 0, height: 0 }}
-                                        animate={{ opacity: 1, height: 'auto' }}
-                                        className={`mt-2 text-xs font-bold flex items-center gap-1.5 ${deliveryInfo.available ? 'text-green-600' : 'text-red-600'}`}
-                                    >
-                                        {deliveryInfo.available ? <CheckCircle className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
-                                        {deliveryInfo.message}
-                                    </motion.div>
-                                )}
-                            </div>
-                            
-                            <InputGroup label="City" name="city" value={formData.city} onChange={handleInputChange} error={errors.city} />
-                            
-                            <InputGroup label="State" name="state" value={formData.state} onChange={handleInputChange} error={errors.state} />
+                {(!uid || !selectedSavedAddressId) && (
+                  <div className="grid grid-cols-2 gap-3">
+                    <InputGroup label="First Name" name="firstName" value={formData.firstName} onChange={handleInputChange} error={errors.firstName} />
+                    <InputGroup label="Last Name" name="lastName" value={formData.lastName} onChange={handleInputChange} error={errors.lastName} />
 
-                            <InputGroup label="Email Address" name="email" type="email" value={formData.email} onChange={handleInputChange} />
-
-                            {uid && !selectedSavedAddressId && (
-                                <div className="col-span-2">
-                                    <label className="flex items-center gap-2 cursor-pointer group">
-                                        <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${saveNewAddress ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
-                                            {saveNewAddress && <Save className="w-3 h-3" />}
-                                        </div>
-                                        <input type="checkbox" className="hidden" checked={saveNewAddress} onChange={() => setSaveNewAddress(!saveNewAddress)} />
-                                    <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200">Save this address for next time</span>
-                                </label>
-                                <label className="flex items-center gap-2 cursor-pointer group mt-2">
-                                    <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${setAsDefault ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
-                                        {setAsDefault && <CheckCircle className="w-3 h-3" />}
-                                    </div>
-                                    <input type="checkbox" className="hidden" checked={setAsDefault} onChange={() => setSetAsDefault(!setAsDefault)} />
-                                    <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200">Set as default address</span>
-                                </label>
-                            </div>
-                        )}
-                        </div>
-                    )}
-                </section>
-
-                <section className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
-                    <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-xs">2</div>
-                        Payment Method
-                    </h2>
-
-                    <div className="space-y-4">
-                        <PaymentOption 
-                            id="ONLINE"
-                            title="Pay Online"
-                            description="UPI, Cards, NetBanking, Wallet"
-                            icon={CreditCard}
-                            selected={paymentMethod === 'ONLINE'}
-                            onSelect={() => setPaymentMethod('ONLINE')}
-                            badge="Fastest"
-                        />
-                        <PaymentOption 
-                            id="COD"
-                            title="Cash on Delivery"
-                            description={deliveryInfo && !deliveryInfo.cod ? "Not available for this pincode" : "Pay with cash or UPI upon delivery"}
-                            icon={Banknote}
-                            selected={paymentMethod === 'COD'}
-                            onSelect={() => setPaymentMethod('COD')}
-                            disabled={deliveryInfo && !deliveryInfo.available ? false : (deliveryInfo && !deliveryInfo.cod)}
-                        />
+                    <div className="col-span-2">
+                      <InputGroup
+                        label="Phone Number"
+                        name="phone"
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          const val = e.target.value.replace(/\D/g, '').slice(0, 10);
+                          setFormData(prev => ({ ...prev, phone: val }));
+                        }}
+                        prefix="+91"
+                        error={errors.phone}
+                        inputMode="numeric"
+                      />
                     </div>
-                </section>
+
+                    <div className="col-span-2">
+                      <AddressAutocomplete
+                        name="address"
+                        value={formData.address}
+                        onChange={(val) => setFormData(prev => ({ ...prev, address: val }))}
+                        onSelect={handleAddressSelect}
+                        placeholder="Start typing address..."
+                        error={errors.address}
+                      />
+                    </div>
+
+                    <div>
+                      <InputGroup
+                        label="Pincode"
+                        name="zip"
+                        value={formData.zip}
+                        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                          const val = e.target.value.replace(/\D/g, '').slice(0, 6);
+                          setFormData(prev => ({ ...prev, zip: val }));
+                        }}
+                        error={errors.zip}
+                        inputMode="numeric"
+                        isLoading={checkingDelivery}
+                      />
+                      {deliveryInfo && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          className={`mt-2 text-xs font-bold flex items-center gap-1.5 ${deliveryInfo.available ? 'text-green-600' : 'text-red-600'}`}
+                        >
+                          {deliveryInfo.available ? <CheckCircle className="w-3 h-3" /> : <AlertTriangle className="w-3 h-3" />}
+                          {deliveryInfo.message}
+                        </motion.div>
+                      )}
+                    </div>
+
+                    <InputGroup label="City" name="city" value={formData.city} onChange={handleInputChange} error={errors.city} />
+
+                    <InputGroup label="State" name="state" value={formData.state} onChange={handleInputChange} error={errors.state} />
+
+                    <InputGroup label="Email Address" name="email" type="email" value={formData.email} onChange={handleInputChange} />
+
+                    {uid && !selectedSavedAddressId && (
+                      <div className="col-span-2">
+                        <label className="flex items-center gap-2 cursor-pointer group">
+                          <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${saveNewAddress ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
+                            {saveNewAddress && <Save className="w-3 h-3" />}
+                          </div>
+                          <input type="checkbox" className="hidden" checked={saveNewAddress} onChange={() => setSaveNewAddress(!saveNewAddress)} />
+                          <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200">Save this address for next time</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer group mt-2">
+                          <div className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${setAsDefault ? 'bg-brand-600 border-brand-600 text-white' : 'border-slate-300 dark:border-slate-600'}`}>
+                            {setAsDefault && <CheckCircle className="w-3 h-3" />}
+                          </div>
+                          <input type="checkbox" className="hidden" checked={setAsDefault} onChange={() => setSetAsDefault(!setAsDefault)} />
+                          <span className="text-sm font-medium text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200">Set as default address</span>
+                        </label>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </section>
+
+              <section className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center text-xs">2</div>
+                  Payment Method
+                </h2>
+
+                <div className="space-y-4">
+                  <PaymentOption
+                    id="ONLINE"
+                    title="Pay Online"
+                    description="UPI, Cards, NetBanking, Wallet"
+                    icon={CreditCard}
+                    selected={paymentMethod === 'ONLINE'}
+                    onSelect={() => setPaymentMethod('ONLINE')}
+                    badge="Fastest"
+                  />
+                  <PaymentOption
+                    id="COD"
+                    title="Cash on Delivery"
+                    description={deliveryInfo && !deliveryInfo.cod ? "Not available for this pincode" : "Pay with cash or UPI upon delivery"}
+                    icon={Banknote}
+                    selected={paymentMethod === 'COD'}
+                    onSelect={() => setPaymentMethod('COD')}
+                    disabled={deliveryInfo && !deliveryInfo.available ? false : (deliveryInfo && !deliveryInfo.cod)}
+                  />
+                </div>
+              </section>
             </form>
           </div>
 
           <div className="w-full">
-             <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
-                <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
-                    <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
-                        <Truck className="w-5 h-5 text-slate-500" /> Order Summary
-                    </h3>
+            <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
+              <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
+                <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
+                  <Truck className="w-5 h-5 text-slate-500" /> Order Summary
+                </h3>
+              </div>
+              <CouponBox
+                couponCode={couponCode}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  if (!e.target.value && appliedCoupon) {
+                    setAppliedCoupon(null);
+                    setCouponCode('');
+                  } else {
+                    setCouponCode(e.target.value);
+                  }
+                  if (couponError) setCouponError(null);
+                }}
+                onApply={handleApplyCoupon}
+                error={couponError}
+                appliedCoupon={appliedCoupon}
+                loading={validatingCoupon}
+              />
+              <SummaryContent
+                items={state.items}
+                subtotal={cartTotal}
+                total={payableTotal}
+                discount={discount}
+                couponCode={appliedCoupon?.code}
+                deliveryInfo={deliveryInfo}
+              />
+              <div className="p-4 border-t border-slate-100 dark:border-slate-700 space-y-3 bg-slate-50 dark:bg-slate-900">
+                <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                  <ShieldCheck className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />
+                  <p>Payments are 100% encrypted and secured by Razorpay.</p>
                 </div>
-                <CouponBox
-                  couponCode={couponCode}
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    if (!e.target.value && appliedCoupon) {
-                      setAppliedCoupon(null);
-                      setCouponCode('');
-                    } else {
-                      setCouponCode(e.target.value);
-                    }
-                    if (couponError) setCouponError(null);
-                  }}
-                  onApply={handleApplyCoupon}
-                  error={couponError}
-                  appliedCoupon={appliedCoupon}
-                  loading={validatingCoupon}
-                />
-                <SummaryContent
-                  items={state.items}
-                  subtotal={cartTotal}
-                  total={payableTotal}
-                  discount={discount}
-                  couponCode={appliedCoupon?.code}
-                  deliveryInfo={deliveryInfo}
-                />
-                <div className="p-4 border-t border-slate-100 dark:border-slate-700 space-y-3 bg-slate-50 dark:bg-slate-900">
-                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                    <ShieldCheck className="w-4 h-4 text-green-600 dark:text-green-400 shrink-0" />
-                    <p>Payments are 100% encrypted and secured by Razorpay.</p>
-                  </div>
-                  <Button 
-                    form="checkout-form"
-                    type="submit" 
-                    className="w-full py-3 text-sm font-semibold shadow-lg shadow-brand-200 dark:shadow-none"
-                    loading={loading}
-                  >
-                    {loading ? 'Processing Order...' : `Pay ₹${payableTotal}`}
-                  </Button>
-                </div>
-             </div>
+                <Button
+                  form="checkout-form"
+                  type="submit"
+                  className="w-full py-3 text-sm font-semibold shadow-lg shadow-brand-200 dark:shadow-none"
+                  loading={loading}
+                >
+                  {loading ? 'Processing Order...' : `Pay ₹${payableTotal}`}
+                </Button>
+              </div>
+            </div>
           </div>
 
         </div>
@@ -590,143 +590,147 @@ export const Checkout: React.FC = () => {
 // --- SUB COMPONENTS ---
 
 const InputGroup: React.FC<any> = ({ label, error, prefix, hint, isLoading, className, ...props }) => (
-    <div className={`space-y-1.5 ${className}`}>
-        <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{label}</label>
-        <div className="relative">
-            {prefix && (
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 font-medium text-sm border-r border-slate-300 dark:border-slate-600 pr-2">
-                    {prefix}
-                </div>
-            )}
-            <input 
-                {...props}
-                className={`w-full p-3 bg-slate-50 dark:bg-slate-800 border rounded-lg outline-none transition-all font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500
+  <div className={`space-y-1.5 ${className}`}>
+    <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">{label}</label>
+    <div className="relative">
+      {prefix && (
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400 font-medium text-sm border-r border-slate-300 dark:border-slate-600 pr-2">
+          {prefix}
+        </div>
+      )}
+      <input
+        {...props}
+        className={`w-full p-3 bg-slate-50 dark:bg-slate-800 border rounded-lg outline-none transition-all font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500
                     ${prefix ? 'pl-14' : ''}
                     ${error ? 'border-red-300 focus:ring-2 focus:ring-red-100 dark:focus:ring-red-900/30' : 'border-slate-200 dark:border-slate-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-50 dark:focus:ring-brand-900/30'}
                     ${props.disabled ? 'opacity-60 cursor-not-allowed' : ''}
                 `}
-            />
-            {isLoading && (
-              <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                <Loader className="w-4 h-4 text-brand-600 dark:text-brand-400 animate-spin" />
-              </div>
-            )}
+      />
+      {isLoading && (
+        <div className="absolute right-3 top-1/2 -translate-y-1/2">
+          <Loader className="w-4 h-4 text-brand-600 dark:text-brand-400 animate-spin" />
         </div>
-        {error && <p className="text-xs text-red-500 dark:text-red-400 font-medium flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> {error}</p>}
-        {hint && !error && <p className={`text-[10px] ${hint.includes('manual') ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'}`}>{hint}</p>}
+      )}
     </div>
+    {error && <p className="text-xs text-red-500 dark:text-red-400 font-medium flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> {error}</p>}
+    {hint && !error && <p className={`text-[10px] ${hint.includes('manual') ? 'text-amber-600 dark:text-amber-400' : 'text-slate-400 dark:text-slate-500'}`}>{hint}</p>}
+  </div>
 );
 
 const CouponBox: React.FC<any> = ({ couponCode, onChange, onApply, error, appliedCoupon, loading }) => (
-    <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 space-y-3">
-        <div className="flex gap-2">
-            <input
-                value={couponCode}
-                onChange={onChange}
-                placeholder="Enter coupon code"
-                disabled={!!appliedCoupon || loading}
-                className="flex-1 text-sm border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 uppercase disabled:opacity-60"
-            />
-            {appliedCoupon ? (
-                 <Button type="button" onClick={() => onChange({ target: { value: '' } })} variant="outline" className="px-4 text-xs">
-                    Remove
-                 </Button>
-            ) : (
-                <Button type="button" onClick={onApply} className="px-4" loading={loading} disabled={!couponCode}>
-                    Apply
-                </Button>
-            )}
-        </div>
-        {error && <p className="text-xs text-red-600 dark:text-red-400 font-medium">{error}</p>}
-        {!error && appliedCoupon && (
-            <p className="text-xs text-green-600 dark:text-green-400 font-medium">
-                Coupon {appliedCoupon.code} applied – you saved ₹{appliedCoupon.discount}
-            </p>
-        )}
+  <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 space-y-3">
+    <div className="flex gap-2">
+      <input
+        value={couponCode}
+        onChange={onChange}
+        placeholder="Enter coupon code"
+        disabled={!!appliedCoupon || loading}
+        className="flex-1 text-sm border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 uppercase disabled:opacity-60"
+      />
+      {appliedCoupon ? (
+        <Button type="button" onClick={() => onChange({ target: { value: '' } })} variant="outline" className="px-4 text-xs">
+          Remove
+        </Button>
+      ) : (
+        <Button type="button" onClick={onApply} className="px-4" loading={loading} disabled={!couponCode}>
+          Apply
+        </Button>
+      )}
     </div>
+    {error && <p className="text-xs text-red-600 dark:text-red-400 font-medium">{error}</p>}
+    {!error && appliedCoupon && (
+      <p className="text-xs text-green-600 dark:text-green-400 font-medium">
+        Coupon {appliedCoupon.code} applied – you saved ₹{appliedCoupon.discount}
+      </p>
+    )}
+  </div>
 );
 
 const PaymentOption: React.FC<any> = ({ title, description, icon: Icon, selected, onSelect, badge, disabled }) => (
-    <div 
-        onClick={!disabled ? onSelect : undefined}
-        className={`relative p-4 rounded-xl border-2 transition-all flex items-center gap-4 group
+  <div
+    onClick={!disabled ? onSelect : undefined}
+    className={`relative p-4 rounded-xl border-2 transition-all flex items-center gap-4 group
             ${disabled ? 'opacity-50 cursor-not-allowed bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700' : 'cursor-pointer'}
-            ${selected 
-                ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/10 shadow-sm' 
-                : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
-            }
+            ${selected
+        ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/10 shadow-sm'
+        : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
+      }
         `}
-    >
-        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0
+  >
+    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0
             ${selected ? 'border-brand-600 dark:border-brand-500' : 'border-slate-300 dark:border-slate-600'}
         `}>
-            {selected && <div className="w-2.5 h-2.5 rounded-full bg-brand-600 dark:bg-brand-500" />}
-        </div>
-        
-        <div className={`p-2 rounded-lg ${selected ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}`}>
-            <Icon className="w-6 h-6" />
-        </div>
-
-        <div className="flex-1">
-            <h3 className={`font-bold text-sm ${selected ? 'text-brand-900 dark:text-brand-100' : 'text-slate-700 dark:text-slate-300'}`}>{title}</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{description}</p>
-        </div>
-
-        {badge && !disabled && (
-            <span className="absolute top-3 right-3 text-[10px] font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
-                {badge}
-            </span>
-        )}
+      {selected && <div className="w-2.5 h-2.5 rounded-full bg-brand-600 dark:bg-brand-500" />}
     </div>
+
+    <div className={`p-2 rounded-lg ${selected ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400' : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'}`}>
+      <Icon className="w-6 h-6" />
+    </div>
+
+    <div className="flex-1">
+      <h3 className={`font-bold text-sm ${selected ? 'text-brand-900 dark:text-brand-100' : 'text-slate-700 dark:text-slate-300'}`}>{title}</h3>
+      <p className="text-xs text-slate-500 dark:text-slate-400">{description}</p>
+    </div>
+
+    {badge && !disabled && (
+      <span className="absolute top-3 right-3 text-[10px] font-bold bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full uppercase tracking-wide">
+        {badge}
+      </span>
+    )}
+  </div>
 );
 
 const SummaryContent: React.FC<any> = ({ items, subtotal, total, discount, couponCode, deliveryInfo }) => (
-    <div className="p-4 bg-white dark:bg-slate-800">
-        <div className="space-y-4 mb-6">
-            {items.map((item: any) => (
-                <div key={`${item.id}-${item.selectedLens?.id}`} className="flex gap-3">
-                    <div className="w-16 h-16 bg-slate-100 dark:bg-slate-700 rounded-md overflow-hidden shrink-0 border border-slate-200 dark:border-slate-600">
-                        <img src={item.image} alt="" className="w-full h-full object-cover" />
-                    </div>
-                    <div className="flex-1 min-w-0">
-                        <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{item.name}</p>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{item.selectedLens?.name}</p>
-                        <div className="flex justify-between items-center">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Qty: {item.quantity}</span>
-                            <span className="text-sm font-bold text-slate-900 dark:text-white">₹{(item.price + (item.selectedLens?.price || 0)) * item.quantity}</span>
-                        </div>
-                    </div>
-                </div>
-            ))}
-        </div>
-        
-        <div className="space-y-2 border-t border-slate-100 dark:border-slate-700 pt-4 text-sm">
-            <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                <span>Subtotal</span>
-                <span>₹{subtotal}</span>
-            </div>
-            {discount > 0 && (
-                <div className="flex justify-between text-green-600 dark:text-green-400">
-                    <span className="text-sm">
-                        Coupon{couponCode ? ` (${couponCode})` : ''}
-                    </span>
-                    <span className="text-sm font-medium">-₹{discount}</span>
-                </div>
+  <div className="p-4 bg-white dark:bg-slate-800">
+    <div className="space-y-4 mb-6">
+      {items.map((item: any) => (
+        <div key={`${item.id}-${item.selectedLensPackage?.id || item.selectedLens?.id}`} className="flex gap-3">
+          <div className="w-16 h-16 bg-slate-100 dark:bg-slate-700 rounded-md overflow-hidden shrink-0 border border-slate-200 dark:border-slate-600">
+            <img src={item.image} alt="" className="w-full h-full object-cover" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-bold text-slate-900 dark:text-white truncate">{item.name}</p>
+            {item.selectedLensPackage ? (
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{item.selectedLensPackage.name}</p>
+            ) : (
+              <p className="text-xs text-slate-500 dark:text-slate-400 mb-1">{item.selectedLens?.name}</p>
             )}
-            <div className="flex justify-between text-slate-600 dark:text-slate-400">
-                <span>Shipping</span>
-                {deliveryInfo?.type === 'EXPRESS' ? (
-                    <span className="text-brand-600 dark:text-brand-400 font-bold flex items-center gap-1">
-                        <Loader className="w-3 h-3 animate-spin" /> Calc...
-                    </span>
-                ) : (
-                    <span className="text-green-600 dark:text-green-400 font-medium">Free</span>
-                )}
+            <div className="flex justify-between items-center">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Qty: {item.quantity}</span>
+              <span className="text-sm font-bold text-slate-900 dark:text-white">₹{(item.price + (item.selectedLensPackage?.price || item.selectedLens?.price || 0)) * item.quantity}</span>
             </div>
-            <div className="flex justify-between text-slate-900 dark:text-white font-bold text-lg pt-2 border-t border-slate-100 dark:border-slate-700 mt-2">
-                <span>Total</span>
-                <span>₹{total}</span>
-            </div>
+          </div>
         </div>
+      ))}
     </div>
+
+    <div className="space-y-2 border-t border-slate-100 dark:border-slate-700 pt-4 text-sm">
+      <div className="flex justify-between text-slate-600 dark:text-slate-400">
+        <span>Subtotal</span>
+        <span>₹{subtotal}</span>
+      </div>
+      {discount > 0 && (
+        <div className="flex justify-between text-green-600 dark:text-green-400">
+          <span className="text-sm">
+            Coupon{couponCode ? ` (${couponCode})` : ''}
+          </span>
+          <span className="text-sm font-medium">-₹{discount}</span>
+        </div>
+      )}
+      <div className="flex justify-between text-slate-600 dark:text-slate-400">
+        <span>Shipping</span>
+        {deliveryInfo?.type === 'EXPRESS' ? (
+          <span className="text-brand-600 dark:text-brand-400 font-bold flex items-center gap-1">
+            <Loader className="w-3 h-3 animate-spin" /> Calc...
+          </span>
+        ) : (
+          <span className="text-green-600 dark:text-green-400 font-medium">Free</span>
+        )}
+      </div>
+      <div className="flex justify-between text-slate-900 dark:text-white font-bold text-lg pt-2 border-t border-slate-100 dark:border-slate-700 mt-2">
+        <span>Total</span>
+        <span>₹{total}</span>
+      </div>
+    </div>
+  </div>
 );
