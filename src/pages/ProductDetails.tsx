@@ -15,6 +15,7 @@ import { fetchProductsWithCache } from '../services/productService';
 import { Image } from '../components/Image';
 import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
+import { ProductDetailsSkeleton } from '../components/ProductDetailsSkeleton';
 import { SEO } from '../components/SEO';
 import { LensSelectionModal } from '../components/LensSelectionModal';
 import { VisionType, LensPackage } from '../types';
@@ -421,6 +422,14 @@ export const ProductDetails: React.FC = () => {
       navigate('/checkout');
     }
   };
+
+  if (loading) {
+    return (
+      <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32 md:pb-12">
+        <ProductDetailsSkeleton />
+      </PageTransition>
+    );
+  }
 
   return (
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32 md:pb-12">

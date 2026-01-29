@@ -11,17 +11,17 @@ interface ButtonProps extends HTMLMotionProps<"button"> {
   disabled?: boolean;
 }
 
-export const Button: React.FC<ButtonProps> = ({ 
-  children, 
-  variant = 'primary', 
-  size = 'md', 
-  loading, 
-  className = '', 
+export const Button: React.FC<ButtonProps> = ({
+  children,
+  variant = 'primary',
+  size = 'md',
+  loading,
+  className = '',
   disabled,
-  ...props 
+  ...props
 }) => {
   const baseStyles = "inline-flex items-center justify-center rounded-xl font-heading font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none disabled:cursor-not-allowed";
-  
+
   const variants = {
     primary: "bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500 shadow-sm hover:shadow-brand-600/30",
     secondary: "bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-900 shadow-sm hover:shadow-slate-900/30 dark:bg-slate-700 dark:hover:bg-slate-600 dark:focus:ring-slate-700",
@@ -38,9 +38,16 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   return (
-    <motion.button 
+    <motion.button
       whileTap={{ scale: 0.98 }}
-      whileHover={{ scale: disabled || loading ? 1 : 1.02 }}
+      whileHover={{
+        scale: disabled || loading ? 1 : 1.02,
+        boxShadow: variant === 'primary' && !disabled && !loading
+          ? "0 0 20px rgba(79, 70, 229, 0.4)" // Brand color glow
+          : variant === 'secondary' && !disabled && !loading
+            ? "0 0 20px rgba(15, 23, 42, 0.4)"
+            : undefined
+      }}
       className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={loading || disabled}
       {...props}

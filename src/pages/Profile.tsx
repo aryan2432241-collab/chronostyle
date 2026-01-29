@@ -10,6 +10,7 @@ import { db } from '../firebase';
 import { doc, updateDoc } from 'firebase/firestore';
 import { saveUserAddress } from '../services/addressService';
 import { SEO } from '../components/SEO';
+import { PageTransition } from '../components/PageTransition';
 
 export const Profile: React.FC = () => {
   const { user, uid, logout } = useAuth();
@@ -188,7 +189,7 @@ export const Profile: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+    <PageTransition className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
       <SEO title="My Account" noIndex={true} />
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="flex justify-between items-center mb-6">
@@ -665,6 +666,6 @@ export const Profile: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
+    </PageTransition>
   );
 };

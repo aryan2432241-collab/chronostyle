@@ -452,7 +452,7 @@ export const Shop: React.FC = () => {
             {loading ? (
               <div
                 key="loader"
-                className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8"
               >
                 {[...Array(6)].map((_, i) => (
                   <ProductCardSkeleton key={i} className="h-full" />
@@ -465,7 +465,7 @@ export const Shop: React.FC = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.3 }}
-                  className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8"
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8"
                 >
                   {paginatedProducts.map((product) => (
                     <div key={product.id} className="h-full">

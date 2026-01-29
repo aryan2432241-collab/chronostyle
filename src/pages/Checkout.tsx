@@ -16,6 +16,7 @@ import { AddressAutocomplete } from '../components/AddressAutocomplete';
 import { SavedAddressList } from '../components/SavedAddressList';
 import { Address, CartItem } from '../types';
 import { SEO } from '../components/SEO';
+import { PageTransition } from '../components/PageTransition';
 
 // Define strict form shape
 interface CheckoutForm {
@@ -349,10 +350,10 @@ export const Checkout: React.FC = () => {
         </div>
       </header>
 
-      <div className="max-w-4xl mx-auto px-4 py-6 md:py-10">
-        <div className="flex flex-col gap-8">
+      <PageTransition className="max-w-7xl mx-auto px-4 py-6 md:py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-          <div className="w-full space-y-6">
+          <div className="lg:col-span-8 space-y-6">
             <AnimatePresence>
               {paymentStatus === 'failed' && (
                 <motion.div
@@ -532,7 +533,7 @@ export const Checkout: React.FC = () => {
             </form>
           </div>
 
-          <div className="w-full">
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
             <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
               <div className="p-4 border-b border-slate-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900">
                 <h3 className="font-bold text-slate-800 dark:text-white flex items-center gap-2">
@@ -581,9 +582,10 @@ export const Checkout: React.FC = () => {
           </div>
 
         </div>
-      </div>
 
-    </div>
+
+      </PageTransition >
+    </div >
   );
 };
 

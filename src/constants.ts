@@ -114,3 +114,27 @@ export const MOCK_USER = {
   email: 'rahul@example.com',
   role: 'user'
 };
+
+export const generateProducts = (count: number): Product[] => {
+  const shapes = ['round', 'square', 'aviator', 'cat-eye', 'rectangle', 'oval'] as const;
+  const colors = ['black', 'gold', 'silver', 'gunmetal', 'blue', 'brown'];
+
+  return Array.from({ length: count }, (_, i) => {
+    const isGlasses = i % 2 === 0;
+    return {
+      id: `gen_${i + 1}`,
+      name: `${isGlasses ? 'Classic' : 'Sun'} Frame ${i + 1}`,
+      price: 999 + (i * 50),
+      category: i % 3 === 0 ? 'men' : i % 3 === 1 ? 'women' : 'unisex',
+      type: isGlasses ? 'eyeglasses' : 'sunglasses',
+      shape: shapes[i % shapes.length],
+      rating: 4.0 + (i % 10) / 10,
+      image: isGlasses
+        ? 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=600&auto=format&fit=crop'
+        : 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600&auto=format&fit=crop',
+      description: 'High quality frame with premium material.',
+      colors: [colors[i % colors.length]],
+      stock: 50
+    };
+  });
+};

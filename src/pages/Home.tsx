@@ -167,7 +167,7 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-[1.1] font-heading"
+              className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-[1.1] font-heading"
             >
               Style Your Vision with <span className="text-brand-600 dark:text-brand-400">OptiStyle</span>
             </motion.h1>
