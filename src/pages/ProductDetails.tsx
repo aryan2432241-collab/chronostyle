@@ -551,7 +551,7 @@ export const ProductDetails: React.FC = () => {
                 </span>
               </div>
               <h1 className="text-4xl font-serif font-bold text-slate-900 dark:text-white mb-2">{product!.name}</h1>
-              <div className="flex items-center justify-between mt-3">
+              <div className="flex flex-col gap-4 mt-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex flex-col">
                   <p className="text-xl font-bold text-slate-900 dark:text-white">
                     ₹{product!.price + selectedLens.price}
@@ -565,21 +565,21 @@ export const ProductDetails: React.FC = () => {
                     <p className="text-xs text-red-500 font-medium">Out of Stock</p>
                   )}
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto pb-1">
                   {product!.stock === 0 ? (
                     <Button
                       size="md"
-                      className="px-8 cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500 border border-slate-200 dark:border-slate-700 shadow-none hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-400 dark:hover:text-slate-500"
+                      className="px-8 flex-shrink-0 cursor-not-allowed bg-slate-100 text-slate-400 dark:bg-slate-800 dark:text-slate-500 border border-slate-200 dark:border-slate-700 shadow-none hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-400 dark:hover:text-slate-500"
                       disabled
                     >
                       Out of Stock
                     </Button>
                   ) : (
                     <>
-                      <Button size="md" className="px-8" onClick={handleBuyNow}>
+                      <Button size="md" className="px-3 md:px-8 flex-shrink-0" onClick={handleBuyNow}>
                         Buy Now
                       </Button>
-                      <Button size="md" variant="outline" className="px-8 whitespace-nowrap" onClick={handleAddToCart}>
+                      <Button size="md" variant="outline" className="px-3 md:px-8 whitespace-nowrap flex-shrink-0" onClick={handleAddToCart}>
                         Add to Bag
                       </Button>
                     </>

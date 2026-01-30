@@ -493,6 +493,27 @@ export const Checkout: React.FC = () => {
 
           {/* 4. TOTALS */}
           <section className="pt-2">
+
+            {/* Coupon Box */}
+            <div className="mb-4">
+              <CouponBox
+                couponCode={couponCode}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
+                  if (!e.target.value && appliedCoupon) {
+                    setAppliedCoupon(null);
+                    setCouponCode('');
+                  } else {
+                    setCouponCode(e.target.value);
+                  }
+                  if (couponError) setCouponError(null);
+                }}
+                onApply={handleApplyCoupon}
+                error={couponError}
+                appliedCoupon={appliedCoupon}
+                loading={validatingCoupon}
+              />
+            </div>
+
             <div className="space-y-2 text-sm">
               <div className="flex justify-between text-slate-600 dark:text-slate-400">
                 <span>Subtotal</span>
