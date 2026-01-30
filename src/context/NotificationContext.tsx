@@ -14,11 +14,20 @@ export interface Notification {
   metadata?: any;
 }
 
-interface NotificationContextType {
+export interface NotificationContextType {
   notifications: Notification[];
   unreadCount: number;
   markAsRead: (id: string) => Promise<void>;
   markAllAsRead: () => Promise<void>;
+  addNotification: (type: 'success' | 'error' | 'info', message: string) => void;
+  clientNotification: ClientNotification | null;
+}
+
+interface ClientNotification {
+  id: string;
+  type: 'success' | 'error' | 'info';
+  message: string;
+  timestamp: number;
 }
 
 const NotificationContext = createContext<NotificationContextType | undefined>(undefined);
@@ -26,6 +35,16 @@ const NotificationContext = createContext<NotificationContextType | undefined>(u
 export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const { user } = useAuth();
   const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [clientNotification, setClientNotification] = useState<ClientNotification | null>(null);
+
+  const addNotification = (type: 'success' | 'error' | 'info', message: string) => {
+    setClientNotification({
+      id: Date.now().toString(),
+      type,
+      message,
+      timestamp: Date.now()
+    });
+  };
 
   const playNotificationSound = () => {
     try {
@@ -58,15 +77,15 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
 
         snapshot.docChanges().forEach((change) => {
           if (change.type === 'added') {
-              const data = change.doc.data() as Notification;
-              // Check if notification is very recent (created in last 30 seconds)
-              // to avoid playing sound for old notifications on page load
-              const createdTime = new Date(data.createdAt).getTime();
-              const isRecent = (Date.now() - createdTime) < 30000;
+            const data = change.doc.data() as Notification;
+            // Check if notification is very recent (created in last 30 seconds)
+            // to avoid playing sound for old notifications on page load
+            const createdTime = new Date(data.createdAt).getTime();
+            const isRecent = (Date.now() - createdTime) < 30000;
 
-              if (!data.read && isRecent) {
-                  hasNewUnread = true;
-              }
+            if (!data.read && isRecent) {
+              hasNewUnread = true;
+            }
           }
         });
 
@@ -77,7 +96,7 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
         setNotifications(newNotifications);
 
         if (hasNewUnread) {
-            playNotificationSound();
+          playNotificationSound();
         }
       });
 
@@ -98,16 +117,16 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
   };
 
   const markAllAsRead = async () => {
-      if (!db) return;
-      const unread = notifications.filter(n => !n.read);
-      // Process in parallel
-      await Promise.all(unread.map(n => markAsRead(n.id)));
+    if (!db) return;
+    const unread = notifications.filter(n => !n.read);
+    // Process in parallel
+    await Promise.all(unread.map(n => markAsRead(n.id)));
   };
 
   const unreadCount = notifications.filter(n => !n.read).length;
 
   return (
-    <NotificationContext.Provider value={{ notifications, unreadCount, markAsRead, markAllAsRead }}>
+    <NotificationContext.Provider value={{ notifications, unreadCount, markAsRead, markAllAsRead, addNotification, clientNotification }}>
       {children}
     </NotificationContext.Provider>
   );
