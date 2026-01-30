@@ -18,7 +18,6 @@ import { SEO } from '../components/SEO';
 import { FaceScanModal } from '../components/FaceScanModal';
 import { HeroScene } from '../components/3d/HeroScene';
 import { TiltCard } from '../components/3d/TiltCard';
-import { FloatingElement } from '../components/3d/FloatingElement';
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
@@ -247,7 +246,14 @@ export const Home: React.FC = () => {
 
               {/* Floating Element - HIDDEN on mobile for viewability */}
               <div className="absolute bottom-6 left-6 right-6 hidden sm:block">
-                <FloatingElement delay={1}>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: [0, -10, 0] }}
+                  transition={{
+                    opacity: { delay: 1, duration: 0.5 },
+                    y: { delay: 1, duration: 4, repeat: Infinity, ease: "easeInOut" }
+                  }}
+                >
                   <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/20">
                     <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
                       &quot;The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer.&quot;
@@ -259,7 +265,7 @@ export const Home: React.FC = () => {
                       <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wider">VERIFIED BUYER</span>
                     </div>
                   </div>
-                </FloatingElement>
+                </motion.div>
               </div>
             </motion.div>
           </div>

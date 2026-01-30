@@ -17,6 +17,7 @@ import { AnimatePresence } from 'framer-motion';
 
 import { NotificationToast } from './components/NotificationToast';
 import { usePushNotifications } from './hooks/usePushNotifications';
+import { InstallPWA } from './components/InstallPWA';
 import { useEffect } from 'react';
 
 interface ErrorBoundaryState {
@@ -104,24 +105,24 @@ const Layout: React.FC = () => {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 dark:bg-slate-950 text-center px-4 font-sans">
         <div className="w-24 h-24 bg-red-100 dark:bg-red-900/30 rounded-full flex items-center justify-center mb-6 animate-pulse">
-           <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-red-600 dark:text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-           </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-red-600 dark:text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
         </div>
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Under Maintenance</h1>
         <p className="text-lg font-semibold text-red-600 dark:text-red-400 mb-4">
-            ⚠️ Site is currently in Maintenance Mode
+          ⚠️ Site is currently in Maintenance Mode
         </p>
         <p className="text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
           {settings.bannerMessage || "We are currently upgrading our systems to serve you better. We'll be back online shortly."}
         </p>
         <div className="mt-4">
-            <a href="/#/login" className="text-sm text-brand-600 hover:underline">Admin Login</a>
+          <a href="/#/login" className="text-sm text-brand-600 hover:underline">Admin Login</a>
         </div>
       </div>
     );
   }
-  
+
   return (
     <div className="min-h-screen flex flex-col font-sans text-slate-900 bg-white dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
       <NotificationToast />
@@ -280,6 +281,7 @@ const Layout: React.FC = () => {
       </main>
       {/* <AIStylist /> */}
       {!isAdminRoute && <Footer isAdmin={isAdmin} />}
+      <InstallPWA />
     </div>
   );
 };
