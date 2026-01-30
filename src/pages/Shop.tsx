@@ -15,6 +15,7 @@ import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
 import { useSEO } from '../hooks/useSEO';
 import { SEO } from '../components/SEO';
+import { TiltCard } from '../components/3d/TiltCard';
 
 export const Shop: React.FC = () => {
   const { user } = useAuth();
@@ -469,12 +470,14 @@ export const Shop: React.FC = () => {
                 >
                   {paginatedProducts.map((product) => (
                     <div key={product.id} className="h-full">
-                      <ProductCard
-                        product={product}
-                        wishlistIds={wishlistIds}
-                        onToggleWishlist={handleToggleWishlist}
-                        className="h-full"
-                      />
+                      <TiltCard>
+                        <ProductCard
+                          product={product}
+                          wishlistIds={wishlistIds}
+                          onToggleWishlist={handleToggleWishlist}
+                          className="h-full"
+                        />
+                      </TiltCard>
                     </div>
                   ))}
                 </motion.div>

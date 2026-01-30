@@ -35,7 +35,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   return (
-    <div className={`group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:shadow-xl hover:border-brand-200 dark:hover:border-brand-800 transition-all duration-300 flex flex-col h-full overflow-hidden ${className}`}>
+    <div className={`group bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 border-b-[6px] hover:border-b-[6px] hover:border-brand-600 dark:hover:border-brand-500 hover:-translate-y-1 active:border-b-2 active:translate-y-[2px] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col h-full overflow-hidden ${className}`}>
       {/* Image Container */}
       <div className="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
         <Link to={`/product/${product.id}`} className="block w-full h-full">

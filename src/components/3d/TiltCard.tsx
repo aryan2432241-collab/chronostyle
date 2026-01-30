@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 interface TiltCardProps {
@@ -20,6 +20,36 @@ export const TiltCard: React.FC<TiltCardProps> = ({
 
     const mouseX = useSpring(x, { stiffness: 150, damping: 15 });
     const mouseY = useSpring(y, { stiffness: 150, damping: 15 });
+
+    useEffect(() => {
+        const handleOrientation = (e: DeviceOrientationEvent) => {
+            if (hovering) return; // Mouse interaction takes precedence
+
+            // Limit tilt range for subtle effect on mobile
+            const MAX_TILT = 15;
+            const gamma = e.gamma || 0; // Left/Right tilt (-90 to 90)
+            const beta = e.beta || 0;   // Front/Back tilt (-180 to 180)
+
+            // Normalize to -0.5 to 0.5 range based on MAX_TILT
+            // We clamp values to avoid extreme flipping
+            const xVal = Math.min(Math.max(gamma, -MAX_TILT), MAX_TILT) / (MAX_TILT * 2);
+            const yVal = Math.min(Math.max(beta - 45, -MAX_TILT), MAX_TILT) / (MAX_TILT * 2); // Subtract 45 for natural holding position
+
+            x.set(xVal);
+            y.set(yVal);
+        };
+
+        // Check if device supports orientation and is likely mobile
+        if (typeof window !== 'undefined' && window.DeviceOrientationEvent && window.matchMedia("(pointer: coarse)").matches) {
+            window.addEventListener('deviceorientation', handleOrientation);
+        }
+
+        return () => {
+            if (typeof window !== 'undefined') {
+                window.removeEventListener('deviceorientation', handleOrientation);
+            }
+        };
+    }, [hovering, x, y]);
 
     const rotateX = useTransform(mouseY, [-0.5, 0.5], [intensity, -intensity]);
     const rotateY = useTransform(mouseX, [-0.5, 0.5], [-intensity, intensity]);

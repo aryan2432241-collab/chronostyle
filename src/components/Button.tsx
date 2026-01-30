@@ -3,7 +3,7 @@ import { motion, HTMLMotionProps } from 'framer-motion';
 import { Loader2 } from 'lucide-react';
 
 interface ButtonProps extends HTMLMotionProps<"button"> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'white';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'white' | '3d';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
   children?: React.ReactNode;
@@ -28,7 +28,8 @@ export const Button: React.FC<ButtonProps> = ({
     outline: "border-2 border-slate-200 bg-transparent hover:bg-slate-50 text-slate-700 hover:border-slate-300 focus:ring-slate-400 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:border-slate-600",
     ghost: "bg-transparent hover:bg-slate-100 text-slate-700 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-brand-400",
     danger: "bg-red-50 text-red-600 hover:bg-red-100 border border-red-100 focus:ring-red-500 dark:bg-red-900/20 dark:text-red-400 dark:border-red-900/30 dark:hover:bg-red-900/30",
-    white: "bg-white text-brand-600 hover:bg-brand-50 focus:ring-white shadow-sm"
+    white: "bg-white text-brand-600 hover:bg-brand-50 focus:ring-white shadow-sm",
+    "3d": "bg-yellow-400 text-slate-900 border-b-[6px] border-yellow-600 active:border-b-0 active:translate-y-[6px] hover:bg-yellow-300 transition-all shadow-xl hover:shadow-yellow-400/30 active:shadow-none"
   };
 
   const sizes = {
@@ -46,10 +47,17 @@ export const Button: React.FC<ButtonProps> = ({
           ? "0 0 20px rgba(79, 70, 229, 0.4)" // Brand color glow
           : variant === 'secondary' && !disabled && !loading
             ? "0 0 20px rgba(15, 23, 42, 0.4)"
-            : undefined
+            : undefined,
+        transform: variant === '3d' ? 'none' : undefined // Let CSS handle 3d transform
       }}
       className={`${baseStyles} ${variants[variant]} ${sizes[size]} ${className}`}
       disabled={loading || disabled}
+      onPointerDown={() => {
+        // Add haptic feedback for "Tactile" feel on mobile
+        if (typeof navigator !== 'undefined' && navigator.vibrate) {
+          navigator.vibrate(10); // Short 10ms tap
+        }
+      }}
       {...props}
     >
       {loading && (

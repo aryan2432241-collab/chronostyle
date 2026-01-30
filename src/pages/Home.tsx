@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag } from 'lucide-react';
+import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag, Eye } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
@@ -201,6 +201,13 @@ export const Home: React.FC = () => {
               >
                 <ScanFace className="w-5 h-5 mr-2" />
                 Try Frames
+              </Link>
+              <Link
+                to="/eye-test"
+                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-900 transition-all duration-300 bg-yellow-400 border-b-[6px] border-yellow-600 rounded-xl hover:bg-yellow-300 active:border-b-0 active:translate-y-[6px] shadow-xl hover:shadow-yellow-400/30 active:shadow-none"
+              >
+                <Eye className="w-5 h-5 mr-2" />
+                Free Eye Test
               </Link>
             </motion.div>
 
