@@ -18,9 +18,11 @@ import { SEO } from '../components/SEO';
 import { FaceScanModal } from '../components/FaceScanModal';
 import { HeroScene } from '../components/3d/HeroScene';
 import { TiltCard } from '../components/3d/TiltCard';
+import { useNotification } from '../context/NotificationContext';
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
+  const { addNotification } = useNotification();
   const navigate = useNavigate();
   const [wishlistIds, setWishlistIds] = useState<string[]>([]);
   const [trendingProducts, setTrendingProducts] = useState<Product[]>([]);
@@ -29,8 +31,21 @@ export const Home: React.FC = () => {
   const [recentProducts, setRecentProducts] = useState<Product[]>([]);
   const [loadingRecent, setLoadingRecent] = useState(true);
   const [showFaceScan, setShowFaceScan] = useState(false);
-  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [email, setEmail] = useState('');
   const [subscribing, setSubscribing] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setSubscribing(true);
+    // Simulate API call
+    setTimeout(() => {
+      setSubscribing(false);
+      addNotification('success', 'Welcome to the club! You are now subscribed.');
+      setEmail('');
+    }, 1500);
+  };
 
   useEffect(() => {
     const fetchTrending = async (silent: boolean) => {
@@ -608,15 +623,18 @@ export const Home: React.FC = () => {
           <p className="text-brand-100 mb-8 max-w-lg mx-auto">
             Subscribe to our newsletter for exclusive offers, style tips, and new arrival alerts. Get 10% off your first order!
           </p>
-          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={(e) => e.preventDefault()}>
+          <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={handleSubscribe}>
             <input
               type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm"
+              className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm disabled:opacity-50"
               required
+              disabled={subscribing}
             />
-            <Button size="lg" variant="white" className="text-brand-600 hover:text-brand-700" type="submit">
-              Subscribe
+            <Button size="lg" variant="white" className="text-brand-600 hover:text-brand-700 font-bold shadow-lg" type="submit" loading={subscribing}>
+              {subscribing ? 'Joining...' : 'Subscribe'}
             </Button>
           </form>
           <p className="text-brand-200 text-xs mt-4">
