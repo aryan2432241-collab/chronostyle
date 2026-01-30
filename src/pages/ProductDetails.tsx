@@ -579,7 +579,7 @@ export const ProductDetails: React.FC = () => {
                       <Button size="md" className="px-8" onClick={handleBuyNow}>
                         Buy Now
                       </Button>
-                      <Button size="md" variant="outline" className="px-8" onClick={handleAddToCart}>
+                      <Button size="md" variant="outline" className="px-8 whitespace-nowrap" onClick={handleAddToCart}>
                         Add to Bag
                       </Button>
                     </>
