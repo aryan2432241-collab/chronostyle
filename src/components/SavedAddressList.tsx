@@ -64,8 +64,8 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                         key={addr.id}
                         onClick={() => onSelect(addr)}
                         className={`p-4 rounded-xl border-2 cursor-pointer transition-all relative group ${selectedId === addr.id
-                                ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm'
-                                : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
+                            ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm'
+                            : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
                             }`}
                     >
                         <div className="flex items-start gap-3">
@@ -76,7 +76,9 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                                     {addr.isDefault && <span className="bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-[10px] px-2 py-0.5 rounded-full font-bold">DEFAULT</span>}
                                 </div>
                                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-snug">{addr.street || (addr as any).address}</p>
-                                <p className="text-sm text-slate-600 dark:text-slate-300">{addr.city}, {addr.state} - {addr.zip}</p>
+                                <p className="text-sm text-slate-600 dark:text-slate-300">
+                                    {(addr.city || (addr as any).town || (addr as any).district)}, {(addr.state || (addr as any).region)} - {(addr.zip || (addr as any).pincode || (addr as any).pin)}
+                                </p>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Phone: {addr.phone}</p>
                             </div>
                             {selectedId === addr.id && <CheckCircle className="w-5 h-5 text-brand-600 dark:text-brand-400" />}

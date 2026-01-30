@@ -144,9 +144,9 @@ export const Checkout: React.FC = () => {
       lastName: addr.name.split(' ')[1] || '',
       phone: addr.phone,
       address: addr.street || (addr as any).address || '',
-      city: addr.city,
-      state: addr.state,
-      zip: addr.zip,
+      city: addr.city || (addr as any).town || (addr as any).district || '',
+      state: addr.state || (addr as any).region || (addr as any).province || '',
+      zip: addr.zip || (addr as any).pincode || (addr as any).pin || (addr as any).postalCode || '',
       email: formData.email // Keep email from auth or current input
     });
     setIsEditingAddress(false);
