@@ -436,6 +436,7 @@ export const Home: React.FC = () => {
                       wishlistIds={wishlistIds}
                       onToggleWishlist={handleToggleWishlist}
                       className="h-full"
+                      priority={true}
                     />
                   </TiltCard>
                 </motion.div>

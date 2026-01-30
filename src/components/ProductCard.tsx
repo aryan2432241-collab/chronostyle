@@ -11,13 +11,15 @@ interface ProductCardProps {
   wishlistIds?: string[];
   onToggleWishlist?: (e: React.MouseEvent, id: string) => void;
   className?: string;
+  priority?: boolean;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   wishlistIds = [],
   onToggleWishlist,
-  className = ''
+  className = '',
+  priority = false
 }) => {
   const navigate = useNavigate();
   const { addToCart } = useCart();
@@ -43,6 +45,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             src={(product.images && product.images[0]) || product.image}
             alt={product.name}
             className={`w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ${product.stock === 0 ? 'opacity-50 grayscale' : ''}`}
+            loading={priority ? "eager" : "lazy"}
+            // @ts-ignore - React Types update pending for fetchPriority
+            fetchpriority={priority ? "high" : "auto"}
           />
         </Link>
 

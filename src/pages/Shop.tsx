@@ -468,7 +468,7 @@ export const Shop: React.FC = () => {
                   transition={{ duration: 0.3 }}
                   className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8"
                 >
-                  {paginatedProducts.map((product) => (
+                  {paginatedProducts.map((product, index) => (
                     <div key={product.id} className="h-full">
                       <TiltCard>
                         <ProductCard
@@ -476,6 +476,7 @@ export const Shop: React.FC = () => {
                           wishlistIds={wishlistIds}
                           onToggleWishlist={handleToggleWishlist}
                           className="h-full"
+                          priority={index < 8}
                         />
                       </TiltCard>
                     </div>
