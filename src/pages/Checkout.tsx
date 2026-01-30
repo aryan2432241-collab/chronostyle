@@ -456,7 +456,7 @@ export const Checkout: React.FC = () => {
                       {paymentMethod === 'ONLINE' ? 'Pay Online' : 'Cash on Delivery'}
                     </p>
                     <p className="text-xs text-slate-500">
-                      {paymentMethod === 'ONLINE' ? '**** 4242' : 'Pay at doorstep'}
+                      {paymentMethod === 'ONLINE' ? 'UPI, Cards, NetBanking' : 'Pay at doorstep'}
                     </p>
                   </div>
                 </div>
