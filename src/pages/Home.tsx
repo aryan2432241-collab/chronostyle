@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag, Eye } from 'lucide-react';
+import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag, Eye, Check, Banknote } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
@@ -18,6 +18,7 @@ import { SEO } from '../components/SEO';
 import { FaceScanModal } from '../components/FaceScanModal';
 import { HeroScene } from '../components/3d/HeroScene';
 import { TiltCard } from '../components/3d/TiltCard';
+import { FloatingElement } from '../components/3d/FloatingElement';
 
 export const Home: React.FC = () => {
   const { user } = useAuth();
