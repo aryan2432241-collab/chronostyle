@@ -143,7 +143,7 @@ export const Checkout: React.FC = () => {
       firstName: addr.name.split(' ')[0] || '',
       lastName: addr.name.split(' ')[1] || '',
       phone: addr.phone,
-      address: addr.street,
+      address: addr.street || (addr as any).address || '',
       city: addr.city,
       state: addr.state,
       zip: addr.zip,
@@ -356,7 +356,7 @@ export const Checkout: React.FC = () => {
       </header>
 
       <PageTransition className="max-w-3xl mx-auto px-4 py-6 md:py-10">
-        <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Checkout</h1>
+
 
         <div className="space-y-6">
 

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, X, Zap, Smartphone, Check } from 'lucide-react';
+import { Rocket, X, Zap, Smartphone, Check, Glasses, Download } from 'lucide-react';
 
 export const InstallPWA: React.FC = () => {
     const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -105,16 +105,16 @@ export const InstallPWA: React.FC = () => {
                                 className="w-20 h-20 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl shadow-xl flex items-center justify-center relative group"
                             >
                                 <div className="absolute inset-0 bg-white/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <Rocket className="w-10 h-10 text-white drop-shadow-md" />
+                                <Glasses className="w-10 h-10 text-white drop-shadow-md" />
                                 {/* Orbiting Dot */}
                                 <div className="absolute -inset-1 rounded-2xl border border-white/20 opacity-50 animate-[spin_10s_linear_infinite]" />
                             </motion.div>
 
                             <div className="space-y-2">
                                 <h2 className="text-2xl font-bold text-white tracking-tight font-heading">
-                                    Defy Gravity. <br />
+                                    Experience <br />
                                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-brand-400">
-                                        Install the App.
+                                        OptiStyle
                                     </span>
                                 </h2>
                                 <p className="text-slate-400 text-sm leading-relaxed max-w-[260px] mx-auto">
@@ -127,7 +127,7 @@ export const InstallPWA: React.FC = () => {
                                 className="w-full group relative flex items-center justify-center gap-3 bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 rounded-full transition-all duration-300 shadow-lg shadow-brand-600/25 overflow-hidden"
                             >
                                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-white/20 to-cyan-500/0 translate-x-[-200%] group-hover:animate-[shimmer_1.5s_infinite]" />
-                                <Rocket className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
+                                <Download className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
                                 <span>Add to Home Screen</span>
                             </button>
 

@@ -19,7 +19,7 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
         setLoading(true);
         const data = await getUserAddresses(userId);
         setAddresses(data);
-        
+
         // Auto-select default if none selected
         if (!selectedId) {
             const def = data.find(a => a.isDefault);
@@ -39,7 +39,7 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
 
     const handleDelete = async (e: React.MouseEvent, id: string) => {
         e.stopPropagation();
-        if(window.confirm("Delete this address?")) {
+        if (window.confirm("Delete this address?")) {
             await deleteUserAddress(userId, id);
             refresh();
         }
@@ -57,17 +57,16 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                     <Plus className="w-3 h-3" /> Add new
                 </button>
             </h3>
-            
+
             <div className="grid grid-cols-1 gap-3">
                 {addresses.map(addr => (
-                    <div 
+                    <div
                         key={addr.id}
                         onClick={() => onSelect(addr)}
-                        className={`p-4 rounded-xl border-2 cursor-pointer transition-all relative group ${
-                            selectedId === addr.id 
-                            ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm' 
-                            : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
-                        }`}
+                        className={`p-4 rounded-xl border-2 cursor-pointer transition-all relative group ${selectedId === addr.id
+                                ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-900/20 shadow-sm'
+                                : 'border-slate-200 dark:border-slate-700 hover:border-brand-200 dark:hover:border-brand-800 bg-white dark:bg-slate-800'
+                            }`}
                     >
                         <div className="flex items-start gap-3">
                             <MapPin className={`w-5 h-5 mt-0.5 ${selectedId === addr.id ? 'text-brand-600 dark:text-brand-400' : 'text-slate-400 dark:text-slate-500'}`} />
@@ -76,7 +75,7 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                                     <span className="font-bold text-slate-900 dark:text-white">{addr.name}</span>
                                     {addr.isDefault && <span className="bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 text-[10px] px-2 py-0.5 rounded-full font-bold">DEFAULT</span>}
                                 </div>
-                                <p className="text-sm text-slate-600 dark:text-slate-300 leading-snug">{addr.street}</p>
+                                <p className="text-sm text-slate-600 dark:text-slate-300 leading-snug">{addr.street || (addr as any).address}</p>
                                 <p className="text-sm text-slate-600 dark:text-slate-300">{addr.city}, {addr.state} - {addr.zip}</p>
                                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Phone: {addr.phone}</p>
                             </div>
@@ -84,7 +83,7 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                         </div>
 
                         {selectedId === addr.id && (
-                            <button 
+                            <button
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     onAddNew();
@@ -96,7 +95,7 @@ export const SavedAddressList: React.FC<SavedAddressListProps> = ({ userId, onSe
                             </button>
                         )}
 
-                        <button 
+                        <button
                             onClick={(e) => handleDelete(e, addr.id)}
                             className={`absolute top-2 ${selectedId === addr.id ? 'right-10' : 'right-2'} p-1.5 text-slate-300 dark:text-slate-600 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/30 rounded-md opacity-0 group-hover:opacity-100 transition-opacity`}
                         >
