@@ -138,18 +138,31 @@ export const Checkout: React.FC = () => {
   };
 
   const handleSavedAddressSelect = (addr: Address) => {
-    setSelectedSavedAddressId(addr.id);
+    const newAddress = addr.street || (addr as any).address || '';
+    const newCity = addr.city || (addr as any).town || (addr as any).district || '';
+    const newZip = addr.zip || (addr as any).pincode || (addr as any).pin || (addr as any).postalCode || '';
+    const newState = addr.state || (addr as any).region || (addr as any).province || '';
+
     setFormData({
       firstName: addr.name.split(' ')[0] || '',
       lastName: addr.name.split(' ')[1] || '',
       phone: addr.phone,
-      address: addr.street || (addr as any).address || '',
-      city: addr.city || (addr as any).town || (addr as any).district || '',
-      state: addr.state || (addr as any).region || (addr as any).province || '',
-      zip: addr.zip || (addr as any).pincode || (addr as any).pin || (addr as any).postalCode || '',
-      email: formData.email // Keep email from auth or current input
+      address: newAddress,
+      city: newCity,
+      state: newState,
+      zip: newZip,
+      email: formData.email
     });
-    setIsEditingAddress(false);
+
+    // If address is incomplete, force user to edit it in the manual form
+    if (!newAddress || !newCity || !newZip || !newState || newAddress.trim() === ',' || newAddress.trim().length < 5) {
+      setSelectedSavedAddressId(null); // Treat as new/unsaved so form appears
+      setIsEditingAddress(true);       // Keep in edit mode
+      // Optional: You could add a toast here saying "Please complete address details"
+    } else {
+      setSelectedSavedAddressId(addr.id);
+      setIsEditingAddress(false);
+    }
   };
 
   const handleApplyCoupon = async () => {
