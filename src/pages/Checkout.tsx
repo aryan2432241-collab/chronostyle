@@ -354,6 +354,26 @@ export const Checkout: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
           <div className="lg:col-span-8 space-y-6">
+            <div className="lg:hidden h-24" /> {/* Spacer for sticky footer */}
+            <AnimatePresence>
+              <motion.div
+                initial={{ y: 100 }} animate={{ y: 0 }} exit={{ y: 100 }}
+                className="fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 p-4 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] z-50 lg:hidden flex items-center justify-between gap-4"
+              >
+                <div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider">Total to Pay</p>
+                  <p className="text-xl font-extrabold text-slate-900 dark:text-white">₹{payableTotal}</p>
+                </div>
+                <Button
+                  size="lg"
+                  className="flex-1 bg-brand-600 hover:bg-brand-700 text-white shadow-lg shadow-brand-600/30"
+                  onClick={handleCheckout}
+                  disabled={state.items.length === 0}
+                >
+                  {paymentMethod === 'COD' ? 'Place Order' : 'Pay Now'}
+                </Button>
+              </motion.div>
+            </AnimatePresence>
             <AnimatePresence>
               {paymentStatus === 'failed' && (
                 <motion.div
@@ -397,26 +417,7 @@ export const Checkout: React.FC = () => {
                   Delivery Details
                 </h2>
 
-                {uid && (
-                  <SavedAddressList
-                    userId={uid}
-                    selectedId={selectedSavedAddressId || undefined}
-                    onSelect={handleSavedAddressSelect}
-                    onAddNew={() => {
-                      setSelectedSavedAddressId(null);
-                      setFormData({
-                        firstName: user?.name?.split(' ')[0] || '',
-                        lastName: user?.name?.split(' ')[1] || '',
-                        address: '',
-                        city: '',
-                        state: '',
-                        zip: '',
-                        email: user?.email || formData.email,
-                        phone: ''
-                      });
-                    }}
-                  />
-                )}
+
 
                 {(!uid || !selectedSavedAddressId) && (
                   <div className="grid grid-cols-2 gap-3">

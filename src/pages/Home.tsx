@@ -152,12 +152,12 @@ export const Home: React.FC = () => {
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col-reverse md:flex-row items-center gap-12">
 
           {/* Text Content */}
-          <div className="w-full md:w-1/2 z-10 pt-10 md:pt-0">
+          <div className="w-full md:w-1/2 z-10 pt-4 md:pt-0">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-1.5 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-8"
+              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-4 md:mb-8 scale-90 origin-left md:scale-100"
             >
               <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Premium Eyewear</span>
@@ -167,7 +167,7 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-[1.1] font-heading"
+              className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-3 md:mb-6 leading-tight font-heading"
             >
               Style Your Vision with <span className="text-brand-600 dark:text-brand-400">OptiStyle</span>
             </motion.h1>
@@ -176,38 +176,30 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-lg text-slate-600 dark:text-slate-300 mb-10 leading-relaxed max-w-lg font-light"
+              className="text-sm md:text-lg text-slate-600 dark:text-slate-300 mb-6 md:mb-10 leading-relaxed max-w-lg font-light line-clamp-3 md:line-clamp-none"
             >
               Affordable. Premium. Fast. The smartest way to buy eyewear in India. Experience premium Italian acetate frames and precision lenses without the premium price tag.
             </motion.p>
-
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.6 }}
-              className="mt-10 flex flex-col sm:flex-row gap-4"
+              className="mt-4 md:mt-10 flex flex-wrap gap-3"
             >
               <Link
                 to="/shop"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-1 active:scale-95 group"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center px-6 py-3 text-base md:text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-1 active:scale-95 group whitespace-nowrap"
               >
                 Shop Now
-                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link
-                to="/shop?filter=try-on"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-700 dark:text-white transition-all duration-300 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-xl hover:border-brand-600 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 active:scale-95"
-              >
-                <ScanFace className="w-5 h-5 mr-2" />
-                Try Frames
+                <ArrowRight className="w-4 h-4 md:w-5 md:h-5 ml-2 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/eye-test"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-slate-900 transition-all duration-300 bg-yellow-400 border-b-[6px] border-yellow-600 rounded-xl hover:bg-yellow-300 active:border-b-0 active:translate-y-[6px] shadow-xl hover:shadow-yellow-400/30 active:shadow-none"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center px-6 py-3 text-base md:text-lg font-bold text-slate-900 transition-all duration-300 bg-yellow-400 border-b-[4px] md:border-b-[6px] border-yellow-600 rounded-xl hover:bg-yellow-300 active:border-b-0 active:translate-y-[4px] shadow-xl hover:shadow-yellow-400/30 active:shadow-none whitespace-nowrap"
               >
-                <Eye className="w-5 h-5 mr-2" />
-                Free Eye Test
+                <Eye className="w-4 h-4 md:w-5 md:h-5 mr-2" />
+                Free Test
               </Link>
             </motion.div>
 
@@ -251,19 +243,23 @@ export const Home: React.FC = () => {
                 loading="eager"
                 className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[1.5s]"
               />
-              {/* Glass Badge */}
-              <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 1, duration: 0.5 }}
-                className="absolute bottom-8 left-8 right-8 bg-white/10 dark:bg-black/20 backdrop-blur-xl border border-white/20 dark:border-white/10 p-5 rounded-2xl shadow-xl"
-              >
-                <p className="text-sm font-medium text-white/90">"The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer."</p>
-                <div className="mt-3 flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-white/20"></div>
-                  <p className="text-xs font-bold text-white uppercase tracking-wide">Verified Buyer</p>
-                </div>
-              </motion.div>
+
+              {/* Floating Element - HIDDEN on mobile for viewability */}
+              <div className="absolute bottom-6 left-6 right-6 hidden sm:block">
+                <FloatingElement delay={1}>
+                  <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/20">
+                    <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                      &quot;The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer.&quot;
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center">
+                        <Check className="w-3 h-3 text-green-600" />
+                      </div>
+                      <span className="text-xs font-bold text-slate-900 dark:text-white tracking-wider">VERIFIED BUYER</span>
+                    </div>
+                  </div>
+                </FloatingElement>
+              </div>
             </motion.div>
           </div>
         </div>
