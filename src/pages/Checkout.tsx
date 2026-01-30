@@ -403,15 +403,15 @@ export const Checkout: React.FC = () => {
             ) : (
               /* READ ONLY CARD MODE */
               <div className="bg-slate-100 dark:bg-slate-800/50 p-4 rounded-xl flex justify-between items-start">
-                <div className="text-sm text-slate-800 dark:text-slate-200 space-y-0.5">
-                  <p className="font-bold">{formData.firstName} {formData.lastName}</p>
-                  <p>{formData.address}</p>
-                  <p>{formData.city}, {formData.state} {formData.zip}</p>
-                  <p className="text-slate-500">{formData.phone}</p>
+                <div className="text-sm text-slate-800 dark:text-slate-200 space-y-1 flex-1 pr-4 break-words">
+                  <p className="font-bold text-base">{formData.firstName} {formData.lastName}</p>
+                  <p className="leading-snug">{formData.address}</p>
+                  <p className="leading-snug">{formData.city}, {formData.state} - {formData.zip}</p>
+                  <p className="text-slate-500 font-medium pt-1">{formData.phone}</p>
                 </div>
                 <button
                   onClick={() => setIsEditingAddress(true)}
-                  className="text-brand-600 dark:text-brand-400 text-xs font-bold uppercase hover:underline"
+                  className="text-brand-600 dark:text-brand-400 text-xs font-bold uppercase hover:underline shrink-0"
                 >
                   EDIT
                 </button>
