@@ -286,33 +286,7 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Value Props - Minimalist */}
-      <section className="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-100px" }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12"
-          >
-            {[
-              { icon: Tag, title: "Affordable", desc: "Direct-to-consumer model. No middleman markups." },
-              { icon: Award, title: "Premium Quality", desc: "Italian acetate & certified lenses for superior clarity." },
-              { icon: Zap, title: "Fast Delivery", desc: "Priority shipping. Get your glasses in 3-5 days." },
-              { icon: ShieldCheck, title: "Trusted Brand", desc: " happy customers across India." }
-            ].map((feature, i) => (
-              <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
-                <div className="w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20 dark:shadow-white/10">
-                  <feature.icon className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading">{feature.title}</h3>
-                <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">{feature.desc}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+
 
       {/* Categories Grid */}
       <HomeCategoryGrid />
@@ -639,6 +613,34 @@ export const Home: React.FC = () => {
           <p className="text-brand-200 text-xs mt-4">
             Unsubscribe at any time.
           </p>
+        </div>
+      </section>
+
+      {/* Value Props - Minimalist (Moved to Footer Up) */}
+      <section className="py-24 bg-white dark:bg-slate-900 transition-colors duration-300">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: "-100px" }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12"
+          >
+            {[
+              { icon: Tag, title: "Affordable", desc: "Direct-to-consumer model. No middleman markups." },
+              { icon: Award, title: "Premium Quality", desc: "Italian acetate & certified lenses for superior clarity." },
+              { icon: Zap, title: "Fast Delivery", desc: "Priority shipping. Get your glasses in 3-5 days." },
+              { icon: ShieldCheck, title: "Trusted Brand", desc: " happy customers across India." }
+            ].map((feature, i) => (
+              <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
+                <div className="w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20 dark:shadow-white/10">
+                  <feature.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2 font-heading">{feature.title}</h3>
+                <p className="text-slate-500 dark:text-slate-400 leading-relaxed text-sm">{feature.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
