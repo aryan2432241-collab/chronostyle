@@ -124,9 +124,12 @@ export const Navbar: React.FC = () => {
                 animate={{ x: 0 }}
                 exit={{ x: '-100%' }}
                 transition={{ type: "spring", stiffness: 80, damping: 15, mass: 1 }}
-                className="fixed inset-y-0 left-0 w-[85%] max-w-sm bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl z-[70] shadow-2xl md:hidden overflow-y-auto"
+                className="fixed inset-y-0 left-0 w-[85%] max-w-sm bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl z-[70] shadow-2xl md:hidden overflow-y-auto border-r border-slate-100 dark:border-slate-800"
               >
-                <div className="flex flex-col h-full">
+                {/* Brand Gradient Overlay - Subtle Authenticity */}
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-50/50 via-transparent to-brand-50/30 dark:from-brand-900/10 dark:via-transparent dark:to-brand-900/20 pointer-events-none" />
+
+                <div className="flex flex-col h-full relative z-10">
                   <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
                     <Logo size="md" />
                     <button
@@ -144,7 +147,7 @@ export const Navbar: React.FC = () => {
                         to={link.path}
                         onClick={() => setIsMobileMenuOpen(false)}
                         className={`block px-5 py-4 text-lg font-medium rounded-xl transition-all active:scale-98 ${location.pathname === link.path
-                          ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400 font-bold'
+                          ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400 font-bold shadow-sm'
                           : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
                           }`}
                       >
@@ -170,8 +173,10 @@ export const Navbar: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 text-center">
-                    <p className="text-xs text-slate-400 dark:text-slate-500">
+                  <div className="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 text-center relative overflow-hidden">
+                    {/* Watermark */}
+                    <Logo variant="icon" className="absolute -bottom-6 -right-6 w-32 h-32 opacity-[0.03] rotate-12 pointer-events-none text-slate-900 dark:text-white" />
+                    <p className="text-xs text-slate-400 dark:text-slate-500 relative z-10">
                       © 2024 OptiStyle. <br /> Designed for clarity.
                     </p>
                   </div>

@@ -104,7 +104,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           disabled={product.stock === 0}
           className={`mt-4 w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all ${product.stock === 0
             ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
-            : 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-brand-600 dark:hover:bg-brand-400 hover:text-white hover:shadow-lg hover:shadow-brand-500/20 active:scale-95'
+            : 'bg-slate-900 dark:bg-brand-600/20 dark:text-brand-200 dark:border dark:border-brand-500/30 dark:hover:bg-brand-600 dark:hover:text-white dark:hover:border-transparent text-white hover:bg-brand-600 hover:text-white hover:shadow-lg hover:shadow-brand-500/20 active:scale-95'
             } py-3 md:py-2.5 touch-manipulation`}
         >
           {product.stock === 0 ? (

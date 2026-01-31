@@ -8,15 +8,17 @@ interface LogoProps {
   color?: 'dark' | 'light' | 'brand';
   size?: 'sm' | 'md' | 'lg' | 'xl';
   animated?: boolean;
+  className?: string;
 }
 
-export const Logo: React.FC<LogoProps> = ({ 
-  variant = 'full', 
-  color = 'dark', 
+export const Logo: React.FC<LogoProps> = ({
+  variant = 'full',
+  color = 'dark',
   size = 'md',
-  animated = false 
+  animated = false,
+  className = ''
 }) => {
-  
+
   // Size controlled via CSS classes for the image
   const sizeConfig = {
     sm: { img: 'w-6 h-6', text: 'text-lg', gap: 'gap-1.5' },
@@ -32,28 +34,28 @@ export const Logo: React.FC<LogoProps> = ({
   }[color];
 
   return (
-    <div className={`flex items-center ${sizeConfig.gap} select-none font-heading`}>
+    <div className={`flex items-center ${sizeConfig.gap} select-none font-heading ${className}`}>
       {animated ? (
         <motion.div
           whileHover={{ rotate: 10, scale: 1.1 }}
           className="flex items-center justify-center transition-transform"
         >
-          <img 
-            src={brandLogo} 
-            alt={`${brandName} Logo`} 
+          <img
+            src={brandLogo}
+            alt={`${brandName} Logo`}
             className={`${sizeConfig.img} object-contain`}
           />
         </motion.div>
       ) : (
         <div className="flex items-center justify-center transition-transform">
-          <img 
-            src={brandLogo} 
-            alt={`${brandName} Logo`} 
+          <img
+            src={brandLogo}
+            alt={`${brandName} Logo`}
             className={`${sizeConfig.img} object-contain`}
           />
         </div>
       )}
-      
+
       {variant === 'full' && (
         <span className={`font-bold tracking-tight leading-none ${textColorClass} ${sizeConfig.text}`}>
           {brandName}
