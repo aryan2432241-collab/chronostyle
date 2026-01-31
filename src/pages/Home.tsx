@@ -152,7 +152,7 @@ export const Home: React.FC = () => {
         url="https://optistyle.com/"
       />
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
+      <section className="relative min-h-[90dvh] flex items-center bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300 py-12 md:py-0">
         {/* Abstract Shapes */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
@@ -164,56 +164,56 @@ export const Home: React.FC = () => {
           <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col-reverse md:flex-row items-center gap-12">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col-reverse md:flex-row items-center gap-8 md:gap-12">
 
           {/* Text Content */}
-          <div className="w-full md:w-1/2 z-10 pt-4 md:pt-0">
+          <div className="w-full md:w-1/2 z-10 text-center md:text-left">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-4 md:mb-8 scale-90 origin-left md:scale-100"
+              transition={{ delay: 0.2, duration: 1.0, ease: "easeOut" }}
+              className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-6 md:mb-8"
             >
               <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
               <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Premium Eyewear</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-              className="text-3xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-3 md:mb-6 leading-tight font-heading"
+              transition={{ delay: 0.4, duration: 1.0, ease: "easeOut" }}
+              className="text-4xl xs:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-4 md:mb-6 leading-[1.1] font-heading tracking-tight"
             >
               Style Your Vision with <span className="text-brand-600 dark:text-brand-400">OptiStyle</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="text-sm md:text-lg text-slate-600 dark:text-slate-300 mb-6 md:mb-10 leading-relaxed max-w-lg font-light line-clamp-3 md:line-clamp-none"
+              transition={{ delay: 0.6, duration: 1.0, ease: "easeOut" }}
+              className="text-base md:text-lg text-slate-600 dark:text-slate-300 mb-8 md:mb-10 leading-relaxed max-w-lg mx-auto md:mx-0"
             >
-              Affordable. Premium. Fast. The smartest way to buy eyewear in India. Experience premium Italian acetate frames and precision lenses without the premium price tag.
+              Affordable. Premium. Fast. The smartest way to buy eyewear in India. Experience premium Italian acetate frames without the premium price tag.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-              className="mt-4 md:mt-10 flex flex-wrap gap-3"
+              transition={{ delay: 0.8, duration: 1.0, ease: "easeOut" }}
+              className="flex flex-col xs:flex-row gap-3 justify-center md:justify-start"
             >
               <Link
                 to="/shop"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center px-6 py-3 text-base md:text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 hover:-translate-y-1 active:scale-95 group whitespace-nowrap"
+                className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 active:scale-95 group w-full xs:w-auto"
               >
                 Shop Now
-                <ArrowRight className="w-4 h-4 md:w-5 md:h-5 ml-2 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/eye-test"
-                className="flex-1 sm:flex-none inline-flex items-center justify-center px-6 py-3 text-base md:text-lg font-bold text-slate-900 transition-all duration-300 bg-yellow-400 border-b-[4px] md:border-b-[6px] border-yellow-600 rounded-xl hover:bg-yellow-300 active:border-b-0 active:translate-y-[4px] shadow-xl hover:shadow-yellow-400/30 active:shadow-none whitespace-nowrap"
+                className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-slate-900 transition-all duration-300 bg-yellow-400 border-b-[4px] md:border-b-[6px] border-yellow-600 rounded-xl hover:bg-yellow-300 active:border-b-0 active:translate-y-[4px] shadow-xl hover:shadow-yellow-400/30 active:shadow-none w-full xs:w-auto"
               >
-                <Eye className="w-4 h-4 md:w-5 md:h-5 mr-2" />
+                <Eye className="w-5 h-5 mr-2" />
                 Free Test
               </Link>
             </motion.div>
@@ -222,7 +222,7 @@ export const Home: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.7 }}
-              className="mt-12 flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400 font-medium"
+              className="mt-8 md:mt-12 flex items-center justify-center md:justify-start gap-4 text-sm text-slate-500 dark:text-slate-400 font-medium"
             >
               <div className="flex -space-x-3">
                 {[1, 2, 3].map(i => (
@@ -231,7 +231,7 @@ export const Home: React.FC = () => {
                   </div>
                 ))}
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col text-left">
                 <div className="flex gap-0.5 text-yellow-500 mb-0.5">
                   <Star className="w-3.5 h-3.5 fill-current" />
                   <Star className="w-3.5 h-3.5 fill-current" />
@@ -239,24 +239,23 @@ export const Home: React.FC = () => {
                   <Star className="w-3.5 h-3.5 fill-current" />
                   <Star className="w-3.5 h-3.5 fill-current" />
                 </div>
-                <p className="text-xs">Trusted by Customers</p>
+                <p className="text-xs">Trusted by 10k+ Customers</p>
               </div>
             </motion.div>
           </div>
 
-          {/* Hero Image */}
-          <div className="w-full md:w-1/2 relative h-[50vh] md:h-[700px] flex justify-center items-center">
+          <div className="w-full md:w-1/2 relative h-[45vh] md:h-[700px] flex justify-center items-center">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
+              initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-              className="relative z-10 w-full max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
+              transition={{ delay: 0.5, duration: 1.2, ease: "easeOut" }}
+              className="relative z-10 w-full max-w-[280px] xs:max-w-xs md:max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
             >
               <Image
                 src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
                 alt="Man wearing stylish glasses"
                 loading="eager"
-                className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[1.5s]"
+                className="w-full h-full object-cover scale-105"
               />
 
               {/* Floating Element - HIDDEN on mobile for viewability */}

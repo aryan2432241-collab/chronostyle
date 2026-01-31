@@ -73,8 +73,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               e.stopPropagation();
               onToggleWishlist(e, product.id);
             }}
-            className="absolute top-3 right-3 p-2 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-full text-slate-400 hover:text-red-500 dark:hover:text-red-400 shadow-sm transition-all hover:scale-110 z-10"
+            className="absolute top-3 right-3 p-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm rounded-full text-slate-400 hover:text-red-500 dark:hover:text-red-400 shadow-sm transition-all hover:scale-110 z-10 active:scale-90"
             title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+            aria-label={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
           >
             <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-red-500 text-red-500' : ''}`} />
           </button>

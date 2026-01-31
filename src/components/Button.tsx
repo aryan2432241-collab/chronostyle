@@ -33,8 +33,8 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const sizes = {
-    sm: "h-9 px-4 text-xs uppercase tracking-wide",
-    md: "h-11 px-6 text-sm",
+    sm: "h-10 px-4 text-xs uppercase tracking-wide", // Increased from h-9
+    md: "h-12 px-6 text-sm", // Increased from h-11
     lg: "h-14 px-8 text-base font-bold"
   };
 

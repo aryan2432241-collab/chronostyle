@@ -30,7 +30,8 @@ export const CartDrawer: React.FC = () => {
               <h2 className="text-xl font-serif font-bold text-slate-900 dark:text-white">Your Bag</h2>
               <button
                 onClick={() => dispatch({ type: 'TOGGLE_CART' })}
-                className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-200"
+                className="text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 p-2 -mr-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                aria-label="Close Cart"
               >
                 <X className="w-6 h-6" />
               </button>
