@@ -119,67 +119,68 @@ export const Navbar: React.FC = () => {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] md:hidden"
               />
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: "spring", stiffness: 80, damping: 15, mass: 1 }}
-              className="fixed inset-y-0 left-0 w-[85%] max-w-sm bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl z-[70] shadow-2xl md:hidden overflow-y-auto"
+              <motion.div
+                initial={{ x: '-100%' }}
+                animate={{ x: 0 }}
+                exit={{ x: '-100%' }}
+                transition={{ type: "spring", stiffness: 80, damping: 15, mass: 1 }}
+                className="fixed inset-y-0 left-0 w-[85%] max-w-sm bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl z-[70] shadow-2xl md:hidden overflow-y-auto"
               >
-              <div className="flex flex-col h-full">
-                <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
-                  <Logo size="md" />
-                  <button
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                  >
-                    <X className="w-6 h-6" />
-                  </button>
-                </div>
+                <div className="flex flex-col h-full">
+                  <div className="flex items-center justify-between p-6 border-b border-slate-100 dark:border-slate-800">
+                    <Logo size="md" />
+                    <button
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <X className="w-6 h-6" />
+                    </button>
+                  </div>
 
-                <div className="flex-1 py-6 px-4 space-y-2">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.name}
-                      to={link.path}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block px-5 py-4 text-lg font-medium rounded-xl transition-all active:scale-98 ${location.pathname === link.path
-                        ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400 font-bold'
-                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
-                        }`}
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
+                  <div className="flex-1 py-6 px-4 space-y-2">
+                    {navLinks.map((link) => (
+                      <Link
+                        key={link.name}
+                        to={link.path}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className={`block px-5 py-4 text-lg font-medium rounded-xl transition-all active:scale-98 ${location.pathname === link.path
+                          ? 'bg-brand-50 text-brand-600 dark:bg-brand-900/20 dark:text-brand-400 font-bold'
+                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50'
+                          }`}
+                      >
+                        {link.name}
+                      </Link>
+                    ))}
 
-                  <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
-                    <Link
-                      to="/eye-test"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 px-4 py-3.5 text-base font-bold text-white bg-brand-600 dark:bg-brand-500 rounded-xl shadow-lg shadow-brand-200 dark:shadow-none active:scale-95 transition-transform"
-                    >
-                      <ScanFace className="w-5 h-5" /> Free Eye Test
-                    </Link>
-                    <Link
-                      to="/contact"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-center gap-2 px-4 py-3.5 text-base font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl active:scale-95 transition-transform"
-                    >
-                      <MessageSquare className="w-5 h-5" /> Support
-                    </Link>
+                    <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
+                      <Link
+                        to="/eye-test"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="flex items-center justify-center gap-2 px-4 py-3.5 text-base font-bold text-white bg-brand-600 dark:bg-brand-500 rounded-xl shadow-lg shadow-brand-200 dark:shadow-none active:scale-95 transition-transform"
+                      >
+                        <ScanFace className="w-5 h-5" /> Free Eye Test
+                      </Link>
+                      <Link
+                        to="/contact"
+                        onClick={() => setIsMobileMenuOpen(false)}
+                        className="flex items-center justify-center gap-2 px-4 py-3.5 text-base font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 rounded-xl active:scale-95 transition-transform"
+                      >
+                        <MessageSquare className="w-5 h-5" /> Support
+                      </Link>
+                    </div>
+                  </div>
+
+                  <div className="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 text-center">
+                    <p className="text-xs text-slate-400 dark:text-slate-500">
+                      © 2024 OptiStyle. <br /> Designed for clarity.
+                    </p>
                   </div>
                 </div>
-
-                <div className="p-6 bg-slate-50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 text-center">
-                  <p className="text-xs text-slate-400 dark:text-slate-500">
-                    © 2024 OptiStyle. <br /> Designed for clarity.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-        </>
+              </motion.div>
+            </>
           )}
-      </AnimatePresence>
-    </nav >
+        </AnimatePresence>
+      </nav >
     </>
   );
 };
