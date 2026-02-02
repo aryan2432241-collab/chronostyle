@@ -18,6 +18,7 @@ import { AnimatePresence } from 'framer-motion';
 import { NotificationToast } from './components/NotificationToast';
 import { usePushNotifications } from './hooks/usePushNotifications';
 import { InstallPWA } from './components/InstallPWA';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { useEffect } from 'react';
 
 interface ErrorBoundaryState {
@@ -69,6 +70,7 @@ const TermsConditions = React.lazy(() => import('./pages/TermsConditions').then(
 const ShippingPolicy = React.lazy(() => import('./pages/ShippingPolicy').then(m => ({ default: m.ShippingPolicy })));
 const Contact = React.lazy(() => import('./pages/Contact').then(m => ({ default: m.Contact })));
 const About = React.lazy(() => import('./pages/About').then(m => ({ default: m.About })));
+const OfflineFallback = React.lazy(() => import('./pages/OfflineFallback').then(m => ({ default: m.OfflineFallback })));
 
 // Layout component extracts logic requiring useAuth context
 const Layout: React.FC = () => {
@@ -129,7 +131,7 @@ const Layout: React.FC = () => {
       {adminMaintenanceBanner}
       {!isAdminRoute && <Navbar />}
       <CartDrawer />
-      <main className="flex-grow">
+      <main className="flex-grow pb-24 md:pb-0">
         <AnimatePresence mode="wait">
           <Suspense fallback={<FullScreenLoader />}>
             <Routes location={location} key={location.pathname}>
@@ -265,6 +267,14 @@ const Layout: React.FC = () => {
                       <AdminDashboard />
                     </ErrorBoundary>
                   </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/offline"
+                element={
+                  <ErrorBoundary>
+                    <OfflineFallback />
+                  </ErrorBoundary>
                 }
               />
               <Route
