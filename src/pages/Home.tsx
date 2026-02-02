@@ -337,7 +337,7 @@ export const Home: React.FC = () => {
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-4 right-0 md:top-10 md:-right-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[140px] md:max-w-[150px] z-20"
+                  className="absolute top-4 right-0 md:top-10 md:-right-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[140px] md:max-w-[150px] z-20 hidden md:block"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-2 h-2 rounded-full bg-green-500"></div>
@@ -350,7 +350,7 @@ export const Home: React.FC = () => {
                 <motion.div
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute bottom-4 left-0 md:bottom-10 md:-left-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[140px] md:max-w-[150px] z-20"
+                  className="absolute bottom-4 left-0 md:bottom-10 md:-left-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[140px] md:max-w-[150px] z-20 hidden md:block"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <ScanFace className="w-3 h-3 text-brand-600" />
