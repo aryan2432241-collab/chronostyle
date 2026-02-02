@@ -326,8 +326,8 @@ export const Home: React.FC = () => {
             <div className="w-full md:w-1/2 mt-8 md:mt-0">
               <div className="relative aspect-square max-w-[320px] md:max-w-md mx-auto">
                 {/* Abstract Face Scan UI Representation */}
-                <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite]"></div>
-                <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+                <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite] hidden md:block"></div>
+                <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse] hidden md:block"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-tr from-brand-600 to-blue-600 rounded-full opacity-20 blur-xl animate-pulse"></div>
                   <ScanFace className="w-24 h-24 md:w-32 md:h-32 text-white/80" />
