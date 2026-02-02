@@ -292,6 +292,7 @@ const Layout: React.FC = () => {
       {/* <AIStylist /> */}
       {!isAdminRoute && <Footer isAdmin={isAdmin} />}
       <InstallPWA />
+      <MobileBottomNav />
     </div>
   );
 };
