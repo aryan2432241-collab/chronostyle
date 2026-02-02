@@ -239,7 +239,7 @@ export const Home: React.FC = () => {
                   <Star className="w-3.5 h-3.5 fill-current" />
                   <Star className="w-3.5 h-3.5 fill-current" />
                 </div>
-                <p className="text-xs">Trusted by 10k+ Customers</p>
+                <p className="text-xs">Trusted by many Customers</p>
               </div>
             </motion.div>
           </div>
@@ -323,7 +323,7 @@ export const Home: React.FC = () => {
                 *Privacy focused. Your photos are processed locally and never stored.
               </p>
             </div>
-            <div className="w-full md:w-1/2 mt-8 md:mt-0">
+            <div className="w-full md:w-1/2 mt-8 md:mt-0 hidden md:block">
               <div className="relative aspect-square max-w-[320px] md:max-w-md mx-auto">
                 {/* Abstract Face Scan UI Representation */}
                 <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite] hidden md:block"></div>
