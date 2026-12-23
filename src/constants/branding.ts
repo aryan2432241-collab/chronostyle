@@ -6,14 +6,14 @@ import { PDF_VECTOR_PATH, BRAND_COLORS, BRAND_NAME } from '../config/brand.const
 
 export const BRAND = {
   name: BRAND_NAME,
-  tagline: "Vision, Refined.",
-  website: "https://optistyle.com",
+  tagline: "Timeless Precision.",
+  website: "https://chronostyle.in",
   colors: {
     primary: BRAND_COLORS.primary,
-    primaryDark: '#1E40AF',
+    primaryDark: '#991B1B',
     text: BRAND_COLORS.dark,
-    textLight: '#64748B',
-    bg: '#F8FAFC',
+    textLight: '#71717A',
+    bg: '#FAFAFA',
     white: BRAND_COLORS.light
   }
 };

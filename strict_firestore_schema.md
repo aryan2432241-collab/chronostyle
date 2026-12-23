@@ -1,6 +1,6 @@
-# Strict Production Firestore Schema: OptiStyle Eyewear
+# Strict Production Firestore Schema: chronostyle Eyewear
 
-This document defines the **strictly mandated** Firestore schema for the OptiStyle platform. It adheres to the constraint of **Zero Extra Collections** and **Restricted Nesting**.
+This document defines the **strictly mandated** Firestore schema for the chronostyle platform. It adheres to the constraint of **Zero Extra Collections** and **Restricted Nesting**.
 
 ## 1. Firestore Collection Tree (Strict)
 
@@ -37,7 +37,7 @@ This document defines the **strictly mandated** Firestore schema for the OptiSty
 ```json
 {
   "uid": "user_v8g923...",
-  "email": "divya@optistyle.com",
+  "email": "divya@chronostyle.com",
   "phone": "+919876543210",
   "fullName": "Divya Test",
   "role": "customer", // 'customer', 'admin', 'seller'
@@ -70,7 +70,7 @@ This document defines the **strictly mandated** Firestore schema for the OptiSty
     "add": 2.00
   },
   "pd": 62.0, // Pupillary Distance
-  "scanUrl": "gs://optistyle.../rx_scan_123.jpg",
+  "scanUrl": "gs://chronostyle.../rx_scan_123.jpg",
   "createdAt": "2024-01-10T10:05:00Z"
 }
 ```

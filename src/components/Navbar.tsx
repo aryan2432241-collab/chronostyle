@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Menu, X, User, ScanFace, MessageSquare } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, Watch, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useSystem } from '../context/SystemContext';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -19,12 +19,11 @@ export const Navbar: React.FC = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
     { name: 'Shop', path: '/shop' },
-    { name: 'Men', path: '/shop?category=men' },
-    { name: 'Women', path: '/shop?category=women' },
-    { name: 'Sunglasses', path: '/shop?category=sunglasses' },
-    { name: 'Contact Lenses', path: '/shop?category=contact-lenses' },
+    { name: 'Luxury Watches', path: '/shop?type=luxury-watches' },
+    { name: 'Analog Watches', path: '/shop?type=analog-watches' },
+    { name: 'Digital Watches', path: '/shop?type=digital-watches' },
+    { name: 'About', path: '/about' },
   ];
 
   useEffect(() => {
@@ -36,12 +35,12 @@ export const Navbar: React.FC = () => {
   return (
     <>
       {settings.bannerMessage && (
-        <div className="bg-brand-600 dark:bg-brand-700 text-white text-center py-2 px-4 text-xs md:text-sm font-bold relative z-50 shadow-sm">
+        <div className="bg-slate-950 dark:bg-black text-white border-b border-brand-600/60 text-center py-2 px-4 text-xs md:text-sm font-semibold tracking-wide relative z-50 shadow-sm">
           {settings.bannerMessage}
         </div>
       )}
       <nav className={`sticky top-0 z-50 transition-all duration-500 font-sans py-3 ${scrolled
-        ? 'bg-white/60 dark:bg-slate-900/60 backdrop-blur-md border-b border-white/20 dark:border-white/5 shadow-md'
+        ? 'bg-white/85 dark:bg-slate-950/85 backdrop-blur-md border-b border-slate-200 dark:border-white/10 shadow-md'
         : 'bg-transparent border-b border-transparent'
         }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -157,11 +156,11 @@ export const Navbar: React.FC = () => {
 
                     <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800 space-y-4">
                       <Link
-                        to="/eye-test"
+                        to="/shop?type=luxury-watches"
                         onClick={() => setIsMobileMenuOpen(false)}
                         className="flex items-center justify-center gap-2 px-4 py-3.5 text-base font-bold text-white bg-brand-600 dark:bg-brand-500 rounded-xl shadow-lg shadow-brand-200 dark:shadow-none active:scale-95 transition-transform"
                       >
-                        <ScanFace className="w-5 h-5" /> Free Eye Test
+                        <Watch className="w-5 h-5" /> Luxury Watches
                       </Link>
                       <Link
                         to="/contact"
@@ -177,7 +176,7 @@ export const Navbar: React.FC = () => {
                     {/* Watermark */}
                     <Logo variant="icon" className="absolute -bottom-6 -right-6 w-32 h-32 opacity-[0.03] rotate-12 pointer-events-none text-slate-900 dark:text-white" />
                     <p className="text-xs text-slate-400 dark:text-slate-500 relative z-10">
-                      © 2024 OptiStyle. <br /> Designed for clarity.
+                      © {new Date().getFullYear()} ChronoStyle. <br /> Crafted for timeless precision.
                     </p>
                   </div>
                 </div>

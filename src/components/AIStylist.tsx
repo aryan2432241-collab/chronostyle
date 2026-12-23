@@ -8,7 +8,7 @@ export const AIStylist: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [messages, setMessages] = useState<{role: 'user' | 'bot', text: string}[]>([
-    { role: 'bot', text: "Hello! I'm your OptiStyle assistant. Tell me about your face shape or what style you're looking for!" }
+    { role: 'bot', text: "Hello! I'm your ChronoStyle watch specialist. Ask me about luxury automatics, classic analog dials, or rugged digital watches!" }
   ]);
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -33,7 +33,7 @@ export const AIStylist: React.FC = () => {
       const response = await getStylistRecommendation(userMsg);
       setMessages(prev => [...prev, { role: 'bot', text: response }]);
     } catch (e) {
-      setMessages(prev => [...prev, { role: 'bot', text: "I'm having trouble thinking right now. Try asking about 'round face' or 'aviators'!" }]);
+      setMessages(prev => [...prev, { role: 'bot', text: "I'm having trouble thinking right now. Try asking about 'luxury automatic', 'minimalist analog', or 'sport digital' watches!" }]);
     } finally {
       setLoading(false);
     }
@@ -108,7 +108,7 @@ export const AIStylist: React.FC = () => {
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSend()}
-                  placeholder="Ask about frames..."
+                  placeholder="Ask about watches..."
                   className="flex-1 px-4 py-2 bg-slate-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm transition-shadow"
                 />
                 <Button size="sm" onClick={handleSend} disabled={loading} className="px-3">

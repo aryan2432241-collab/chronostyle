@@ -13,30 +13,42 @@ export default {
       },
       colors: {
         brand: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7', // Primary Brand Color
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+          50: '#FEF2F2',
+          100: '#FEE2E2',
+          200: '#FECACA',
+          300: '#FCA5A5',
+          400: '#F87171',
+          500: '#EF4444',
+          600: '#DC2626', // Signature Luxury Crimson
+          700: '#B91C1C', // Deep Crimson Hover
+          800: '#991B1B',
+          900: '#7F1D1D',
+          950: '#450A0A',
         },
         slate: {
-          850: '#151e2e', // Deep Navy
-          950: '#020617', // Darkest Navy
+          50: '#FAFAFA',
+          100: '#F4F4F5',
+          200: '#E4E4E7',
+          300: '#D4D4D8',
+          400: '#A1A1AA',
+          500: '#71717A',
+          600: '#52525B',
+          700: '#27272A',
+          800: '#18181B',
+          850: '#111113',
+          900: '#0A0A0B',
+          950: '#050505',
         },
         gold: {
-          400: '#fbbf24',
-          500: '#f59e0b',
-          600: '#d97706',
+          400: '#E4E4E7',
+          500: '#DC2626',
+          600: '#B91C1C',
         }
       },
       fontFamily: {
         sans: ['Inter', 'sans-serif'],
-        heading: ['Montserrat', 'Playfair Display', 'serif'],
+        heading: ['Outfit', 'sans-serif'],
+        serif: ['Playfair Display', 'serif'],
       },
       backdropBlur: {
         xs: '2px',

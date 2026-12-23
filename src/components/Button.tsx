@@ -24,12 +24,12 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variants = {
     primary: "bg-brand-600 text-white hover:bg-brand-700 focus:ring-brand-500 shadow-sm hover:shadow-brand-600/30",
-    secondary: "bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-900 shadow-sm hover:shadow-slate-900/30 dark:bg-slate-700 dark:hover:bg-slate-600 dark:focus:ring-slate-700",
-    outline: "border-2 border-slate-200 bg-transparent hover:bg-slate-50 text-slate-700 hover:border-slate-300 focus:ring-slate-400 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:border-slate-600",
-    ghost: "bg-transparent hover:bg-slate-100 text-slate-700 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-brand-400",
+    secondary: "bg-slate-900 text-white hover:bg-slate-800 focus:ring-slate-900 shadow-sm hover:shadow-slate-900/30 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 dark:focus:ring-white",
+    outline: "border-2 border-slate-200 bg-transparent hover:bg-slate-50 text-slate-900 hover:border-slate-400 focus:ring-slate-400 dark:border-slate-700 dark:text-white dark:hover:bg-slate-800 dark:hover:border-slate-500",
+    ghost: "bg-transparent hover:bg-slate-100 text-slate-700 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-brand-400",
     danger: "bg-red-50 text-red-600 hover:bg-red-100 border border-red-100 focus:ring-red-500 dark:bg-red-900/20 dark:text-red-400 dark:border-red-900/30 dark:hover:bg-red-900/30",
-    white: "bg-white text-brand-600 hover:bg-brand-50 focus:ring-white shadow-sm",
-    "3d": "bg-yellow-400 text-slate-900 border-b-[6px] border-yellow-600 active:border-b-0 active:translate-y-[6px] hover:bg-yellow-300 transition-all shadow-xl hover:shadow-yellow-400/30 active:shadow-none"
+    white: "bg-white text-slate-950 hover:bg-slate-100 focus:ring-white shadow-sm",
+    "3d": "bg-slate-950 text-white border border-slate-700 border-b-[4px] border-b-brand-600 active:border-b active:translate-y-[3px] hover:bg-slate-900 dark:bg-white dark:text-slate-950 dark:border-b-brand-600 dark:hover:bg-slate-100 transition-all shadow-xl"
   };
 
   const sizes = {
@@ -44,9 +44,9 @@ export const Button: React.FC<ButtonProps> = ({
       whileHover={{
         scale: disabled || loading ? 1 : 1.02,
         boxShadow: variant === 'primary' && !disabled && !loading
-          ? "0 0 20px rgba(79, 70, 229, 0.4)" // Brand color glow
+          ? "0 0 20px rgba(220, 38, 38, 0.35)" // Subtle crimson glow
           : variant === 'secondary' && !disabled && !loading
-            ? "0 0 20px rgba(15, 23, 42, 0.4)"
+            ? "0 0 20px rgba(10, 10, 11, 0.4)"
             : undefined,
         transform: variant === '3d' ? 'none' : undefined // Let CSS handle 3d transform
       }}

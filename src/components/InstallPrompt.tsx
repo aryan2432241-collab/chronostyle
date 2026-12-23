@@ -26,7 +26,7 @@ export const InstallPrompt: React.FC = () => {
             <div>
               <h3 className="font-bold text-slate-900 dark:text-white">Install App</h3>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Install OptiStyle for a better experience and offline access.
+                Install ChronoStyle for a better experience and offline access.
               </p>
             </div>
           </div>

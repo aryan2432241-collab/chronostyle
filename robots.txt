@@ -1,5 +1,5 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://optistyle.com/sitemap.xml
+Sitemap: https://chronostyle.com/sitemap.xml
 

@@ -1,17 +1,17 @@
 
 import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { LENS_OPTIONS } from '../constants';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/Button';
-import { Star, Check, UploadCloud, Heart, Share2, Info } from 'lucide-react';
-import { LensOption, Product, Review, ManualPrescription } from '../types';
+import { Star, Check, Heart, Share2, Info } from 'lucide-react';
+import { LensOption, Product, Review } from '../types';
 import { PageTransition } from '../components/PageTransition';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '../components/Skeleton';
 import { api, endpoints, getWishlist, toggleWishlist } from '../services/api';
-import { fetchProductsWithCache } from '../services/productService';
+import { fetchProductsWithCache, fetchProductByIdWithFallback } from '../services/productService';
 import { Image } from '../components/Image';
 import { ProductCard } from '../components/ProductCard';
 import { ProductCardSkeleton } from '../components/ProductCardSkeleton';
@@ -30,50 +30,28 @@ export const ProductDetails: React.FC = () => {
 
   const [selectedLens, setSelectedLens] = useState<LensOption>(LENS_OPTIONS[0]);
   const [selectedLensPackage, setSelectedLensPackage] = useState<LensPackage | null>(null);
-  const [selectedVisionType, setSelectedVisionType] = useState<VisionType | null>(null);
   const [isLensModalOpen, setIsLensModalOpen] = useState(false);
-  const [prescriptionFile, setPrescriptionFile] = useState<File | null>(null);
 
-
-
-  // Update selected lens logic
+  // Update selected edition/care package logic
   useEffect(() => {
     if (!product) return;
 
-    if (product.type === 'contact-lenses') {
-      const powerOption = LENS_OPTIONS.find(o => o.id === 'single_vision') || LENS_OPTIONS[1];
-      setSelectedLens(powerOption);
-      setSelectedLensPackage(null);
-      setSelectedVisionType(null); // Contacts don't use this flow yet
-    } else {
-      // Default to Frame Only
-      const frameOnlyType = VISION_TYPES.find(v => v.id === 'frame_only');
-      const frameOnlyPkg = frameOnlyType?.packages[0];
+    const standardType = VISION_TYPES.find(v => v.id === 'standard_box');
+    const standardPkg = standardType?.packages[0];
 
-      if (frameOnlyPkg && frameOnlyType) {
-        setSelectedLensPackage(frameOnlyPkg);
-        setSelectedVisionType(frameOnlyType);
-        // Sync with old state for compatibility until Cart is fully refactored
-        setSelectedLens(frameOnlyPkg);
-      }
+    if (standardPkg && standardType) {
+      setSelectedLensPackage(standardPkg);
+      setSelectedLens(standardPkg);
     }
   }, [product]);
 
   // Handle Modal Selection
-  const handleLensSelect = (pkg: LensPackage, vision: VisionType) => {
+  const handleLensSelect = (pkg: LensPackage, _vision: VisionType) => {
     setSelectedLensPackage(pkg);
-    setSelectedVisionType(vision);
     setSelectedLens(pkg); // Sync compatibility
 
     setIsLensModalOpen(false);
   };
-
-  const [prescriptionMethod, setPrescriptionMethod] = useState<'upload' | 'manual'>('upload');
-  const [manualPrescription, setManualPrescription] = useState<ManualPrescription>({
-    rightEye: { sph: '', cyl: '', axis: '', add: '' },
-    leftEye: { sph: '', cyl: '', axis: '', add: '' },
-    pd: ''
-  });
   const [loading, setLoading] = useState(true);
   const [activeImage, setActiveImage] = useState(0);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -90,17 +68,17 @@ export const ProductDetails: React.FC = () => {
   const [shareMessage, setShareMessage] = useState<string | null>(null);
   const [isTryOnOpen, setIsTryOnOpen] = useState(false);
 
-  const getFaceShapeSuggestion = (shape: string | undefined): string => {
-    if (!shape) return 'Universal fit for most face shapes';
+  const getCaseShapeRecommendation = (shape: string | undefined): string => {
+    if (!shape) return 'Balanced proportions for everyday and formal wear';
     switch (shape.toLowerCase()) {
-      case 'round': return 'Best for Square, Rectangular, and Heart-shaped faces';
-      case 'square': return 'Best for Round and Oval faces';
-      case 'aviator': return 'Best for Heart, Oval, and Square faces';
-      case 'cat-eye': return 'Best for Diamond, Heart, and Square faces';
-      case 'rectangle': return 'Best for Round and Oval faces';
-      case 'oval': return 'Best for Square and Rectangular faces';
-      case 'wayfarer': return 'Best for Round, Oval, and Square faces';
-      default: return 'Universal fit for most face shapes';
+      case 'round': return 'Timeless silhouette ideal for formal attire, business wear, and slim-to-medium wrists';
+      case 'square': return 'Bold architectural presence suited for statement casual and modern office looks';
+      case 'rectangle': return 'Classic dress-watch profile that slides effortlessly under shirt cuffs';
+      case 'tonneau': return 'Distinctive curved luxury case designed for collectors and evening wear';
+      case 'cushion': return 'Vintage-inspired comfort fit great for medium-to-large wrists';
+      case 'octagonal': return 'Sport-luxury geometry combining rugged edge with sharp tailoring';
+      case 'oval': return 'Refined, understated elegance ideal for dress occasions and gifting';
+      default: return 'Versatile case profile suited for every occasion';
     }
   };
 
@@ -123,15 +101,8 @@ export const ProductDetails: React.FC = () => {
       }
 
       try {
-        const response = await api.get(endpoints.product(id));
+        const data = await fetchProductByIdWithFallback(id);
         if (!isMounted) return;
-        const data = response.data as Product | null;
-        if (data) {
-          // Ensure numeric types for critical fields to prevent UI/Logic mismatches
-          data.price = Number(data.price);
-          data.stock = Number(data.stock);
-          if (data.rating) data.rating = Number(data.rating);
-        }
         setProduct(data);
       } catch (error) {
         if (!isMounted) return;
@@ -155,7 +126,7 @@ export const ProductDetails: React.FC = () => {
   useEffect(() => {
     if (!product) return;
     try {
-      const key = 'optistyle_recent_products';
+      const key = 'chronostyle_recent_products';
       const saved = typeof window !== 'undefined' ? localStorage.getItem(key) : null;
       const existing = saved ? (JSON.parse(saved) as string[]) : [];
       const filtered = existing.filter(pid => pid !== product.id);
@@ -276,17 +247,17 @@ export const ProductDetails: React.FC = () => {
           : [product.image],
       description:
         product.description ||
-        'Premium eyewear from OptiStyle with prescription-ready lenses and honest pricing.',
+        'Authentic luxury, analog, or digital timepiece from ChronoStyle with honest pricing and warranty.',
       sku: product.id,
       brand: {
         '@type': 'Brand',
-        name: 'OptiStyle',
+        name: product.brand || 'ChronoStyle',
       },
       offers: {
         '@type': 'Offer',
         priceCurrency: 'INR',
         price: product.price,
-        url: `https://optistyle.com/product/${product.id}`,
+        url: `https://chronostyle.in/product/${product.id}`,
         availability: 'https://schema.org/InStock',
       },
       aggregateRating:
@@ -309,19 +280,19 @@ export const ProductDetails: React.FC = () => {
           '@type': 'ListItem',
           position: 1,
           name: 'Home',
-          item: 'https://optistyle.com/',
+          item: 'https://chronostyle.in/',
         },
         {
           '@type': 'ListItem',
           position: 2,
           name: 'Shop',
-          item: 'https://optistyle.com/shop',
+          item: 'https://chronostyle.in/shop',
         },
         {
           '@type': 'ListItem',
           position: 3,
           name: product.name,
-          item: `https://optistyle.com/product/${product.id}`,
+          item: `https://chronostyle.in/product/${product.id}`,
         },
       ],
     }
@@ -374,7 +345,7 @@ export const ProductDetails: React.FC = () => {
     if (!product) return;
     const url = `${window.location.origin}${window.location.pathname}#/product/${product.id}`;
     const title = product.name;
-    const text = 'Check out this frame on OptiStyle';
+    const text = 'Check out this watch on ChronoStyle';
 
     try {
       const navAny = navigator as any;
@@ -400,25 +371,13 @@ export const ProductDetails: React.FC = () => {
 
   const handleAddToCart = () => {
     if (product) {
-      addToCart(
-        product,
-        selectedLens,
-        selectedLensPackage,
-        prescriptionMethod === 'upload' ? prescriptionFile : null,
-        prescriptionMethod === 'manual' ? manualPrescription : null
-      );
+      addToCart(product, selectedLens, selectedLensPackage, null, null);
     }
   };
 
   const handleBuyNow = () => {
     if (product) {
-      addToCart(
-        product,
-        selectedLens,
-        selectedLensPackage,
-        prescriptionMethod === 'upload' ? prescriptionFile : null,
-        prescriptionMethod === 'manual' ? manualPrescription : null
-      );
+      addToCart(product, selectedLens, selectedLensPackage, null, null);
       navigate('/checkout');
     }
   };
@@ -435,7 +394,7 @@ export const ProductDetails: React.FC = () => {
     <PageTransition className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-32 md:pb-12">
       <SEO
         title={product ? product.name : 'Product Details'}
-        description={product ? product.description : 'View product details and specifications at OptiStyle.'}
+        description={product ? product.description : 'View timepiece details and specifications at ChronoStyle.'}
         url={product ? `/product/${product.id}` : ''}
         image={product ? product.image : undefined}
       />
@@ -610,7 +569,7 @@ export const ProductDetails: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                Includes frame and selected lenses.
+                Includes original watch, presentation box &amp; selected edition upgrade.
               </p>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed mt-4">{product!.description}</p>
             </div>
@@ -620,23 +579,23 @@ export const ProductDetails: React.FC = () => {
             <div className="mb-10">
               <div className="bg-slate-50 dark:bg-slate-800 rounded-xl p-4 border border-dashed border-slate-200 dark:border-slate-700">
                 <h3 className="font-bold text-slate-900 dark:text-white mb-2 text-sm">
-                  Frame size guide
+                  Case size guide
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-3">
-                  Most faces fit a medium size. Use these numbers on your existing frame as a reference.
+                  Most wrists wear a 38–42 mm case comfortably. Use these dimensions as a quick reference.
                 </p>
                 <div className="grid grid-cols-3 gap-3 text-center text-[11px] text-slate-600 dark:text-slate-300">
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-white">Lens width</p>
-                    <p className="mt-1">48–52 mm</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Case diameter</p>
+                    <p className="mt-1">38–42 mm</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-white">Bridge</p>
-                    <p className="mt-1">16–20 mm</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Lug width</p>
+                    <p className="mt-1">18–22 mm</p>
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-900 dark:text-white">Temple</p>
-                    <p className="mt-1">135–145 mm</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Case thickness</p>
+                    <p className="mt-1">8–12 mm</p>
                   </div>
                 </div>
               </div>
@@ -644,17 +603,17 @@ export const ProductDetails: React.FC = () => {
           )}
 
           {!loading && product && (
-            <div className="bg-blue-50 dark:bg-blue-900/20 rounded-xl p-4 border border-blue-100 dark:border-blue-800 mt-4">
+            <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-800 mt-4">
               <div className="flex items-start gap-3">
-                <div className="p-2 bg-blue-100 dark:bg-blue-800 rounded-lg text-blue-600 dark:text-blue-300">
+                <div className="p-2 bg-brand-600/10 rounded-lg text-brand-600 dark:text-brand-500">
                   <Info className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 dark:text-white text-sm mb-1">
-                    Face Shape Recommendation
+                    Style &amp; Occasion Recommendation
                   </h3>
                   <p className="text-sm text-slate-600 dark:text-slate-300">
-                    {getFaceShapeSuggestion(product.shape)}
+                    {getCaseShapeRecommendation(product.shape)}
                   </p>
                 </div>
               </div>
@@ -666,197 +625,52 @@ export const ProductDetails: React.FC = () => {
 
 
           <div className="border-t border-slate-200 dark:border-slate-700 py-6 space-y-6">
-            {product?.type === 'contact-lenses' ? (
-              /* KEEP EXISTING CONTACT LENS LOGIC */
-              <>
-                <h3 className="font-bold text-slate-900 dark:text-white">Select Power</h3>
-                <div className="p-4 rounded-xl border border-brand-600 bg-brand-50 dark:bg-brand-900/20 dark:border-brand-400">
-                  <div className="flex justify-between items-center">
-                    <span className="font-semibold text-slate-900 dark:text-white">Enter Power Details</span>
-                  </div>
+            <h3 className="font-bold text-slate-900 dark:text-white">Edition &amp; Care Package</h3>
+
+            {/* Selected Package Display */}
+            <div className="p-4 rounded-xl border-2 border-brand-600 bg-brand-50/30 dark:border-brand-500 dark:bg-brand-900/10">
+              <div className="flex justify-between items-start mb-2">
+                <div>
+                  <p className="font-bold text-slate-900 dark:text-white text-lg">
+                    {selectedLensPackage?.name || 'Standard Watch Box'}
+                  </p>
+                  <p className="text-slate-500 dark:text-slate-400 text-sm">
+                    {selectedLensPackage?.description || 'Original watch with standard brand box and 1-year warranty.'}
+                  </p>
                 </div>
-              </>
-            ) : (
-              /* NEW LENSKART STYLE FLOW */
-              <>
-                <h3 className="font-bold text-slate-900 dark:text-white">Lens Package</h3>
-
-                {/* Selected Package Display */}
-                <div className="p-4 rounded-xl border-2 border-brand-600 bg-brand-50/30 dark:border-brand-500 dark:bg-brand-900/10">
-                  <div className="flex justify-between items-start mb-2">
-                    <div>
-                      <p className="font-bold text-slate-900 dark:text-white text-lg">
-                        {selectedLensPackage?.name || 'Frame Only'}
-                      </p>
-                      <p className="text-slate-500 dark:text-slate-400 text-sm">
-                        {selectedLensPackage?.description}
-                      </p>
-                    </div>
-                    <div className="text-right">
-                      <p className="font-bold text-brand-600 dark:text-brand-400 text-lg">
-                        {selectedLensPackage?.price ? `+₹${selectedLensPackage.price}` : 'Free'}
-                      </p>
-                    </div>
-                  </div>
-
-                  {selectedLensPackage && selectedLensPackage.features && (
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {selectedLensPackage.features.map((f, i) => (
-                        <span key={i} className="text-xs bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-2 py-1 rounded-md flex items-center gap-1">
-                          <Check className="w-3 h-3 text-green-500" /> {f}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="mt-4 w-full border-brand-200 hover:bg-brand-50 dark:border-brand-800 dark:hover:bg-brand-900/30"
-                    onClick={() => setIsLensModalOpen(true)}
-                  >
-                    Change Lens Package
-                  </Button>
+                <div className="text-right">
+                  <p className="font-bold text-brand-600 dark:text-brand-400 text-lg">
+                    {selectedLensPackage?.price ? `+₹${selectedLensPackage.price}` : 'Included'}
+                  </p>
                 </div>
+              </div>
 
-                <LensSelectionModal
-                  isOpen={isLensModalOpen}
-                  onClose={() => setIsLensModalOpen(false)}
-                  onSelect={handleLensSelect}
-                  productType={product?.type || 'eyeglasses'}
-                />
-              </>
-            )}
+              {selectedLensPackage && selectedLensPackage.features && (
+                <div className="flex flex-wrap gap-2 mt-3">
+                  {selectedLensPackage.features.map((f, i) => (
+                    <span key={i} className="text-xs bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 px-2 py-1 rounded-md flex items-center gap-1">
+                      <Check className="w-3 h-3 text-green-500" /> {f}
+                    </span>
+                  ))}
+                </div>
+              )}
 
-            {/* Prescription Section - Only show if purely Frame Only is NOT selected (or if user explicit wants it) 
-                Actually, 'Frame Only' (pkg price 0) usually means no prescription.
-                But 'Zero Power' also has price > 0.
-                Let's hide Prescription inputs if 'frame_only' package is selected.
-            */}
-            {/* Prescription Section */}
-            <AnimatePresence>
-              {!loading && (
-                product?.type === 'contact-lenses' ||
-                (selectedVisionType && selectedVisionType.id !== 'frame_only' && selectedVisionType.id !== 'zero_power')
-              ) && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="space-y-4 pt-2">
-                      <div className="flex gap-2 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
-                        <button
-                          className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${prescriptionMethod === 'upload'
-                            ? 'bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                            }`}
-                          onClick={() => setPrescriptionMethod('upload')}
-                        >
-                          Upload Photo
-                        </button>
-                        <button
-                          className={`flex-1 py-2 text-sm font-medium rounded-md transition-colors ${prescriptionMethod === 'manual'
-                            ? 'bg-white dark:bg-slate-600 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
-                            }`}
-                          onClick={() => setPrescriptionMethod('manual')}
-                        >
-                          Enter Manually
-                        </button>
-                      </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="mt-4 w-full border-brand-200 hover:bg-brand-50 dark:border-brand-800 dark:hover:bg-brand-900/30"
+                onClick={() => setIsLensModalOpen(true)}
+              >
+                Customize Strap / Warranty / Gift Box
+              </Button>
+            </div>
 
-                      {prescriptionMethod === 'upload' ? (
-                        <div className="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-6 text-center hover:border-brand-500 dark:hover:border-brand-400 transition-colors">
-                          <input
-                            type="file"
-                            id="prescription-upload"
-                            className="hidden"
-                            accept="image/*,.pdf"
-                            onChange={(e) => setPrescriptionFile(e.target.files?.[0] || null)}
-                          />
-                          <label htmlFor="prescription-upload" className="cursor-pointer block">
-                            {prescriptionFile ? (
-                              <div className="flex items-center justify-center gap-2 text-green-600 dark:text-green-400 font-medium">
-                                <Check className="w-5 h-5" />
-                                <span className="truncate max-w-[200px]">{prescriptionFile.name}</span>
-                              </div>
-                            ) : (
-                              <div className="space-y-2">
-                                {/* Assuming CloudUpload or similar icon is available, using generic text/icon if not sure */}
-                                <div className="mx-auto w-10 h-10 bg-slate-100 dark:bg-slate-800 rounded-full flex items-center justify-center">
-                                  {/* Using Check because I saw it imported, safer than guessing Upload */}
-                                  <span className="text-2xl text-slate-400">↑</span>
-                                </div>
-                                <p className="text-sm font-medium text-slate-900 dark:text-white">
-                                  Click to upload prescription
-                                </p>
-                                <p className="text-xs text-slate-500 dark:text-slate-400">
-                                  JPG, PNG or PDF
-                                </p>
-                              </div>
-                            )}
-                          </label>
-                        </div>
-                      ) : (
-                        <div className="space-y-4 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
-                          <div className="grid grid-cols-[1fr_repeat(4,1fr)] gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400 text-center mb-1">
-                            <div className="text-left pl-2">Eye</div>
-                            <div>SPH</div>
-                            <div>CYL</div>
-                            <div>AXIS</div>
-                            <div>ADD</div>
-                          </div>
-
-                          {/* Right Eye */}
-                          <div className="grid grid-cols-[1fr_repeat(4,1fr)] gap-2 items-center">
-                            <span className="font-bold text-sm text-slate-900 dark:text-white pl-2">Right (OD)</span>
-                            {['sph', 'cyl', 'axis', 'add'].map((field) => (
-                              <input
-                                key={`right-${field}`}
-                                type="text"
-                                placeholder="0.00"
-                                className="w-full px-2 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg text-center dark:bg-slate-800 dark:text-white focus:ring-1 focus:ring-brand-500"
-                                value={manualPrescription.rightEye[field as keyof typeof manualPrescription.rightEye]}
-                                onChange={(e) => setManualPrescription(prev => ({
-                                  ...prev,
-                                  rightEye: { ...prev.rightEye, [field]: e.target.value }
-                                }))}
-                              />
-                            ))}
-                          </div>
-
-                          {/* Left Eye */}
-                          <div className="grid grid-cols-[1fr_repeat(4,1fr)] gap-2 items-center">
-                            <span className="font-bold text-sm text-slate-900 dark:text-white pl-2">Left (OS)</span>
-                            {['sph', 'cyl', 'axis', 'add'].map((field) => (
-                              <input
-                                key={`left-${field}`}
-                                type="text"
-                                placeholder="0.00"
-                                className="w-full px-2 py-1.5 text-sm border border-slate-200 dark:border-slate-700 rounded-lg text-center dark:bg-slate-800 dark:text-white focus:ring-1 focus:ring-brand-500"
-                                value={manualPrescription.leftEye[field as keyof typeof manualPrescription.leftEye]}
-                                onChange={(e) => setManualPrescription(prev => ({
-                                  ...prev,
-                                  leftEye: { ...prev.leftEye, [field]: e.target.value }
-                                }))}
-                              />
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg flex gap-3 items-start">
-                        <div className="mt-0.5 text-blue-600 dark:text-blue-400">ℹ</div>
-                        <p className="text-xs text-blue-700 dark:text-blue-300">
-                          Don't have your prescription handy? You can skip this and provide it later to our support team over WhatsApp.
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-            </AnimatePresence>
+            <LensSelectionModal
+              isOpen={isLensModalOpen}
+              onClose={() => setIsLensModalOpen(false)}
+              onSelect={handleLensSelect}
+              productType={product?.type || 'analog-watches'}
+            />
           </div>
 
 
@@ -925,7 +739,7 @@ export const ProductDetails: React.FC = () => {
                   <p className="text-sm text-slate-500 dark:text-slate-400">
                     {totalReviews > 0
                       ? `Based on ${totalReviews} review${totalReviews > 1 ? 's' : ''}.`
-                      : 'No reviews yet. Be the first to review this frame.'}
+                      : 'No reviews yet. Be the first to review this watch.'}
                   </p>
                 </div>
                 {totalReviews > 0 && (
@@ -1076,7 +890,7 @@ export const ProductDetails: React.FC = () => {
                           className="w-full text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-white px-3 py-2 outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 resize-none min-h-[80px]"
                           value={reviewComment}
                           onChange={e => setReviewComment(e.target.value)}
-                          placeholder="How is the fit, comfort and quality?"
+                          placeholder="How is the finish, comfort, and timekeeping accuracy?"
                         />
                       </div>
                       {reviewError && (
@@ -1094,7 +908,7 @@ export const ProductDetails: React.FC = () => {
                     </form>
                   ) : (
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Please sign in to share your experience with this frame.
+                      Please sign in to share your experience with this timepiece.
                     </p>
                   )}
                 </div>

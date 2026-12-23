@@ -5,8 +5,7 @@ import { Package, Clock, Download, Undo2, AlertTriangle, CheckCircle, MapPin, Ar
 import { requestOrderRefund, downloadOrderInvoice } from '../services/api';
 import { Order } from '../types';
 import { Button } from '../components/Button';
-import { collection, query, where, orderBy, onSnapshot } from 'firebase/firestore';
-import { db } from '../firebase';
+import { localGetOrdersByUser, subscribeStore } from '../services/localStore';
 import { SEO } from '../components/SEO';
 import { PageTransition } from '../components/PageTransition';
 
@@ -20,28 +19,26 @@ export const Orders: React.FC = () => {
     useEffect(() => {
         if (!user) return;
 
-        // Real-time listener using onSnapshot (Optimized: Single Listener)
-        const q = query(
-            collection(db, 'orders'),
-            where('userId', '==', user.id)
-            // orderBy('date', 'desc') // Requires composite index, doing client-side sort for safety
-        );
+        const loadOrders = () => {
+            try {
+                const ordersData = localGetOrdersByUser(user.id);
+                ordersData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                setOrders(ordersData);
+                setError(null);
+            } catch (err) {
+                console.error("Failed to load orders", err);
+                setError("Could not load orders.");
+            } finally {
+                setLoading(false);
+            }
+        };
 
-        const unsubscribe = onSnapshot(q, (snapshot) => {
-            const ordersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Order[];
-            // Client-side sort to avoid index requirements
-            ordersData.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-            setOrders(ordersData);
-            setLoading(false);
-            setError(null);
-        }, (err) => {
-            console.error("Failed to subscribe to orders", err);
-            setError("Could not load live updates.");
-            setLoading(false);
+        loadOrders();
+        return subscribeStore((collection) => {
+            if (!collection || collection === 'orders') {
+                loadOrders();
+            }
         });
-
-        return () => unsubscribe();
     }, [user]);
 
     useEffect(() => {

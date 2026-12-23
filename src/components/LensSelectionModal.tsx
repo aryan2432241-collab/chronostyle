@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check, ChevronRight, Info, Shield, Zap, Eye, Sun } from 'lucide-react';
+import { X, Check, ChevronRight, Shield, Gift, Watch, Layers } from 'lucide-react';
 import { VisionType, LensPackage } from '../types';
 import { VISION_TYPES } from '../constants';
 import { Button } from './Button';
@@ -9,7 +9,7 @@ interface LensSelectionModalProps {
     isOpen: boolean;
     onClose: () => void;
     onSelect: (lens: LensPackage, visionType: VisionType) => void;
-    productType: string; // 'eyeglasses' | 'sunglasses' | 'contact-lenses'
+    productType: string; // 'luxury-watches' | 'analog-watches' | 'digital-watches'
 }
 
 export const LensSelectionModal: React.FC<LensSelectionModalProps> = ({
@@ -46,17 +46,12 @@ export const LensSelectionModal: React.FC<LensSelectionModalProps> = ({
         }
     };
 
-    // Filter vision types based on product type
-    const availableVisionTypes = VISION_TYPES.filter(v => {
-        // If sunglasses, maybe limit options or default to Frame Only/Zero Power + Power
-        // For MVP, show all compatible types
-        if (productType === 'contact-lenses') return false; // Contacts handled differently
-        return true;
-    });
+    // Show all watch edition/care/strap upgrade options
+    const availableVisionTypes = VISION_TYPES;
 
     const getStepTitle = () => {
-        if (step === 1) return "What do you use your glasses for?";
-        if (step === 2) return `Select your ${selectedVision?.name} Package`;
+        if (step === 1) return "Customize your watch edition";
+        if (step === 2) return `Select your ${selectedVision?.name} Option`;
         return "";
     };
 
@@ -117,11 +112,11 @@ export const LensSelectionModal: React.FC<LensSelectionModalProps> = ({
                                                 onClick={() => handleVisionSelect(type)}
                                                 className="flex flex-col items-center text-center p-6 border-2 border-slate-100 dark:border-slate-800 rounded-xl hover:border-brand-500 dark:hover:border-brand-400 hover:bg-brand-50 dark:hover:bg-brand-900/10 transition-all group"
                                             >
-                                                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-100 dark:group-hover:bg-brand-900/50 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                                                    {type.id === 'single_vision' && <Eye className="w-6 h-6" />}
-                                                    {type.id === 'bifocal' && <Info className="w-6 h-6" />}
-                                                    {type.id === 'zero_power' && <Shield className="w-6 h-6" />}
-                                                    {type.id === 'frame_only' && <Sun className="w-6 h-6" />}
+                                                <div className="w-12 h-12 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white rounded-full flex items-center justify-center mb-4 group-hover:bg-brand-600/10 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">
+                                                    {type.id === 'standard_box' && <Watch className="w-6 h-6" />}
+                                                    {type.id === 'strap_upgrade' && <Layers className="w-6 h-6" />}
+                                                    {type.id === 'warranty_care' && <Shield className="w-6 h-6" />}
+                                                    {type.id === 'gift_edition' && <Gift className="w-6 h-6" />}
                                                 </div>
                                                 <h3 className="font-bold text-slate-900 dark:text-white mb-1">
                                                     {type.name}

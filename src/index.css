@@ -22,20 +22,19 @@
   }
 
   body {
-    @apply text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 transition-colors duration-300 antialiased overflow-x-hidden;
-    /* Optimizing touch interactions */
+    @apply text-slate-900 dark:text-white bg-white dark:bg-slate-950 transition-colors duration-300 antialiased overflow-x-hidden;
     touch-action: manipulation;
-
-    /* Custom Selection Color */
-    ::selection {
-      @apply bg-brand-200 dark:bg-brand-900/50 text-brand-900 dark:text-brand-100;
-    }
   }
 
-  /* Subtle Dark Mode Texture */
+  ::selection {
+    @apply bg-brand-600 text-white;
+  }
+
+  /* Subtle Luxury Dark Mode Vignette with whisper of crimson */
   .dark body {
-    background-image: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.03), transparent 40%),
-      radial-gradient(circle at 0% 100%, rgba(14, 165, 233, 0.02), transparent 30%);
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.06), transparent 45%),
+      radial-gradient(circle at 100% 100%, rgba(255, 255, 255, 0.03), transparent 35%);
     background-attachment: fixed;
   }
 }
@@ -53,9 +52,9 @@
 
 /* Glassmorphism Utilities */
 .glass {
-  @apply bg-white/10 dark:bg-black/20 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-xl;
+  @apply bg-white/10 dark:bg-black/40 backdrop-blur-lg border border-white/20 dark:border-white/10 shadow-xl;
 }
 
 .glass-card {
-  @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-md border border-white/40 dark:border-slate-700 shadow-lg;
+  @apply bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-lg;
 }

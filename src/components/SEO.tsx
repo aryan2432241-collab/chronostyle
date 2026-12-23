@@ -10,19 +10,19 @@ interface SEOProps {
   noIndex?: boolean;
 }
 
-export const SEO: React.FC<SEOProps> = ({ 
-  title, 
-  description, 
-  keywords, 
-  image = '/optistyle-logo.svg', 
+export const SEO: React.FC<SEOProps> = ({
+  title,
+  description,
+  keywords,
+  image = '/chronostyle-logo.svg',
   url,
   noIndex = false
 }) => {
-  const siteTitle = 'OptiStyle | Quality Eyewear, Honest Prices';
-  const defaultDescription = "OptiStyle is India's trusted online optical store for prescription glasses, computer glasses and sunglasses. Premium frames, honest prices, fast delivery and easy returns.";
-  const fullTitle = title ? `${title} | OptiStyle` : siteTitle;
-  const fullUrl = url ? `https://optistyle.com${url}` : 'https://optistyle.com';
-  const fullImage = image.startsWith('http') ? image : `https://optistyle.com${image}`;
+  const siteTitle = 'ChronoStyle | Luxury, Analog & Digital Watches';
+  const defaultDescription = "ChronoStyle is India's trusted online watch store for luxury watches, classic analog timepieces, and rugged digital watches. Authentic craftsmanship, honest prices, fast delivery and easy returns.";
+  const fullTitle = title ? `${title} | ChronoStyle` : siteTitle;
+  const fullUrl = url ? `https://chronostyle.in${url}` : 'https://chronostyle.in';
+  const fullImage = image.startsWith('http') ? image : `https://chronostyle.in${image}`;
 
   return (
     <Helmet>

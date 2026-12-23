@@ -23,57 +23,57 @@ interface ScanResult {
 }
 
 const MOCK_RESULTS: Record<string, ScanResult> = {
-  Oval: {
-    shape: 'Oval',
+  Classic: {
+    shape: 'Classic',
     measurements: {
-      faceLengthWidth: '1.48 (Balanced)',
-      jawCheek: '0.82 (Soft Taper)',
-      foreheadJaw: '1.15 (Proportional)',
+      faceLengthWidth: '40 mm (Balanced)',
+      jawCheek: '20 mm Lug Width',
+      foreheadJaw: '9.5 mm Profile',
     },
-    features: ['Balanced proportions', 'Softly curved jawline', 'Cheekbones widest part'],
+    features: ['Refined dress proportions', 'Versatile everyday silhouette', 'Fits slim to medium wrists'],
     symmetry: 'High',
-    summary: 'Your face length is greater than the width, with a forehead slightly wider than the jaw. The jawline is rounded rather than sharp.',
+    summary: 'Your profile pairs best with timeless round analog and luxury dress watches that balance presence and elegance.',
     confidence: 94,
-    recommendedFrames: ['Square', 'Rectangle', 'Aviator']
+    recommendedFrames: ['luxury-watches', 'analog-watches']
   },
-  Round: {
-    shape: 'Round',
+  Executive: {
+    shape: 'Executive',
     measurements: {
-      faceLengthWidth: '1.05 (Near Equal)',
-      jawCheek: '0.95 (Full)',
-      foreheadJaw: '1.02 (Symmetric)',
+      faceLengthWidth: '42 mm (Commanding)',
+      jawCheek: '22 mm Lug Width',
+      foreheadJaw: '11.2 mm Profile',
     },
-    features: ['Soft angles', 'Full cheeks', 'Curved chin'],
+    features: ['Bold wrist presence', 'Strong angular lines', 'Suits formal & tailored wear'],
     symmetry: 'High',
-    summary: 'Face width and length are roughly equal. Features are soft and rounded with no sharp angles at the jaw.',
+    summary: 'An architectural octagonal or chronograph luxury watch complements your confident style for boardrooms and evenings.',
     confidence: 92,
-    recommendedFrames: ['Square', 'Rectangle', 'Geometric']
+    recommendedFrames: ['luxury-watches', 'analog-watches']
   },
-  Square: {
-    shape: 'Square',
+  Sporty: {
+    shape: 'Sporty',
     measurements: {
-      faceLengthWidth: '1.08 (Compact)',
-      jawCheek: '0.98 (Strong)',
-      foreheadJaw: '1.00 (Equal)',
+      faceLengthWidth: '44 mm (Rugged)',
+      jawCheek: '22 mm Lug Width',
+      foreheadJaw: '12.5 mm Profile',
     },
-    features: ['Strong jawline', 'Broad forehead', 'Angular features'],
+    features: ['Active lifestyle match', 'High durability priority', 'Great legibility'],
     symmetry: 'Moderate',
-    summary: 'Forehead, cheekbones, and jawline are all approximately the same width. The jawline is sharp and defined.',
+    summary: 'Shock-resistant digital chronographs and dual-time sport watches fit your dynamic daily schedule.',
     confidence: 95,
-    recommendedFrames: ['Round', 'Oval', 'Cat-Eye']
+    recommendedFrames: ['digital-watches', 'analog-watches']
   },
-  Heart: {
-    shape: 'Heart',
+  Minimalist: {
+    shape: 'Minimalist',
     measurements: {
-      faceLengthWidth: '1.35 (Tapered)',
-      jawCheek: '0.70 (Narrow)',
-      foreheadJaw: '1.40 (Wide Top)',
+      faceLengthWidth: '38 mm (Slim)',
+      jawCheek: '18 mm Lug Width',
+      foreheadJaw: '8.0 mm Profile',
     },
-    features: ['Wide forehead', 'High cheekbones', 'Pointed chin'],
+    features: ['Clean dial aesthetic', 'Lightweight comfort', 'Understated luxury'],
     symmetry: 'Moderate',
-    summary: 'Your forehead is the widest part of your face, tapering down to a narrower, sometimes pointed chin.',
+    summary: 'Ultra-thin analog watches with Milanese mesh or leather straps deliver effortless modern sophistication.',
     confidence: 91,
-    recommendedFrames: ['Aviator', 'Round', 'Wayfarer']
+    recommendedFrames: ['analog-watches', 'digital-watches']
   }
 };
 
@@ -296,8 +296,8 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                     <ScanFace className="w-5 h-5 text-brand-600" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 dark:text-white">AI Vision Analysis</h3>
-                    <p className="text-xs text-slate-500">v2.4.0 • Biometric Estimation</p>
+                    <h3 className="font-bold text-slate-900 dark:text-white">AI Watch Style Matcher</h3>
+                    <p className="text-xs text-slate-500">v2.4.0 • Wrist &amp; Style Profile</p>
                   </div>
                 </div>
                 <button onClick={onClose} className="p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
@@ -335,9 +335,9 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                       </div>
                     )}
 
-                    <h4 className="text-xl font-bold mb-2 dark:text-white">Face Analysis Input</h4>
+                    <h4 className="text-xl font-bold mb-2 dark:text-white">Wrist &amp; Style Input</h4>
                     <p className="text-slate-500 dark:text-slate-400 mb-6 text-sm">
-                      Ensure neutral expression, good lighting, and no obstructions.
+                      Capture or upload a well-lit photo to match your style with luxury, analog, or digital watches.
                     </p>
                     
                     <div className="flex flex-col gap-3 w-full">
@@ -429,7 +429,7 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                       </div>
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <h4 className="text-2xl font-bold text-slate-900 dark:text-white">{result.shape} Face</h4>
+                          <h4 className="text-2xl font-bold text-slate-900 dark:text-white">{result.shape} Style</h4>
                           <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-bold border border-green-200">
                             {result.confidence}% Confidence
                           </span>
@@ -476,7 +476,7 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                               </li>
                             ))}
                             <li className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300">
-                               <Grid className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+                               <Grid className="w-4 h-4 text-brand-600 mt-0.5 shrink-0" />
                                Symmetry: <span className="font-semibold">{result.symmetry}</span>
                             </li>
                           </ul>
@@ -484,12 +484,12 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                       </div>
                     </div>
 
-                    <div className="bg-blue-50 dark:bg-blue-900/10 border border-blue-100 dark:border-blue-900/30 p-4 rounded-xl mb-8">
-                       <h5 className="font-semibold text-blue-800 dark:text-blue-300 mb-2 flex items-center gap-2">
-                         <ShieldCheck className="w-4 h-4" />
+                    <div className="bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 p-4 rounded-xl mb-8">
+                       <h5 className="font-semibold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
+                         <ShieldCheck className="w-4 h-4 text-brand-600" />
                          Structure Summary
                        </h5>
-                       <p className="text-sm text-blue-700 dark:text-blue-400 leading-relaxed">
+                       <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                          {result.summary}
                        </p>
                     </div>
@@ -498,8 +498,8 @@ export const FaceScanModal: React.FC<FaceScanModalProps> = ({ isOpen, onClose })
                       <Button variant="outline" className="flex-1" onClick={onClose}>
                         Close Analysis
                       </Button>
-                      <Button className="flex-1" onClick={() => window.location.href = `/shop?shape=${result.recommendedFrames[0].toLowerCase()}`}>
-                        Shop {result.recommendedFrames[0]} Frames
+                      <Button className="flex-1" onClick={() => window.location.href = `/#/shop?type=${result.recommendedFrames[0]}`}>
+                        Shop {result.recommendedFrames[0].replace('-', ' ')}
                       </Button>
                     </div>
                     

@@ -5,10 +5,10 @@ import { SEO } from '../components/SEO';
 export const ShippingPolicy: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
-      <SEO 
-        title="Shipping Policy | OptiStyle"
-        description="Check our shipping policy, delivery times and serviceable locations across India. We offer fast and secure delivery."
-        url="https://optistyle.com/shipping"
+      <SEO
+        title="Shipping Policy | ChronoStyle"
+        description="Check our insured watch shipping policy, delivery times and serviceable locations across India. Fast and secure delivery."
+        url="/shipping-policy"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
@@ -19,7 +19,7 @@ export const ShippingPolicy: React.FC = () => {
             Shipping Policy
           </h1>
           <p className="text-lg text-slate-600">
-            How we pack, ship, and deliver your OptiStyle order across India.
+            How we pack, insure, ship, and deliver your ChronoStyle watch across India.
           </p>
           <p className="text-sm text-slate-400 mt-2">Last Updated: March 15, 2025</p>
         </div>
@@ -40,7 +40,7 @@ export const ShippingPolicy: React.FC = () => {
             <h2 className="text-xl font-bold text-slate-900 mb-3">2. Order Processing Time</h2>
             <ul className="list-disc pl-5 space-y-2 text-slate-600">
               <li>Orders are usually processed and packed within 24–48 working hours.</li>
-              <li>Custom prescription lenses may need additional processing time.</li>
+              <li>Luxury timepieces undergo an additional multi-point authenticity &amp; quality inspection prior to dispatch.</li>
               <li>Orders placed on Sundays or public holidays are processed on the next working day.</li>
             </ul>
           </section>
@@ -86,7 +86,7 @@ export const ShippingPolicy: React.FC = () => {
             <p className="text-slate-600 leading-relaxed">
               Once your order is dispatched, you will receive tracking details on your registered
               email or phone number. You can also view order status from the “My Orders” section in
-              your OptiStyle account.
+              your ChronoStyle account.
             </p>
           </section>
 
@@ -134,7 +134,7 @@ export const ShippingPolicy: React.FC = () => {
             <p className="text-slate-600 leading-relaxed">
               For any questions related to shipping, delivery delays, or courier issues, please
               contact our support team at{' '}
-              <span className="font-semibold text-brand-700">optistyle.india@gmail.com</span> or call{' '}
+              <span className="font-semibold text-brand-700">chronostyle.india@gmail.com</span> or call{' '}
               <span className="font-semibold text-brand-700">+91 80053 43226</span>.
             </p>
           </section>

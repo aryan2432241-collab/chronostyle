@@ -6,8 +6,6 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { api, getWishlist } from '../services/api';
 import { Order, Product } from '../types';
 import { SavedAddressList } from '../components/SavedAddressList';
-import { db } from '../firebase';
-import { doc, updateDoc } from 'firebase/firestore';
 import { saveUserAddress } from '../services/addressService';
 import { SEO } from '../components/SEO';
 import { PageTransition } from '../components/PageTransition';

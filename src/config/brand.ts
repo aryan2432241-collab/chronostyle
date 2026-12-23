@@ -1,5 +1,5 @@
 
-import logoAsset from '../assets/optistyle-logo.svg';
+import logoAsset from '../assets/chronostyle-logo.svg';
 import { BRAND_NAME, BRAND_COLORS, PDF_VECTOR_PATH } from './brand.constants';
 
 // SINGLE SOURCE OF TRUTH FOR BRANDING

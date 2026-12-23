@@ -11,7 +11,7 @@ export const Image: React.FC<ImageProps> = ({
   alt,
   className,
   containerClassName,
-  fallbackSrc = 'https://images.unsplash.com/photo-1572635196237-14b3f281e960?q=80&w=800&auto=format&fit=crop', // Default generic eyewear placeholder
+  fallbackSrc = 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=800&auto=format&fit=crop', // Default watch placeholder
   ...props
 }) => {
   const [isLoading, setIsLoading] = useState(true);

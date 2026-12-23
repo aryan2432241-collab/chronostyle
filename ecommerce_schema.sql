@@ -1,5 +1,5 @@
 -- =======================================================================================
--- OPTISTYLE / E-COMMERCE PRODUCTION DATABASE SCHEMA (PostgreSQL)
+-- chronostyle / E-COMMERCE PRODUCTION DATABASE SCHEMA (PostgreSQL)
 -- =======================================================================================
 -- Designed for High Scalability (Millions of Users/Orders)
 -- Tech Stack: PostgreSQL 14+

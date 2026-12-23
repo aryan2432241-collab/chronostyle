@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="ChronoStyle Emblem">
+  <defs>
+    <linearGradient id="csBezel" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3F3F46"/>
+      <stop offset="50%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </linearGradient>
+    <radialGradient id="csDial" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle Integrated Watch Lugs -->
+  <path d="M23 4H41L43.5 11H20.5L23 4Z" fill="#0A0A0B" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="M20.5 53H43.5L41 60H23L20.5 53Z" fill="#0A0A0B" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Fluted Right Crown at 3 o'clock -->
+  <rect x="54.5" y="27.5" width="4.5" height="9" rx="1.5" fill="#18181B" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1"/>
+  <line x1="56.8" y1="28.5" x2="56.8" y2="35.5" stroke="#DC2626" stroke-width="0.9" stroke-linecap="round"/>
+
+  <!-- Outer Octagonal Haute-Horlogerie Case -->
+  <polygon points="21,9 43,9 55,21 55,43 43,55 21,55 9,43 9,21" fill="url(#csBezel)" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="1.6" stroke-linejoin="round"/>
+
+  <!-- 8 Precision Bezel Screws (Signature Luxury Detail) -->
+  <circle cx="22.8" cy="12.8" r="1" fill="#A1A1AA"/>
+  <circle cx="41.2" cy="12.8" r="1" fill="#A1A1AA"/>
+  <circle cx="51.2" cy="22.8" r="1" fill="#A1A1AA"/>
+  <circle cx="51.2" cy="41.2" r="1" fill="#A1A1AA"/>
+  <circle cx="41.2" cy="51.2" r="1" fill="#A1A1AA"/>
+  <circle cx="22.8" cy="51.2" r="1" fill="#A1A1AA"/>
+  <circle cx="12.8" cy="41.2" r="1" fill="#A1A1AA"/>
+  <circle cx="12.8" cy="22.8" r="1" fill="#A1A1AA"/>
+
+  <!-- Inner Obsidian Dial -->
+  <circle cx="32" cy="32" r="17.5" fill="url(#csDial)" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Architectural "C" Track Arc (Monogram Hint) -->
+  <path d="M40.5 23.5A12 12 0 1 0 40.5 40.5" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Cardinal Indices (Crimson Ruby Marker at 12) -->
+  <path d="M32 16.5L34 19.6L32 21L30 19.6L32 16.5Z" fill="#DC2626"/>
+  <rect x="44" y="31.2" width="3.5" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="31.2" y="44" width="1.6" height="3.5" rx="0.8" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="16.5" y="31.2" width="3.5" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.9"/>
+
+  <!-- Classic 10:10 Dauphine Hands (Crisp White) -->
+  <path d="M32 32L23.5 25.5L25.5 24.4L32 32Z" fill="#FFFFFF"/>
+  <path d="M32 32L23.5 25.5L22.5 27.2L32 32Z" fill="#D4D4D8"/>
+
+  <path d="M32 32L42.8 22.8L41.8 21.8L32 32Z" fill="#FFFFFF"/>
+  <path d="M32 32L42.8 22.8L43.5 24L32 32Z" fill="#D4D4D8"/>
+
+  <!-- Signature Crimson Red Sweeping Second Hand -->
+  <line x1="27.2" y1="36.2" x2="40.5" y2="39.5" stroke="#DC2626" stroke-width="1.35" stroke-linecap="round"/>
+  <circle cx="28.2" cy="36.4" r="1.4" fill="#050505" stroke="#DC2626" stroke-width="1.1"/>
+
+  <!-- Crimson Center Ruby Pinion -->
+  <circle cx="32" cy="32" r="2.6" fill="#0A0A0B" stroke="#FFFFFF" stroke-width="1.1"/>
+  <circle cx="32" cy="32" r="1.2" fill="#DC2626"/>
+</svg>

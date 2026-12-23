@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { updateOrderStatus } from '../../services/adminService';
-import { exportAdminData } from '../../services/api';
+import { exportAdminData, downloadOrderInvoice } from '../../services/api';
 import { Order } from '../../types';
 import { Search, Eye, Filter, Download, FileSpreadsheet, Package, Truck, CheckCircle, Clock, X, MapPin, Phone, Mail, CreditCard, User } from 'lucide-react';
 import { Button } from '../Button';
-import { collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
-import { db } from '../../firebase';
+import { localGetAllOrders, subscribeStore } from '../../services/localStore';
 
 export const AdminOrders: React.FC = () => {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -15,25 +14,17 @@ export const AdminOrders: React.FC = () => {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
-    setLoading(true);
-    // Optimization: Limit to last 50 orders to prevent quota exhaustion
-    // Real-time listener for live updates
-    const q = query(
-        collection(db, 'orders'),
-        orderBy('date', 'desc'),
-        limit(50)
-    );
+    const loadOrders = () => {
+      setOrders(localGetAllOrders());
+      setLoading(false);
+    };
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-        const ordersData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Order[];
-        setOrders(ordersData);
-        setLoading(false);
-    }, (error) => {
-        console.error("Admin orders listener error", error);
-        setLoading(false);
+    loadOrders();
+    return subscribeStore((collection) => {
+      if (!collection || collection === 'orders') {
+        loadOrders();
+      }
     });
-
-    return () => unsubscribe();
   }, []);
 
   const handleStatusChange = async (id: string, newStatus: Order['status']) => {
@@ -217,18 +208,18 @@ export const AdminOrders: React.FC = () => {
                             <p className="font-semibold text-slate-200">₹{item.price.toLocaleString()}</p>
                           </div>
                           
-                          {/* Lens Details */}
+                          {/* Edition / Strap Package Details */}
                           {item.selectedLens && (
                             <div className="mt-3 text-sm bg-slate-900 p-2 rounded border border-slate-800/50">
-                              <p className="text-slate-300"><span className="text-slate-500">Lens:</span> {item.selectedLens.name} (+₹{item.selectedLens.price})</p>
+                              <p className="text-slate-300"><span className="text-slate-500">Edition / Care:</span> {item.selectedLens.name} (+₹{item.selectedLens.price})</p>
                             </div>
                           )}
 
-                          {/* Prescription Details */}
+                          {/* Legacy note */}
                           {(item.prescriptionFile || item.manualPrescription) && (
                             <div className="mt-2 text-xs text-brand-400 flex items-center gap-1">
                                 <FileSpreadsheet className="w-3 h-3" />
-                                Prescription Attached
+                                Custom Note Attached
                             </div>
                           )}
                         </div>
@@ -316,7 +307,11 @@ export const AdminOrders: React.FC = () => {
                         <option value="delivered">Delivered</option>
                         <option value="cancelled">Cancelled</option>
                      </select>
-                     <Button variant="outline" className="border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs">
+                     <Button
+                        variant="outline"
+                        onClick={() => downloadOrderInvoice(selectedOrder.id)}
+                        className="border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 text-xs"
+                     >
                         Download Invoice
                      </Button>
                   </div>

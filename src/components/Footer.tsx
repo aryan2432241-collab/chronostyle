@@ -29,10 +29,10 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
           <div className="space-y-6">
             <Logo variant="full" size="lg" />
             <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-xs">
-              India's favorite online optical store. We provide high-quality eyewear at honest prices, delivered directly to your doorstep.
+              India's premier online watch destination. Discover authentic luxury, classic analog, and rugged digital watches at honest prices.
             </p>
             <div className="flex gap-4">
-              <SocialIcon icon={Instagram} href="https://www.instagram.com/optistyle.india/" />
+              <SocialIcon icon={Instagram} href="https://www.instagram.com/chronostyle.india/" />
               <SocialIcon icon={Facebook} />
               <SocialIcon icon={Twitter} />
             </div>
@@ -42,11 +42,11 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
           <div>
             <h4 className="font-bold text-slate-900 dark:text-white mb-6 uppercase tracking-wider text-xs">Shop</h4>
             <ul className="space-y-4 text-sm">
-              <li><FooterLink to="/shop">All Eyeglasses</FooterLink></li>
-              <li><FooterLink to="/shop?category=sunglasses">Sunglasses</FooterLink></li>
-              <li><FooterLink to="/shop?category=men">Men's Collection</FooterLink></li>
-              <li><FooterLink to="/shop?category=women">Women's Collection</FooterLink></li>
-              <li><Link to="/eye-test" className="text-brand-600 font-bold hover:underline">Free Eye Test</Link></li>
+              <li><FooterLink to="/shop">All Watches</FooterLink></li>
+              <li><FooterLink to="/shop?type=luxury-watches">Luxury Watches</FooterLink></li>
+              <li><FooterLink to="/shop?type=analog-watches">Analog Watches</FooterLink></li>
+              <li><FooterLink to="/shop?type=digital-watches">Digital Watches</FooterLink></li>
+              <li><Link to="/shop?gender=men" className="text-brand-600 font-bold hover:underline">Men's Collection</Link></li>
             </ul>
           </div>
 
@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-brand-600 mt-0.5 shrink-0" />
                 <p className="text-sm text-slate-500 dark:text-slate-400">
-                  Eye Care Optical, Near Gahoi Vatika, Peetambra Road,<br />
+                  ChronoStyle Watch Studio, Near Gahoi Vatika, Peetambra Road,<br />
                   Gahoi Colony, Datia-475661, Madhya Pradesh
                 </p>
               </div>
@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
 
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-brand-600 shrink-0" />
-                <p className="text-sm text-slate-600 dark:text-slate-400">optistyle.india@gmail.com
+                <p className="text-sm text-slate-600 dark:text-slate-400">chronostyle.india@gmail.com
                 </p>
               </div>
             </div>
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ isAdmin = false }) => {
         {/* Footer Bottom */}
         <div className="mt-16 pt-8 border-t border-slate-100 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-xs text-slate-400 dark:text-slate-500">
-            © {currentYear} OptiStyle India Pvt Ltd. All rights reserved.
+            © {currentYear} ChronoStyle India Pvt Ltd. All rights reserved.
           </p>
 
           <div className="flex items-center gap-4">

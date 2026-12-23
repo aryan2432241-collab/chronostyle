@@ -82,9 +82,9 @@ export const startPayment = async (details: PaymentDetails): Promise<{ success: 
         key: key_id,
         amount: amount,
         currency: currency,
-        name: "OptiStyle India",
+        name: "chronostyle India",
         description: "Eyewear Purchase",
-        order_id: order_id, 
+        order_id: order_id,
         prefill: {
           name: `${details.user.firstName} ${details.user.lastName}`,
           email: details.user.email,
@@ -111,7 +111,7 @@ export const startPayment = async (details: PaymentDetails): Promise<{ success: 
           }
         },
         modal: {
-          ondismiss: function() {
+          ondismiss: function () {
             resolve({ success: false, error: "Payment cancelled by user" });
           }
         }
@@ -119,7 +119,7 @@ export const startPayment = async (details: PaymentDetails): Promise<{ success: 
 
       const rzp = new window.Razorpay(options);
       rzp.on('payment.failed', function (response: any) {
-         resolve({ success: false, error: response.error.description });
+        resolve({ success: false, error: response.error.description });
       });
       rzp.open();
     });

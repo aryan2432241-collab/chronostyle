@@ -1,9 +1,9 @@
 
 ================================================================================
-COMPLETE TROUBLESHOOTING GUIDE - OptiStyle Platform
+COMPLETE TROUBLESHOOTING GUIDE - chronostyle Platform
 ================================================================================
 
-This document lists EVERY possible problem you might face while running, building, or deploying the OptiStyle application, along with exact step-by-step solutions.
+This document lists EVERY possible problem you might face while running, building, or deploying the chronostyle application, along with exact step-by-step solutions.
 
 Use "Ctrl+F" (or Cmd+F) to search for your error message.
 

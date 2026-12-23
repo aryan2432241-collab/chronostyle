@@ -1,9 +1,9 @@
 
 ================================================================================
-OptiStyle - FUTURE APP INTEGRATION ARCHITECTURE (Android / iOS / PWA)
+chronostyle - FUTURE APP INTEGRATION ARCHITECTURE (Android / iOS / PWA)
 ================================================================================
 
-This document outlines the architectural strategy to extend OptiStyle from a Web-only platform to a unified Web + Mobile ecosystem.
+This document outlines the architectural strategy to extend chronostyle from a Web-only platform to a unified Web + Mobile ecosystem.
 
 CORE PRINCIPLE: "Write Once (Backend), Run Everywhere (Clients)."
 
@@ -160,7 +160,7 @@ STRATEGY:
 7. DEEP LINKING (URL STRATEGY)
 ================================================================================
 
-Objective: Clicking `optistyle.com/product/123` in WhatsApp opens the App (if installed) or Website.
+Objective: Clicking `chronostyle.com/product/123` in WhatsApp opens the App (if installed) or Website.
 
 IMPLEMENTATION:
 - Android: App Links (verified via `assetlinks.json` hosted on website).

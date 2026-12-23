@@ -1,40 +1,43 @@
-import { api, endpoints } from './api';
+import { DEFAULT_WATCH_PRODUCTS } from '../constants';
 
 /**
- * Generic AI Service
- * 
- * This service communicates with the backend AI abstraction layer.
- * It is completely agnostic of the underlying AI provider (DeepSeek, OpenAI, or Mock).
+ * Pure client-side AI Watch Stylist — recommends watches from our 50-watch catalog
+ * with zero backend calls required.
  */
-
-export interface AIResponse {
-  reply: string;
-  suggestedAction?: 'shop_men' | 'shop_women' | 'eye_test';
-}
-
 export const getStylistRecommendation = async (userQuery: string): Promise<string> => {
-  try {
-    const response = await api.post<AIResponse>(endpoints.chat, {
-      message: userQuery,
-      context: 'optical_stylist'
-    });
-    return response.data.reply;
-  } catch (error) {
-    console.error("AI Service Error:", error);
-    // Fallback if backend is unreachable
-    return "I'm having a little trouble connecting to my style database right now. However, for round faces, I generally recommend square frames, and for square faces, round frames work beautifully!";
+  const q = userQuery.toLowerCase();
+  const matches = DEFAULT_WATCH_PRODUCTS.filter(p => {
+    if (q.includes('luxury') || q.includes('automatic') || q.includes('tourbillon') || q.includes('gold')) {
+      return p.type === 'luxury-watches';
+    }
+    if (q.includes('digital') || q.includes('sport') || q.includes('led') || q.includes('waterproof') || q.includes('runner')) {
+      return p.type === 'digital-watches';
+    }
+    if (q.includes('analog') || q.includes('leather') || q.includes('classic') || q.includes('minimalist')) {
+      return p.type === 'analog-watches';
+    }
+    if (q.includes('women') || q.includes('gift for her') || q.includes('diamond') || q.includes('rose')) {
+      return p.category === 'women';
+    }
+    if (q.includes('kid') || q.includes('child')) {
+      return p.category === 'kids';
+    }
+    if (q.includes('men') || q.includes('formal') || q.includes('office')) {
+      return p.category === 'men';
+    }
+    return false;
+  });
+
+  if (matches.length > 0) {
+    const picks = matches.slice(0, 3)
+      .map(p => `${p.name} (₹${p.price.toLocaleString('en-IN')})`)
+      .join(', ');
+    return `Great choice! Based on your style, I recommend: ${picks}. Browse our Shop to compare case shapes, dimensions, and strap upgrades.`;
   }
+
+  return "I'd love to help you find the right timepiece! Try asking about 'luxury automatic', 'minimalist analog', 'waterproof digital', 'women's watches', or 'kids watches'. You can also use code CHRONO10 at checkout for 10% off.";
 };
 
-export const getEyeTestAnalysis = async (results: any): Promise<string> => {
-  try {
-    // We send the JSON object as a string message so the AI can parse and explain it.
-    const response = await api.post<AIResponse>(endpoints.chat, {
-      message: JSON.stringify(results, null, 2),
-      context: 'eye_test_analysis'
-    });
-    return response.data.reply;
-  } catch (error) {
-    return "Analysis complete. Your vision results suggest you may benefit from corrective lenses. Please consult a local optometrist for a medical confirmation.";
-  }
+export const getEyeTestAnalysis = async (_results: any): Promise<string> => {
+  return 'Explore our luxury, analog, and digital watch collections to find your perfect fit.';
 };

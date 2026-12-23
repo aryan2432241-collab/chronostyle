@@ -1,17 +1,17 @@
 import React from 'react';
-import { Shield, Lock, Eye, Mail, Phone, MapPin } from 'lucide-react';
+import { Shield, Lock, Watch, Mail, Phone, MapPin } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 export const PrivacyPolicy: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
-      <SEO 
-        title="Privacy Policy | OptiStyle"
-        description="Learn how OptiStyle India collects, uses and protects your personal data. We are committed to your privacy and data security."
-        url="https://optistyle.com/privacy"
+      <SEO
+        title="Privacy Policy | ChronoStyle"
+        description="Learn how ChronoStyle India collects, uses and protects your personal data. We are committed to your privacy and data security."
+        url="/privacy-policy"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center justify-center p-3 bg-brand-100 rounded-full text-brand-600 mb-4">
@@ -31,7 +31,7 @@ export const PrivacyPolicy: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">1. Who We Are & Why This Matters</h2>
             <p className="text-slate-600 leading-relaxed mb-4">
-              Welcome to <strong>OptiStyle India</strong>. We are an online eyewear store committed to helping you see better and look great. We understand that when you shop online or take an eye test, you are trusting us with your personal details.
+              Welcome to <strong>ChronoStyle India</strong>. We are an online watch store committed to bringing you authentic luxury, analog, and digital watches. We understand that when you shop online, you are trusting us with your personal details.
             </p>
             <p className="text-slate-600 leading-relaxed">
               This Privacy Policy explains exactly what information we collect, why we need it, and how we keep it safe. We have written this in simple English because we believe you have the right to understand exactly what happens with your data.
@@ -47,7 +47,7 @@ export const PrivacyPolicy: React.FC = () => {
             <ul className="list-disc pl-5 space-y-2 text-slate-600">
               <li><strong>Personal Details:</strong> Your name, phone number, and email address. We need your phone number to send order updates via SMS or WhatsApp, which is common in India.</li>
               <li><strong>Delivery Information:</strong> Your complete physical address, landmark, and pincode so our delivery partners can find you easily.</li>
-              <li><strong>Eye Test Data:</strong> If you use our AI Vision Screening, we collect data about your visual acuity and color perception. <strong>Note:</strong> This is used only to generate your report and is not a medical record.</li>
+              <li><strong>Watch Preferences:</strong> If you use our AI Watch Style Matcher, we process preferences in your browser to suggest matching case shapes and categories.</li>
               <li><strong>Device Information:</strong> We may look at what device (mobile or laptop) you are using to ensure our website works smoothly for you.</li>
             </ul>
           </section>
@@ -57,30 +57,30 @@ export const PrivacyPolicy: React.FC = () => {
             <h2 className="text-xl font-bold text-slate-900 mb-3">3. How We Use Your Information</h2>
             <p className="text-slate-600 mb-4">We do not sell your personal data. We strictly use it for:</p>
             <ul className="list-disc pl-5 space-y-2 text-slate-600">
-              <li><strong>Processing Orders:</strong> To confirm your order, print your invoice, and ship your glasses.</li>
+              <li><strong>Processing Orders:</strong> To confirm your order, print your invoice, and ship your watch securely.</li>
               <li><strong>Customer Support:</strong> If you call us, we pull up your details to help you faster.</li>
-              <li><strong>Vision Analysis:</strong> Our AI engine uses your inputs to estimate your eye power and suggest frames.</li>
-              <li><strong>Communication:</strong> To send you the Invoice, Eye Test Certificate, and tracking updates.</li>
+              <li><strong>Style Matching:</strong> Our style assistant uses your preferences to recommend luxury, analog, or digital watches.</li>
+              <li><strong>Communication:</strong> To send you the Invoice, warranty certificate, and tracking updates.</li>
               <li><strong>Legal Reasons:</strong> To comply with Indian tax laws (GST) and safety regulations.</li>
             </ul>
           </section>
 
-          {/* 4. Eye Test & Health Data */}
+          {/* 4. Authenticity & Warranty Data */}
           <section className="bg-brand-50 p-6 rounded-xl border border-brand-100">
             <div className="flex items-center gap-3 mb-3">
-              <Eye className="w-6 h-6 text-brand-600" />
-              <h2 className="text-xl font-bold text-brand-900">4. Important: Your Eye Test Data</h2>
+              <Watch className="w-6 h-6 text-brand-600" />
+              <h2 className="text-xl font-bold text-brand-900">4. Authenticity &amp; Warranty Records</h2>
             </div>
             <p className="text-brand-800 leading-relaxed">
-              We treat your vision screening data with high sensitivity. Please understand that <strong>OptiStyle is not a hospital</strong>. The data collected during the eye test is for <em>screening purposes only</em>. We store this data securely to allow you to download your certificate later. We do not share your vision results with advertisers.
+              We store order and warranty registration details securely so you can claim servicing or strap replacements effortlessly. Photos used in our AI Watch Style Matcher are processed locally and are never stored on our servers.
             </p>
           </section>
 
           {/* 5. Cookies */}
           <section>
-            <h2 className="text-xl font-bold text-slate-900 mb-3">5. Cookies & Tracking</h2>
+            <h2 className="text-xl font-bold text-slate-900 mb-3">5. Cookies &amp; Tracking</h2>
             <p className="text-slate-600 leading-relaxed">
-              Cookies are small digital files that live on your browser. We use them to "remember" you. For example, if you add glasses to your cart and close the page, cookies help keep them there when you come back. We also use basic analytics to see which frames are popular in India. You can turn off cookies in your browser settings, but some parts of the site might not work perfectly.
+              Cookies are small digital files that live on your browser. We use them to "remember" you. For example, if you add watches to your cart and close the page, cookies help keep them there when you come back. We also use basic analytics to see which collections are popular in India. You can turn off cookies in your browser settings, but some parts of the site might not work perfectly.
             </p>
           </section>
 
@@ -99,10 +99,10 @@ export const PrivacyPolicy: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">7. How We Secure Your Data</h2>
             <div className="flex items-start gap-3">
-                <Lock className="w-5 h-5 text-green-600 mt-1 shrink-0" />
-                <p className="text-slate-600 leading-relaxed">
-                    We use industry-standard <strong>SSL Encryption</strong> (that little lock symbol in your address bar). This means when you enter details on our site, they are scrambled into a code that hackers cannot read. We limit access to your data only to employees who strictly need it to do their jobs.
-                </p>
+              <Lock className="w-5 h-5 text-green-600 mt-1 shrink-0" />
+              <p className="text-slate-600 leading-relaxed">
+                We use industry-standard <strong>SSL Encryption</strong> (that little lock symbol in your address bar). This means when you enter details on our site, they are scrambled into a code that hackers cannot read. We limit access to your data only to employees who strictly need it to do their jobs.
+              </p>
             </div>
           </section>
 
@@ -113,10 +113,10 @@ export const PrivacyPolicy: React.FC = () => {
               You are in control. You have the right to:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-slate-600 mt-2">
-                <li>Ask for a copy of the data we hold about you.</li>
-                <li>Request us to correct wrong address or phone details.</li>
-                <li>Request us to delete your account (unless we need to keep invoice data for tax laws).</li>
-                <li>Unsubscribe from our marketing emails or SMS at any time.</li>
+              <li>Ask for a copy of the data we hold about you.</li>
+              <li>Request us to correct wrong address or phone details.</li>
+              <li>Request us to delete your account (unless we need to keep invoice data for tax laws).</li>
+              <li>Unsubscribe from our marketing emails or SMS at any time.</li>
             </ul>
           </section>
 
@@ -124,7 +124,7 @@ export const PrivacyPolicy: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">9. Children's Privacy</h2>
             <p className="text-slate-600 leading-relaxed">
-              OptiStyle is intended for use by adults. If you are under 18, you may use our website and eye test only with the involvement of a parent or guardian. We do not knowingly collect personal information from children without parental consent.
+              ChronoStyle is intended for use by adults. If you are under 18, you may use our website only with the involvement of a parent or guardian. We do not knowingly collect personal information from children without parental consent.
             </p>
           </section>
 
@@ -132,19 +132,19 @@ export const PrivacyPolicy: React.FC = () => {
           <section className="border-t border-slate-100 pt-8 mt-8">
             <h2 className="text-xl font-bold text-slate-900 mb-6">Have Questions? Contact Us</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="flex items-center gap-3 text-slate-600">
-                    <Mail className="w-5 h-5 text-brand-600" />
-                    <span>optistyle.india@gmail.com
-</span>
-                </div>
-                <div className="flex items-center gap-3 text-slate-600">
-                    <Phone className="w-5 h-5 text-brand-600" />
-                    <span>+91 80053 43226</span>
-                </div>
-                <div className="flex items-center gap-3 text-slate-600">
-                    <MapPin className="w-5 h-5 text-brand-600" />
-                    <span>Datia Madhya-pradesh </span>
-                </div>
+              <div className="flex items-center gap-3 text-slate-600">
+                <Mail className="w-5 h-5 text-brand-600" />
+                <span>chronostyle.india@gmail.com
+                </span>
+              </div>
+              <div className="flex items-center gap-3 text-slate-600">
+                <Phone className="w-5 h-5 text-brand-600" />
+                <span>+91 80053 43226</span>
+              </div>
+              <div className="flex items-center gap-3 text-slate-600">
+                <MapPin className="w-5 h-5 text-brand-600" />
+                <span>Datia Madhya-pradesh </span>
+              </div>
             </div>
           </section>
 

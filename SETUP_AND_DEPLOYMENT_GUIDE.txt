@@ -1,6 +1,6 @@
 
 ================================================================================
-OptiStyle - COMPLETE SETUP & DEPLOYMENT GUIDE
+chronostyle - COMPLETE SETUP & DEPLOYMENT GUIDE
 ================================================================================
 
 This document is your master guide for running the project locally and deploying it to the web.

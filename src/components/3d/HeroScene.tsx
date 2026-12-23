@@ -26,14 +26,14 @@ export const HeroScene: React.FC = () => {
                                 clearcoat={1}
                                 attenuationDistance={0.5}
                                 attenuationColor="#ffffff"
-                                color="#a5f3fc"
+                                color="#e4e4e7"
                                 background={undefined}
                             />
                         </Cylinder>
 
                         {/* Inner Ring (Frame) */}
                         <Torus args={[2.3, 0.05, 16, 100]} rotation={[Math.PI / 2, Math.PI / 6, 0]}>
-                            <meshStandardMaterial color="#334155" metalness={0.8} roughness={0.2} />
+                            <meshStandardMaterial color="#18181b" metalness={0.9} roughness={0.15} />
                         </Torus>
                     </group>
                 </FloatingElement>
@@ -43,7 +43,7 @@ export const HeroScene: React.FC = () => {
                     <group position={[-3, 2, -2]}>
                         <Sphere args={[0.8, 32, 32]}>
                             <MeshDistortMaterial
-                                color="#60a5fa"
+                                color="#dc2626"
                                 envMapIntensity={1}
                                 clearcoat={1}
                                 clearcoatRoughness={0}
@@ -58,7 +58,7 @@ export const HeroScene: React.FC = () => {
                 <FloatingElement speed={1.2} rotationIntensity={0.8} floatIntensity={1.5}>
                     <group position={[-2.5, -2, -1]}>
                         <Sphere args={[0.5, 32, 32]}>
-                            <meshStandardMaterial color="#fcd34d" metalness={0.6} roughness={0.2} />
+                            <meshStandardMaterial color="#f4f4f5" metalness={0.8} roughness={0.15} />
                         </Sphere>
                     </group>
                 </FloatingElement>

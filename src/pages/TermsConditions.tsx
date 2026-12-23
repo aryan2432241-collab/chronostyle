@@ -7,9 +7,9 @@ export const TermsConditions: React.FC = () => {
   return (
     <div className="bg-slate-50 min-h-screen py-12">
       <SEO 
-        title="Terms & Conditions | OptiStyle"
-        description="Read the terms and conditions for using OptiStyle India. Information on orders, payments, shipping, returns and eye test disclaimer."
-        url="https://optistyle.com/terms"
+        title="Terms & Conditions | ChronoStyle"
+        description="Read the terms and conditions for using ChronoStyle India. Information on watch orders, payments, insured shipping, returns and warranties."
+        url="/terms-conditions"
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -32,7 +32,7 @@ export const TermsConditions: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">1. Introduction & Agreement</h2>
             <p className="text-slate-600 leading-relaxed">
-              Welcome to <strong>OptiStyle India</strong> ("We", "Us", "Our"). By accessing our website, using our AI eye test, or buying our products, you agree to follow these Terms and Conditions. If you do not agree with any part of these terms, please do not use our website.
+              Welcome to <strong>ChronoStyle India</strong> ("We", "Us", "Our"). By accessing our website, using our style matcher, or buying our watches, you agree to follow these Terms and Conditions. If you do not agree with any part of these terms, please do not use our website.
             </p>
             <p className="text-slate-600 mt-2">
               We want to be transparent and fair. These terms are here to protect both you (the customer) and us (the service provider).
@@ -42,29 +42,29 @@ export const TermsConditions: React.FC = () => {
           {/* 2. Services Provided */}
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">2. Services We Provide</h2>
-            <p className="text-slate-600 mb-2">OptiStyle offers the following services:</p>
+            <p className="text-slate-600 mb-2">ChronoStyle offers the following services:</p>
             <ul className="list-disc pl-5 space-y-2 text-slate-600">
-              <li><strong>E-commerce:</strong> Selling optical frames, sunglasses, and lenses.</li>
-              <li><strong>Vision Screening:</strong> An online tool to estimate your visual acuity.</li>
-              <li><strong>Information:</strong> Blogs and content regarding eye health and fashion.</li>
+              <li><strong>E-commerce:</strong> Selling luxury watches, analog watches, digital watches, and accessories.</li>
+              <li><strong>Style Matcher:</strong> An online assistant to help match watch styles and case sizes to your preferences.</li>
+              <li><strong>Information:</strong> Horology guides and content regarding watch care and styling.</li>
             </ul>
           </section>
 
-          {/* 3. CRITICAL DISCLAIMER */}
+          {/* 3. WARRANTY DISCLAIMER */}
           <section className="bg-amber-50 p-6 rounded-xl border border-amber-200">
             <div className="flex items-center gap-3 mb-3">
               <AlertTriangle className="w-6 h-6 text-amber-600" />
-              <h2 className="text-xl font-bold text-amber-900">3. Eye Test Medical Disclaimer</h2>
+              <h2 className="text-xl font-bold text-amber-900">3. Watch Warranty &amp; Water-Resistance Notice</h2>
             </div>
             <p className="text-amber-900 font-medium leading-relaxed">
-              This is the most important part of our terms. Please read carefully:
+              Please keep these care guidelines in mind:
             </p>
             <ul className="list-disc pl-5 space-y-2 text-amber-800 mt-3">
-                <li>The "Free Eye Test" provided on OptiStyle is a <strong>screening tool only</strong>.</li>
-                <li>It is <strong>NOT</strong> a replacement for a comprehensive eye exam by a qualified doctor or optometrist.</li>
-                <li>The results are estimates based on your inputs and screen calibration. They may not be 100% accurate.</li>
-                <li><strong>We do not provide medical diagnoses.</strong> If you feel eye pain, redness, or sudden vision loss, visit a hospital immediately.</li>
-                <li>By using the test, you agree that OptiStyle is not liable for any health issues arising from the use or misuse of this tool.</li>
+                <li>All watches include a standard <strong>1-year movement warranty</strong> (extendable via Shield or Concierge plans).</li>
+                <li>Warranty covers internal manufacturing defects in the movement, not physical impact, broken crystals, or strap wear.</li>
+                <li>Always verify each watch&apos;s ATM water-resistance rating before swimming or showering, and ensure crowns are fully pushed in or screwed down.</li>
+                <li>Leather straps should be kept dry and away from prolonged moisture or chemicals.</li>
+                <li>Our AI Watch Style Matcher offers styling guidance only and exact fit may vary by wrist circumference.</li>
             </ul>
           </section>
 
@@ -73,7 +73,7 @@ export const TermsConditions: React.FC = () => {
             <h2 className="text-xl font-bold text-slate-900 mb-3">4. Orders, Pricing & Payments</h2>
             <ul className="list-disc pl-5 space-y-2 text-slate-600">
               <li><strong>Pricing:</strong> All prices listed are in Indian Rupees (₹) and are inclusive of GST unless stated otherwise.</li>
-              <li><strong>Availability:</strong> We try to keep stock updated, but sometimes hot-selling frames might go out of stock after you order. In such cases, we will refund you immediately.</li>
+              <li><strong>Availability:</strong> We try to keep stock updated, but sometimes limited-edition watches might go out of stock after you order. In such cases, we will refund you immediately.</li>
               <li><strong>Payments:</strong> We accept UPI, Credit/Debit Cards, and Netbanking via secure gateways. Cash on Delivery (COD) may be available for specific pincodes.</li>
               <li><strong>Cancellation:</strong> You can cancel your order before it is shipped. Once shipped, it cannot be cancelled, only returned.</li>
             </ul>
@@ -96,24 +96,24 @@ export const TermsConditions: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">6. Returns & Refunds Policy</h2>
             <p className="text-slate-600 leading-relaxed">
-              We want you to love your glasses. If you don't, we offer a <strong>14-Day Return Policy</strong>.
+              We want you to love your timepiece. If you don't, we offer a <strong>14-Day Return Policy</strong>.
             </p>
             <ul className="list-disc pl-5 space-y-2 text-slate-600 mt-2">
-                <li>Frames must be unused and in original packaging.</li>
-                <li>Customized prescription lenses cannot be fully refunded as they are made specifically for your eyes, but we may offer a partial refund or store credit.</li>
-                <li>Refunds are processed to your original payment method within 5-7 days after we receive the return.</li>
+                <li>Watches must be unworn, with protective films intact, and in original box with warranty cards and accessories.</li>
+                <li>Custom engraved or resized bracelets may incur a restocking deduction.</li>
+                <li>Refunds are processed to your original payment method within 5-7 days after we inspect and approve the return.</li>
             </ul>
           </section>
 
           {/* 7. User Responsibilities */}
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">7. User Responsibilities</h2>
-            <p className="text-slate-600">When using OptiStyle, you agree to:</p>
+            <p className="text-slate-600">When using ChronoStyle, you agree to:</p>
             <ul className="list-disc pl-5 space-y-2 text-slate-600 mt-2">
                 <li>Provide accurate name, address, and phone number.</li>
                 <li>Not use the website for any illegal activity or fraud.</li>
                 <li>Not attempt to hack, disrupt, or copy our website code or design.</li>
-                <li>Ensure your screen is calibrated correctly if taking the eye test.</li>
+                <li>Inspect high-value watch packages upon delivery before removing tamper seals.</li>
             </ul>
           </section>
 
@@ -121,7 +121,7 @@ export const TermsConditions: React.FC = () => {
           <section>
             <h2 className="text-xl font-bold text-slate-900 mb-3">8. Intellectual Property</h2>
             <p className="text-slate-600 leading-relaxed">
-              All content on this website, including the OptiStyle logo, text, images, the AI code, and design, belongs to OptiStyle India Pvt Ltd. You cannot copy or use our content for your own business without our written permission.
+              All content on this website, including the ChronoStyle logo, text, images, software code, and design, belongs to ChronoStyle India Pvt Ltd. You cannot copy or use our content for your own business without our written permission.
             </p>
           </section>
 

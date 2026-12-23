@@ -59,23 +59,23 @@ export const requestOrderRefund = async (orderId: string, reason: string) => {
 
 // Admin Methods
 export const getAdminRefundRequests = async () => {
-    const res = await api.get('/admin/refunds');
-    return res.data;
+  const res = await api.get('/admin/refunds');
+  return res.data;
 };
 
 export const processAdminRefund = async (orderId: string, decision: 'APPROVE' | 'REJECT') => {
-    return api.post('/admin/refund-decision', { orderId, decision });
+  return api.post('/admin/refund-decision', { orderId, decision });
 };
 
 export const exportAdminData = async (type: 'orders' | 'refunds') => {
-    const response = await api.get(`/admin/export?type=${type}`, {
-        responseType: 'blob'
-    });
-    const url = window.URL.createObjectURL(new Blob([response.data]));
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `OptiStyle_${type}_Export.csv`);
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+  const response = await api.get(`/admin/export?type=${type}`, {
+    responseType: 'blob'
+  });
+  const url = window.URL.createObjectURL(new Blob([response.data]));
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', `chronostyle_${type}_Export.csv`);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 };

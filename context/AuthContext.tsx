@@ -1,10 +1,10 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { User } from '../types';
-import { 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword, 
-  signOut, 
-  onAuthStateChanged, 
+import {
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
   updateProfile,
   User as FirebaseUser
 } from 'firebase/auth';
@@ -30,7 +30,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Map Firebase User to App User
   const mapUser = (fbUser: FirebaseUser): User => {
     // In a real app, you might fetch claims or a Firestore document for roles.
-    const role = fbUser.email === 'optistyle.india@gmail.com' ? 'admin' : 'user';
+    const role = fbUser.email === 'chronostyle.india@gmail.com' ? 'admin' : 'user';
     return {
       id: fbUser.uid,
       name: fbUser.displayName || fbUser.email?.split('@')[0] || 'User',
@@ -61,7 +61,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (email: string, password: string) => {
     setIsLoading(true);
     setError(null);
-    
+
     if (!auth) {
       const msg = "Authentication service is not configured. Please check .env file.";
       setError(msg);
@@ -124,11 +124,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <AuthContext.Provider value={{ 
-      user, 
-      login, 
-      register, 
-      logout, 
+    <AuthContext.Provider value={{
+      user,
+      login,
+      register,
+      logout,
       isLoading,
       isAdmin: user?.role === 'admin',
       error

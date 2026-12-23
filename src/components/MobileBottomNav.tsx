@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Home, ShoppingBag, ScanFace, User, MessageSquare } from 'lucide-react';
+import { Home, ShoppingBag, Watch, User, MessageSquare } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export const MobileBottomNav: React.FC = () => {
@@ -10,7 +10,7 @@ export const MobileBottomNav: React.FC = () => {
     const navItems = [
         { icon: Home, label: 'Home', path: '/' },
         { icon: ShoppingBag, label: 'Shop', path: '/shop' },
-        { icon: ScanFace, label: 'Eye Test', path: '/eye-test' },
+        { icon: Watch, label: 'Luxury', path: '/shop?type=luxury-watches' },
         { icon: User, label: 'Profile', path: '/profile' },
         { icon: MessageSquare, label: 'Contact', path: '/contact' },
     ];

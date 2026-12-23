@@ -5,14 +5,14 @@ import { VisionEstimation } from "./eyeTestLogic";
 import { CartItem } from "../types";
 
 const COLORS = {
-    primary: [37, 99, 235], // Brand Blue (#2563EB)
-    secondary: [15, 23, 42], // Slate 900 (#0F172A)
-    text: [51, 65, 85], // Slate 700 (#334155)
-    textLight: [100, 116, 139], // Slate 500 (#64748B)
-    border: [226, 232, 240], // Slate 200 (#E2E8F0)
+    primary: [220, 38, 38],   // Luxury Crimson (#DC2626)
+    secondary: [10, 10, 11],  // Obsidian Black (#0A0A0B)
+    text: [39, 39, 42],       // Zinc 800 (#27272A)
+    textLight: [113, 113, 122], // Zinc 500 (#71717A)
+    border: [228, 228, 231],  // Zinc 200 (#E4E4E7)
     white: [255, 255, 255],
-    accent: [241, 245, 249], // Slate 100
-    success: [22, 163, 74]   // Green 600
+    accent: [244, 244, 245],  // Zinc 100
+    success: [22, 163, 74]    // Green 600
 };
 
 const splitToWidth = (doc: any, text: string, maxWidth: number) => {
@@ -33,20 +33,20 @@ const drawHeader = (doc: any, pageWidth: number) => {
     doc.setTextColor(COLORS.primary[0], COLORS.primary[1], COLORS.primary[2]);
     doc.setFontSize(24);
     doc.setFont("helvetica", "bold");
-    doc.text("OptiStyle", 20, 28);
-    
+    doc.text("ChronoStyle", 20, 28);
+
     doc.setFontSize(10);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
-    doc.text("VISION CENTER", 20, 34);
+    doc.text("LUXURY • ANALOG • DIGITAL WATCHES", 20, 34);
 
     // Company Contact (Right aligned)
     doc.setFontSize(9);
     doc.setFont("helvetica", "normal");
-    doc.text("Eye Care Optical, Near Gahoi Vatika", pageWidth - 20, 24, { align: "right" });
+    doc.text("ChronoStyle Watch Studio, Near Gahoi Vatika", pageWidth - 20, 24, { align: "right" });
     doc.text(" Datia-475661, Madhya Pradesh", pageWidth - 20, 29, { align: "right" });
     doc.text("Support: +91 80053 43226", pageWidth - 20, 34, { align: "right" });
-    
+
     // Horizontal Line
     doc.setDrawColor(COLORS.border[0], COLORS.border[1], COLORS.border[2]);
     doc.setLineWidth(0.5);
@@ -56,10 +56,10 @@ const drawHeader = (doc: any, pageWidth: number) => {
 const drawFooter = (doc: any, pageWidth: number, pageHeight: number) => {
     doc.setDrawColor(COLORS.border[0], COLORS.border[1], COLORS.border[2]);
     doc.line(20, pageHeight - 15, pageWidth - 20, pageHeight - 15);
-    
+
     doc.setFontSize(8);
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
-    doc.text(`Generated electronically by OptiStyle AI Engine on ${new Date().toLocaleString('en-IN')}`, 20, pageHeight - 8);
+    doc.text(`Generated electronically by ChronoStyle on ${new Date().toLocaleString('en-IN')}`, 20, pageHeight - 8);
     doc.text("                 ", pageWidth - 20, pageHeight - 8, { align: "right" });
 };
 
@@ -77,17 +77,17 @@ export const generateEyeTestCertificate = async (
     const doc: any = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
     const pageHeight = doc.internal.pageSize.getHeight();
-    
+
     drawHeader(doc, pageWidth);
-    
+
     // --- REPORT TITLE SECTION ---
     let yPos = 60;
-    
+
     doc.setFont("helvetica", "bold");
     doc.setFontSize(18);
     doc.setTextColor(COLORS.secondary[0], COLORS.secondary[1], COLORS.secondary[2]);
     doc.text("Vision Screening Report", 20, yPos);
-    
+
     // Status Badge
     doc.setFillColor(COLORS.accent[0], COLORS.accent[1], COLORS.accent[2]);
     // Fix: Added missing ry parameter (3, 3)
@@ -98,13 +98,13 @@ export const generateEyeTestCertificate = async (
 
     // --- PATIENT INFO CARD ---
     yPos += 20;
-    
+
     // Card Background
     doc.setDrawColor(COLORS.border[0], COLORS.border[1], COLORS.border[2]);
     doc.setFillColor(252, 252, 253);
     // Fix: Added missing ry parameter (2, 2)
     doc.roundedRect(20, yPos, pageWidth - 40, 40, 2, 2, 'FD');
-    
+
     // Row 1: Labels
     doc.setFontSize(8);
     doc.setFont("helvetica", "bold");
@@ -112,7 +112,7 @@ export const generateEyeTestCertificate = async (
     doc.text("PATIENT NAME", 30, yPos + 10);
     doc.text("AGE / GENDER", 100, yPos + 10);
     doc.text("REFERENCE ID", 150, yPos + 10);
-    
+
     // Row 1: Values
     doc.setFontSize(11);
     doc.setFont("helvetica", "bold");
@@ -126,17 +126,17 @@ export const generateEyeTestCertificate = async (
         doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
         doc.text(extras.email, 30, yPos + 23);
     }
-    
+
     doc.setFontSize(11);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(COLORS.secondary[0], COLORS.secondary[1], COLORS.secondary[2]);
     doc.text(`${age} Yrs / ${gender}`, 100, yPos + 18);
     doc.text(certId, 150, yPos + 18);
-    
+
     // Divider inside card
     doc.setDrawColor(COLORS.border[0], COLORS.border[1], COLORS.border[2]);
     doc.line(30, yPos + 26, pageWidth - 30, yPos + 26);
-    
+
     // Row 2: Date & Confidence
     doc.setFontSize(8);
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
@@ -145,7 +145,7 @@ export const generateEyeTestCertificate = async (
 
     // --- RESULTS TABLE ---
     yPos += 50;
-    
+
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(COLORS.secondary[0], COLORS.secondary[1], COLORS.secondary[2]);
@@ -160,14 +160,14 @@ export const generateEyeTestCertificate = async (
             ['Left Eye (OS)', leftEye.acuity, leftEye.sph, leftEye.cyl, leftEye.axis],
         ],
         theme: 'grid',
-        styles: { 
-            fontSize: 10, 
-            cellPadding: 12, 
-            valign: 'middle', 
-            textColor: COLORS.text 
+        styles: {
+            fontSize: 10,
+            cellPadding: 12,
+            valign: 'middle',
+            textColor: COLORS.text
         },
-        headStyles: { 
-            fillColor: COLORS.secondary, 
+        headStyles: {
+            fillColor: COLORS.secondary,
             textColor: COLORS.white,
             fontStyle: 'bold',
             halign: 'center'
@@ -198,12 +198,12 @@ export const generateEyeTestCertificate = async (
     // Verification Box
     doc.setDrawColor(COLORS.border[0], COLORS.border[1], COLORS.border[2]);
     doc.rect(20, finalY, pageWidth - 40, 50);
-    
+
     // Left side of verification box: Text
     doc.setFontSize(10);
     doc.setFont("helvetica", "bold");
     doc.text("Scan to Verify", 30, finalY + 15);
-    
+
     doc.setFontSize(8);
     doc.setFont("helvetica", "normal");
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
@@ -215,23 +215,23 @@ export const generateEyeTestCertificate = async (
     doc.setFont("times", "italic");
     doc.setFontSize(18);
     doc.setTextColor(COLORS.secondary[0], COLORS.secondary[1], COLORS.secondary[2]);
-    doc.text("OptiStyle Owners  ", 100, finalY + 25);
-    
+    doc.text("chronostyle Owners  ", 100, finalY + 25);
+
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
     doc.text("AUTHORIZED DIGITAL SIGNATURE", 100, finalY + 32);
-    doc.text("Valid across all OptiStyle branches", 100, finalY + 36);
-    
+    doc.text("Valid across all chronostyle branches", 100, finalY + 36);
+
     // Generate QR Code
     // Data format: Simple Key-Value text for universal readability
-    const qrData = `OPTISTYLE-CERT\nID:${certId}\nPATIENT:${name}\nDATE:${new Date().toISOString().split('T')[0]}\nOD:${rightEye.acuity}/${rightEye.sph}\nOS:${leftEye.acuity}/${leftEye.sph}`;
-    
+    const qrData = `chronostyle-CERT\nID:${certId}\nPATIENT:${name}\nDATE:${new Date().toISOString().split('T')[0]}\nOD:${rightEye.acuity}/${rightEye.sph}\nOS:${leftEye.acuity}/${leftEye.sph}`;
+
     try {
         const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&margin=0&data=${encodeURIComponent(qrData)}`;
         const response = await fetch(qrUrl);
         const blob = await response.blob();
-        
+
         const reader = new FileReader();
         reader.onloadend = () => {
             const base64data = reader.result as string;
@@ -242,9 +242,9 @@ export const generateEyeTestCertificate = async (
             const qrSize = 35;
             const qrX = 20 + (pageWidth - 40) - qrSize - 10;
             const qrYPos = finalY + 7.5; // Vertically centered in 50 height box (approx)
-            
+
             doc.addImage(base64data, 'PNG', qrX, qrYPos, qrSize, qrSize);
-            
+
             finishPDF(doc, pageWidth, pageHeight, certId, finalY + 60);
         };
         reader.readAsDataURL(blob);
@@ -282,7 +282,7 @@ const finishPDF = (doc: any, pageWidth: number, pageHeight: number, certId: stri
     doc.text(lines2, 25, textStartY + lines1.length * lineHeight);
 
     drawFooter(doc, pageWidth, pageHeight);
-    doc.save(`OptiStyle_Report_${certId}.pdf`);
+    doc.save(`chronostyle_Report_${certId}.pdf`);
 };
 
 // --- 2. TAX INVOICE (INR) ---
@@ -303,7 +303,7 @@ export const generateInvoice = (
     doc.setFontSize(16);
     doc.setTextColor(COLORS.secondary[0], COLORS.secondary[1], COLORS.secondary[2]);
     doc.text("TAX INVOICE", pageWidth - 20, 50, { align: "right" });
-    
+
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
     doc.text(`Order #: ${orderId}`, pageWidth - 20, 56, { align: "right" });
@@ -324,9 +324,9 @@ export const generateInvoice = (
         startY: 100,
         head: [['Item Name', 'Type', 'Qty', 'Price', 'Total']],
         body: items.map(item => [
-            item.name, 
-            item.selectedLens?.name || 'Frame',
-            item.quantity, 
+            item.name,
+            item.selectedLens?.name || 'Watch',
+            item.quantity,
             `Rs. ${item.price + (item.selectedLens?.price || 0)}`,
             `Rs. ${(item.price + (item.selectedLens?.price || 0)) * item.quantity}`
         ]),
@@ -337,7 +337,7 @@ export const generateInvoice = (
     // Totals
     // @ts-ignore
     const finalY = (doc.lastAutoTable?.finalY || 100) + 10;
-    
+
     // Summary Box
     doc.setDrawColor(COLORS.border[0], COLORS.border[1], COLORS.border[2]);
     doc.setFillColor(252, 252, 253);
@@ -348,7 +348,7 @@ export const generateInvoice = (
     doc.text("Subtotal:", pageWidth - 80, finalY);
     doc.setTextColor(COLORS.text[0], COLORS.text[1], COLORS.text[2]);
     doc.text(`Rs. ${total}`, pageWidth - 25, finalY, { align: "right" });
-    
+
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
     doc.text("GST (18%):", pageWidth - 80, finalY + 6);
     doc.setTextColor(COLORS.text[0], COLORS.text[1], COLORS.text[2]);
@@ -369,8 +369,8 @@ export const generateInvoice = (
     doc.setFont("times", "italic");
     doc.setFontSize(14);
     doc.setTextColor(COLORS.secondary[0], COLORS.secondary[1], COLORS.secondary[2]);
-    doc.text("OptiStyle Accounts", 20, finalY + 15);
-    
+    doc.text("ChronoStyle Accounts", 20, finalY + 15);
+
     doc.setFont("helvetica", "normal");
     doc.setFontSize(7);
     doc.setTextColor(COLORS.textLight[0], COLORS.textLight[1], COLORS.textLight[2]);
@@ -378,5 +378,5 @@ export const generateInvoice = (
     doc.text("Computer Generated Invoice", 20, finalY + 24);
 
     drawFooter(doc, pageWidth, pageHeight);
-    doc.save(`OptiStyle_Invoice_${orderId}.pdf`);
+    doc.save(`ChronoStyle_Invoice_${orderId}.pdf`);
 };

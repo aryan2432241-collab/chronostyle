@@ -1,6 +1,6 @@
 # Firestore Security Rules: Production Grade Strategy
 
-This document explains the security architecture implemented in `firestore.rules` for the **OptiStyle Orders Collection**.
+This document explains the security architecture implemented in `firestore.rules` for the **chronostyle Orders Collection**.
 
 ## 1. Core Security Logic
 

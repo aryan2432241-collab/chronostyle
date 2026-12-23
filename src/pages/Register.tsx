@@ -90,13 +90,13 @@ export const Register: React.FC = () => {
   return (
     <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4 transition-colors duration-300">
       <SEO 
-        title="Register | Create OptiStyle Account"
-        description="Join OptiStyle today. Create an account to track orders, save prescriptions and get exclusive offers."
-        url="https://optistyle.com/register"
+        title="Register | Create ChronoStyle Account"
+        description="Join ChronoStyle today. Create an account to track watch orders, save warranties, and get exclusive offers."
+        url="/register"
       />
       <div className="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
-        <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Join OptiStyle</h2>
-        <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Create an account to track orders and save prescriptions.</p>
+        <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Join ChronoStyle</h2>
+        <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Create an account to track orders and manage warranties.</p>
         
         {(authError || validationError) && (
           <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-lg flex items-center gap-2 text-sm animate-pulse">

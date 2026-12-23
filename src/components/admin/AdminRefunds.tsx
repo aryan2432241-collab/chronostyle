@@ -3,33 +3,26 @@ import { processAdminRefund } from '../../services/api';
 import { Order } from '../../types';
 import { CheckCircle, XCircle, AlertTriangle, RefreshCw, CreditCard, Banknote } from 'lucide-react';
 import { Button } from '../Button';
-import { collection, query, where, onSnapshot } from 'firebase/firestore';
-import { db } from '../../firebase';
+import { localGetAllOrders, subscribeStore } from '../../services/localStore';
 
 export const AdminRefunds: React.FC = () => {
   const [refunds, setRefunds] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    // Real-time listener for pending refunds
-    const q = query(
-        collection(db, 'orders'),
-        where('refundStatus', '==', 'REQUESTED')
-    );
+    const loadRefunds = () => {
+      const data = localGetAllOrders().filter(o => o.refundStatus === 'REQUESTED');
+      data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+      setRefunds(data);
+      setLoading(false);
+    };
 
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-        const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Order[];
-        // Client-side sort
-        data.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-        setRefunds(data);
-        setLoading(false);
-    }, (error) => {
-        console.error("Admin refunds listener error", error);
-        setLoading(false);
+    loadRefunds();
+    return subscribeStore((collection) => {
+      if (!collection || collection === 'orders') {
+        loadRefunds();
+      }
     });
-
-    return () => unsubscribe();
   }, []);
 
   const handleDecision = async (id: string, decision: 'APPROVE' | 'REJECT') => {

@@ -1,17 +1,23 @@
 {
-  "short_name": "OptiStyle",
-  "name": "OptiStyle India",
+  "short_name": "ChronoStyle",
+  "name": "ChronoStyle India",
   "icons": [
     {
-      "src": "optistyle-logo.svg",
+      "src": "chronostyle-logo.svg",
       "type": "image/svg+xml",
-      "sizes": "192x192 512x512"
+      "sizes": "192x192 512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "32x32 64x64"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#2563EB",
-  "background_color": "#ffffff",
-  "description": "OptiStyle is India's trusted online optical store for prescription glasses, computer glasses and sunglasses.",
+  "theme_color": "#09090B",
+  "background_color": "#050505",
+  "description": "ChronoStyle is India's trusted online watch store for luxury watches, classic analog watches, and rugged digital watches.",
   "orientation": "portrait"
 }

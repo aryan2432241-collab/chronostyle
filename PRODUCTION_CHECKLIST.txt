@@ -1,6 +1,6 @@
 
 ================================================================================
-PRODUCTION CHECKLIST - OptiStyle Deployment
+PRODUCTION CHECKLIST - chronostyle Deployment
 ================================================================================
 
 Use this checklist BEFORE going live and immediately AFTER deployment.
@@ -19,7 +19,7 @@ ENVIRONMENT VARIABLES:
 FIREBASE CHECKS:
 [ ] Firestore Rules are set to "Strict" (only allow owner/admin access).
 [ ] Authentication "Email/Password" provider is enabled.
-[ ] "Authorized Domains" in Firebase Auth settings includes your custom domain (e.g., optistyle.com).
+[ ] "Authorized Domains" in Firebase Auth settings includes your custom domain (e.g., chronostyle.com).
 
 PAYMENT CHECKS:
 [ ] If testing, ensure Test Mode keys are used.

@@ -41,13 +41,13 @@ export const Login: React.FC = () => {
   return (
     <PageTransition className="min-h-[80vh] flex items-center justify-center bg-slate-50 dark:bg-slate-900 px-4 transition-colors duration-300">
       <SEO 
-        title="Login | OptiStyle Account"
-        description="Sign in to your OptiStyle account to manage orders, prescriptions and wishlist."
-        url="https://optistyle.com/login"
+        title="Login | ChronoStyle Account"
+        description="Sign in to your ChronoStyle account to manage watch orders, warranties, and wishlist."
+        url="/login"
       />
       <div className="max-w-md w-full bg-white dark:bg-slate-800 p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700">
         <h2 className="text-3xl font-serif font-bold text-center mb-2 text-slate-900 dark:text-white">Welcome Back</h2>
-        <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Sign in to access your prescriptions and orders.</p>
+        <p className="text-center text-slate-500 dark:text-slate-400 mb-8">Sign in to access your watch orders and wishlist.</p>
         
         {error && (
           <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 rounded-lg flex items-center gap-2 text-sm animate-pulse">
@@ -121,7 +121,10 @@ export const Login: React.FC = () => {
           Continue with Google
         </Button>
         <p className="mt-6 text-center text-slate-600 dark:text-slate-400">
-          New to OptiStyle? <Link to="/register" className="text-brand-600 dark:text-brand-400 font-medium hover:underline">Create Account</Link>
+          New to ChronoStyle? <Link to="/register" className="text-brand-600 dark:text-brand-400 font-medium hover:underline">Create Account</Link>
+        </p>
+        <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-700 rounded-lg p-3">
+          Frontend Demo Admin: <span className="font-mono font-semibold text-slate-900 dark:text-white">admin@chronostyle.in</span> / <span className="font-mono font-semibold text-slate-900 dark:text-white">password123</span>
         </p>
       </div>
     </PageTransition>

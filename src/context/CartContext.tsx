@@ -91,11 +91,11 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const { user } = useAuth();
 
   // Helper to get storage key
-  const getStorageKey = (uid?: string | null) => `optistyle_cart_${uid || 'guest'}`;
+  const getStorageKey = (uid?: string | null) => `chronostyle_cart_${uid || 'guest'}`;
 
   const [state, dispatch] = useReducer(cartReducer, { items: [], isOpen: false, total: 0 }, (initial) => {
     try {
-      const stored = localStorage.getItem('optistyle_cart_guest');
+      const stored = localStorage.getItem('chronostyle_cart_guest');
       return stored ? JSON.parse(stored) : initial;
     } catch (e) {
       return initial;

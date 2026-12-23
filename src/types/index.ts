@@ -6,8 +6,8 @@ export interface Product {
   name: string;
   price: number;
   category: 'men' | 'women' | 'kids' | 'unisex';
-  type: 'eyeglasses' | 'sunglasses' | 'contact-lenses' | 'computer-glasses';
-  shape: 'round' | 'square' | 'aviator' | 'cat-eye' | 'rectangle' | 'oval' | 'wayfarer' | 'none';
+  type: 'luxury-watches' | 'analog-watches' | 'digital-watches';
+  shape: 'round' | 'square' | 'rectangle' | 'tonneau' | 'cushion' | 'octagonal' | 'oval' | 'none';
   rating: number;
   image: string;
   images?: string[];
@@ -19,7 +19,7 @@ export interface Product {
   reviews?: number;
 }
 
-// Lens Selection Types
+// Watch Customization / Care Package Types (retains legacy field names for backend compatibility)
 
 export interface LensFeature {
   id: string;
@@ -38,7 +38,7 @@ export interface LensPackage {
 }
 
 export interface VisionType {
-  id: 'single_vision' | 'bifocal' | 'zero_power' | 'frame_only';
+  id: 'strap_upgrade' | 'warranty_care' | 'gift_edition' | 'standard_box';
   name: string;
   description: string;
   packages: LensPackage[];

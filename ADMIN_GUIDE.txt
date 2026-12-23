@@ -3,7 +3,7 @@
 ADMINISTRATOR PANEL GUIDE
 ================================================================================
 
-This document explains how to access and use the OptiStyle Admin Dashboard.
+This document explains how to access and use the chronostyle Admin Dashboard.
 
 ================================================================================
 1. GETTING ACCESS

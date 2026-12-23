@@ -1,4 +1,4 @@
-# Deployment Guide for OptiStyle
+# Deployment Guide for chronostyle
 
 This logical application consists of a **React Frontend** and a **Node.js/Express Backend**.
 It is configured to act as a "Monolith" where the backend serves the frontend static files in production.
@@ -15,7 +15,7 @@ It is configured to act as a "Monolith" where the backend serves the frontend st
    - **FIREBASE_***: Get these from your Firebase Console (Service Accounts).
    - **RAZORPAY_***: Get these from Razorpay Dashboard.
    - **SENDGRID_API_KEY**: Get this from SendGrid API Keys.
-   - **VITE_API_URL**: Set this to your production URL (e.g. `https://optistyle.onrender.com`).
+   - **VITE_API_URL**: Set this to your production URL (e.g. `https://chronostyle.onrender.com`).
 
 ## 3. Build for Production
 Run the following commands in the root directory:
@@ -62,7 +62,7 @@ In this mode, you deploy ONE server. The Node.js backend serves the API at `/api
 ## 5. Verification
 After deployment, visit:
 - `https://your-domain.com/` -> Should load the website.
-- `https://your-domain.com/api/health` -> Should return "OptiStyle API is Running".
+- `https://your-domain.com/api/health` -> Should return "chronostyle API is Running".
 - **Scheduler**: The email automation runs daily at **09:10 PM IST**. You can check the server logs around this time to verify execution.
 
 ## 6. Troubleshooting

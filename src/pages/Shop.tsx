@@ -33,9 +33,9 @@ export const Shop: React.FC = () => {
   const typeParam = searchParams.get('type');
 
   useSEO({
-    title: 'Shop Eyewear | OptiStyle',
-    description: 'Browse our collection of premium eyeglasses, sunglasses and contact lenses.',
-    url: 'https://optistyle.com/shop'
+    title: 'Shop Watches | Luxury, Analog & Digital',
+    description: 'Browse our collection of luxury watches, classic analog timepieces, and rugged digital watches.',
+    url: '/shop'
   });
 
   // Determine initial states based on URL params
@@ -51,7 +51,7 @@ export const Shop: React.FC = () => {
   const getInitialType = () => {
     if (typeParam) return typeParam;
     // If category param is a product type (standard Home page link format)
-    if (categoryParam && ['eyeglasses', 'sunglasses', 'contact-lenses', 'computer-glasses'].includes(categoryParam.toLowerCase())) {
+    if (categoryParam && ['luxury-watches', 'analog-watches', 'digital-watches'].includes(categoryParam.toLowerCase())) {
       return categoryParam;
     }
     return 'all';
@@ -66,7 +66,7 @@ export const Shop: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
-  const ITEMS_PER_PAGE = 9;
+  const ITEMS_PER_PAGE = 12;
 
   const [loading, setLoading] = useState(true);
   const [products, setProducts] = useState<Product[]>([]);
@@ -183,10 +183,7 @@ export const Shop: React.FC = () => {
       // Normalize Shape
       const normalizedSelectedShape = selectedShape.toLowerCase();
       const normalizedProductShape = (p.shape || '').toLowerCase();
-      // Contact lenses don't have shapes, so ignore shape filter if contact lenses are selected
-      const shapeMatch = normalizedSelectedType === 'contact-lenses'
-        ? true
-        : normalizedSelectedShape === 'all' || normalizedProductShape === normalizedSelectedShape;
+      const shapeMatch = normalizedSelectedShape === 'all' || normalizedProductShape === normalizedSelectedShape;
 
       // Size Filter (Simulated based on tags or attributes if available, else ignored for now as mock data might not have it)
       // Assuming 'size' property might exist or we infer it. 
@@ -260,9 +257,9 @@ export const Shop: React.FC = () => {
   return (
     <PageTransition className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-screen">
       <SEO
-        title="Shop Eyewear | Buy Glasses & Sunglasses Online"
-        description="Browse our extensive collection of prescription glasses, sunglasses, and computer glasses. Find your perfect style at OptiStyle."
-        url="https://optistyle.com/shop"
+        title="Shop Watches | Luxury, Analog & Digital Timepieces"
+        description="Browse our curated collection of luxury watches, classic analog watches, and rugged digital watches. Find your signature timepiece at ChronoStyle."
+        url="/shop"
       />
       <div className="flex flex-col lg:flex-row gap-8 relative">
         {/* Mobile Filter Toggle */}
@@ -305,9 +302,9 @@ export const Shop: React.FC = () => {
 
           {/* Product Type */}
           <div>
-            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Product Type</h3>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Watch Type</h3>
             <div className="space-y-2">
-              {['all', 'eyeglasses', 'sunglasses', 'contact-lenses', 'computer-glasses'].map(type => (
+              {['all', 'luxury-watches', 'analog-watches', 'digital-watches'].map(type => (
                 <label key={type} className="flex items-center gap-2 cursor-pointer group">
                   <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${selectedType === type ? 'border-brand-600 bg-brand-600' : 'border-slate-300 dark:border-slate-600 group-hover:border-brand-400'}`}>
                     {selectedType === type && <div className="w-2 h-2 rounded-full bg-white" />}
@@ -320,7 +317,7 @@ export const Shop: React.FC = () => {
                     onChange={() => setSelectedType(type)}
                   />
                   <span className={`text-sm capitalize ${selectedType === type ? 'font-semibold text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400 group-hover:text-slate-900 dark:group-hover:text-slate-200'}`}>
-                    {type.replace('-', ' ')}
+                    {type === 'all' ? 'All Watches' : type.replace('-', ' ')}
                   </span>
                 </label>
               ))}
@@ -333,10 +330,10 @@ export const Shop: React.FC = () => {
             <div className="space-y-2">
               {[
                 { label: 'All Prices', value: [0, Infinity] },
-                { label: 'Under ₹1000', value: [0, 1000] },
-                { label: '₹1000 - ₹3000', value: [1000, 3000] },
-                { label: '₹3000 - ₹5000', value: [3000, 5000] },
-                { label: 'Above ₹5000', value: [5000, Infinity] }
+                { label: 'Under ₹2,500', value: [0, 2500] },
+                { label: '₹2,500 - ₹10,000', value: [2500, 10000] },
+                { label: '₹10,000 - ₹30,000', value: [10000, 30000] },
+                { label: 'Above ₹30,000', value: [30000, Infinity] }
               ].map((range, idx) => (
                 <label key={idx} className="flex items-center gap-2 cursor-pointer group">
                   <div className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${priceRange[0] === range.value[0] && priceRange[1] === range.value[1]
@@ -365,9 +362,9 @@ export const Shop: React.FC = () => {
 
           {/* Shape */}
           <div>
-            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Shape</h3>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Case Shape</h3>
             <div className="flex flex-wrap gap-2">
-              {['all', 'rectangle', 'round', 'cat-eye', 'aviator', 'square'].map(shape => (
+              {['all', 'round', 'square', 'rectangle', 'tonneau', 'cushion', 'octagonal'].map(shape => (
                 <button
                   key={shape}
                   onClick={() => setSelectedShape(shape)}
@@ -386,7 +383,7 @@ export const Shop: React.FC = () => {
 
           {/* Size */}
           <div>
-            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Frame Size</h3>
+            <h3 className="font-bold text-slate-900 dark:text-white mb-4">Case Size</h3>
             <div className="flex flex-wrap gap-2">
               {['all', 'small', 'medium', 'large'].map(size => (
                 <button
@@ -413,7 +410,7 @@ export const Shop: React.FC = () => {
               </div>
               <input
                 type="text"
-                placeholder="Search products..."
+                placeholder="Search watches..."
                 className="pl-10 pr-4 py-2 w-full border border-slate-200 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-brand-500 focus:border-transparent dark:text-white"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -425,7 +422,7 @@ export const Shop: React.FC = () => {
                 {loading ? (
                   <Skeleton className="h-4 w-24" />
                 ) : (
-                  <p>{`${filteredProducts.length} styles found`}</p>
+                  <p>{`${filteredProducts.length} watches found`}</p>
                 )}
               </div>
 
@@ -535,7 +532,7 @@ export const Shop: React.FC = () => {
           {compareProducts.length >= 2 && (
             <div className="mt-12 border-t border-slate-200 dark:border-slate-700 pt-8">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-4">
-                Compare selected frames
+                Compare selected watches
               </h2>
               <div className="overflow-x-auto">
                 <table className="min-w-full text-sm text-slate-700 dark:text-slate-300">
@@ -567,7 +564,7 @@ export const Shop: React.FC = () => {
                     </tr>
                     <tr className="border-t border-slate-100 dark:border-slate-800">
                       <td className="p-3 text-xs font-semibold text-slate-500 dark:text-slate-400">
-                        Frame shape
+                        Case shape
                       </td>
                       {compareProducts.map(p => (
                         <td key={p.id} className="p-3 capitalize">
@@ -581,7 +578,7 @@ export const Shop: React.FC = () => {
                       </td>
                       {compareProducts.map(p => (
                         <td key={p.id} className="p-3 capitalize">
-                          {p.type}
+                          {(p.type || '').replace('-', ' ')}
                         </td>
                       ))}
                     </tr>

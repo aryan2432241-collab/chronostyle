@@ -1,6 +1,6 @@
 
 import React, { Suspense } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -57,7 +57,6 @@ const Home = React.lazy(() => import('./pages/Home').then(m => ({ default: m.Hom
 const Shop = React.lazy(() => import('./pages/Shop').then(m => ({ default: m.Shop })));
 const ProductDetails = React.lazy(() => import('./pages/ProductDetails').then(m => ({ default: m.ProductDetails })));
 const Checkout = React.lazy(() => import('./pages/Checkout').then(m => ({ default: m.Checkout })));
-const EyeTest = React.lazy(() => import('./pages/EyeTest').then(m => ({ default: m.EyeTest })));
 const Login = React.lazy(() => import('./pages/Login').then(m => ({ default: m.Login })));
 const Register = React.lazy(() => import('./pages/Register').then(m => ({ default: m.Register })));
 const ForgotPassword = React.lazy(() => import('./pages/ForgotPassword').then(m => ({ default: m.ForgotPassword })));
@@ -169,11 +168,7 @@ const Layout: React.FC = () => {
               />
               <Route
                 path="/eye-test"
-                element={
-                  <ErrorBoundary>
-                    <EyeTest />
-                  </ErrorBoundary>
-                }
+                element={<Navigate to="/shop?type=luxury-watches" replace />}
               />
               <Route
                 path="/login"

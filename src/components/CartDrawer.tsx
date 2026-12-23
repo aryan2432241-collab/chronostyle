@@ -68,24 +68,13 @@ export const CartDrawer: React.FC = () => {
                           </button>
                         </div>
 
-                        {/* Lens Details */}
+                        {/* Edition / Strap Package Details */}
                         <p className="text-sm font-medium text-brand-600 dark:text-brand-400 mb-0.5">
                           {lensName}
                         </p>
                         {item.selectedLensPackage && item.selectedLensPackage.features && (
                           <p className="text-xs text-slate-500 dark:text-slate-400 mb-2 line-clamp-1">
                             {item.selectedLensPackage.features.join(' • ')}
-                          </p>
-                        )}
-
-                        {item.prescriptionFile && (
-                          <p className="text-xs text-green-600 dark:text-green-400 mb-2 flex items-center gap-1">
-                            ✓ Prescription Uploaded
-                          </p>
-                        )}
-                        {item.manualPrescription && (
-                          <p className="text-xs text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-1">
-                            ✓ Manual Prescription
                           </p>
                         )}
                         <div className="flex items-center justify-between">

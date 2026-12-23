@@ -25,7 +25,7 @@ export const OfflineFallback: React.FC = () => {
                 </h1>
 
                 <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-                    It looks like you've lost your connection. Don't worry, some parts of OptiStyle are still available offline, but this page requires an active connection.
+                    It looks like you've lost your connection. Don't worry, some parts of ChronoStyle are still available offline, but this page requires an active connection.
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

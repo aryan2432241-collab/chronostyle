@@ -1,7 +1,7 @@
 import React from 'react';
 import { PageTransition } from '../components/PageTransition';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Heart, Eye, Users, Award, Truck } from 'lucide-react';
+import { ShieldCheck, Heart, Watch, Users, Award, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { SEO } from '../components/SEO';
@@ -25,9 +25,9 @@ export const About: React.FC = () => {
   return (
     <PageTransition className="w-full bg-white dark:bg-slate-900 transition-colors duration-300">
       <SEO 
-        title="About OptiStyle | Our Story & Mission"
-        description="Learn about OptiStyle India - our mission to provide affordable, premium eyewear to everyone. Discover our journey, values, and commitment to quality vision."
-        url="https://optistyle.com/about"
+        title="About ChronoStyle | Our Story & Mission"
+        description="Learn about ChronoStyle India - our mission to bring authentic luxury watches, classic analog watches, and rugged digital watches to everyone at honest prices."
+        url="/about"
       />
       {/* Hero Section */}
       <section className="relative py-20 bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
@@ -45,10 +45,10 @@ export const About: React.FC = () => {
               Our Story
             </span>
             <h1 className="text-4xl md:text-6xl font-bold text-slate-900 dark:text-white mb-6 font-heading">
-              Democratizing <span className="text-brand-600 dark:text-brand-400">Premium Eyewear</span>
+              Redefining <span className="text-brand-600 dark:text-brand-400">Timeless Luxury</span>
             </h1>
             <p className="text-lg md:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              We believe that clear vision is a right, not a luxury. OptiStyle was born from a simple idea: high-quality glasses shouldn't cost a fortune.
+              We believe great horology belongs on every wrist. ChronoStyle curates authentic luxury, analog, and digital watches without traditional showroom markups.
             </p>
           </motion.div>
         </div>
@@ -65,8 +65,8 @@ export const About: React.FC = () => {
               className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3]"
             >
               <img 
-                src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=1000&auto=format&fit=crop" 
-                alt="Crafting eyewear" 
+                src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=1000&auto=format&fit=crop" 
+                alt="Precision mechanical watch movement" 
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
@@ -81,20 +81,20 @@ export const About: React.FC = () => {
             >
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6 font-heading">Our Mission</h2>
               <p className="text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                In India, millions suffer from poor vision simply because quality eyewear is inaccessible or overpriced. Traditional opticians mark up frames by 10x-20x. 
+                For decades, fine wristwatches have been locked behind steep retail markups and limited showroom access. Collectors and everyday wearers alike deserved better transparency and value.
               </p>
               <p className="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
-                OptiStyle cuts out the middlemen. We design in-house and sell directly to you. This allows us to offer Italian-acetate frames and precision-engineered lenses at a fraction of the market price, without compromising on quality.
+                ChronoStyle works directly with trusted watchmakers and partners to deliver sapphire-crystal luxury automatics, refined analog classics, and shock-resistant digital watches straight to your door.
               </p>
               
               <div className="grid grid-cols-2 gap-6">
                 <div className="flex items-start gap-3">
-                    <div className="p-2 bg-blue-50 dark:bg-blue-900/20 rounded-lg text-blue-600 dark:text-blue-400">
+                    <div className="p-2 bg-brand-600/10 rounded-lg text-brand-600 dark:text-brand-500">
                         <ShieldCheck className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">Quality First</h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Certified lenses & durable frames.</p>
+                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">100% Authentic</h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Certified movements &amp; warranty cards.</p>
                     </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -102,8 +102,8 @@ export const About: React.FC = () => {
                         <Heart className="w-5 h-5" />
                     </div>
                     <div>
-                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">Customer Love</h4>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1"> happy eyes and counting.</p>
+                        <h4 className="font-bold text-slate-900 dark:text-white text-sm">Collector Care</h4>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Dedicated watch support &amp; servicing.</p>
                     </div>
                 </div>
               </div>
@@ -116,9 +116,9 @@ export const About: React.FC = () => {
       <section className="py-20 bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 font-heading">Why OptiStyle?</h2>
+            <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 font-heading">Why ChronoStyle?</h2>
             <p className="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">
-              We're not just selling glasses; we're changing the way India sees.
+              We're redefining how India discovers and collects fine wristwatches.
             </p>
           </div>
 
@@ -130,10 +130,10 @@ export const About: React.FC = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
           >
             {[
-              { icon: Eye, title: "Vision Clarity", desc: "Advanced lens technology with blue-cut and anti-glare options." },
-              { icon: Award, title: "Premium Design", desc: "Trendy styles inspired by global fashion, crafted for Indian faces." },
-              { icon: Users, title: "Community First", desc: "For every 10 pairs sold, we donate 1 pair to someone in need." },
-              { icon: Truck, title: "Pan-India Reach", desc: "Delivering to 25,000+ pincodes across the country." }
+              { icon: Watch, title: "Precision Movements", desc: "Swiss-grade automatics, Japanese quartz analog, and shockproof digital modules." },
+              { icon: Award, title: "Curated Design", desc: "Luxury, classic, and sport styles selected for everyday comfort and lasting appeal." },
+              { icon: Users, title: "Collector Community", desc: "Trusted by first-time buyers and seasoned horology enthusiasts across India." },
+              { icon: Truck, title: "Insured Delivery", desc: "Tamper-proof watch packaging delivered to 25,000+ pincodes nationwide." }
             ].map((item, index) => (
               <motion.div 
                 key={index} 
@@ -154,9 +154,9 @@ export const About: React.FC = () => {
       {/* CTA */}
       <section className="py-24 bg-slate-900 dark:bg-black text-white text-center">
         <div className="max-w-4xl mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-heading">Ready to see the difference?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-heading">Ready to find your next timepiece?</h2>
           <p className="text-slate-300 mb-10 text-lg">
-            Join thousands of satisfied customers who have upgraded their vision with OptiStyle.
+            Join thousands of watch enthusiasts who trust ChronoStyle for luxury, analog, and digital watches.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/shop">

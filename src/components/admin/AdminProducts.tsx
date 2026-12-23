@@ -20,8 +20,8 @@ export const AdminProducts: React.FC = () => {
      name: '',
      price: 0,
      category: 'unisex',
-     type: 'eyeglasses',
-     shape: 'rectangle',
+     type: 'analog-watches',
+     shape: 'round',
      description: '',
      image: '',
      images: [],
@@ -29,10 +29,10 @@ export const AdminProducts: React.FC = () => {
   });
 
   const TABS = [
-    { id: 'all', label: 'All Products' },
-    { id: 'sunglasses', label: 'Sunglasses' },
-    { id: 'eyeglasses', label: 'Eyeglasses' },
-    { id: 'contact-lenses', label: 'Contact Lenses' }
+    { id: 'all', label: 'All Watches' },
+    { id: 'luxury-watches', label: 'Luxury Watches' },
+    { id: 'analog-watches', label: 'Analog Watches' },
+    { id: 'digital-watches', label: 'Digital Watches' }
   ];
 
   const fetchProducts = async () => {
@@ -57,12 +57,12 @@ export const AdminProducts: React.FC = () => {
       setEditingProduct(null);
       setFormData({
         name: '',
-        price: 999,
+        price: 3499,
         category: 'unisex',
-        type: 'eyeglasses',
-        shape: 'rectangle',
+        type: 'analog-watches',
+        shape: 'round',
         description: '',
-        image: 'https://picsum.photos/800/600',
+        image: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800&auto=format&fit=crop',
         images: [],
         stock: 10
       });
@@ -141,7 +141,7 @@ export const AdminProducts: React.FC = () => {
                  <th className="p-4 font-medium">Category</th>
                  <th className="p-4 font-medium">Price</th>
                  <th className="p-4 font-medium">Stock</th>
-                 <th className="p-4 font-medium">Shape</th>
+                 <th className="p-4 font-medium">Case Shape</th>
                  <th className="p-4 text-right font-medium">Actions</th>
               </tr>
            </thead>
@@ -190,7 +190,7 @@ export const AdminProducts: React.FC = () => {
               <form onSubmit={handleSave} className="p-6 overflow-y-auto space-y-4">
                  <div>
                     <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Product Name</label>
-                    <input required className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all placeholder-slate-500" placeholder="e.g. Classic Aviator" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
+                    <input required className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all placeholder-slate-500" placeholder="e.g. Aurelius Chronograph" value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} />
                  </div>
                  <div className="grid grid-cols-2 gap-4">
                     <div>
@@ -204,16 +204,16 @@ export const AdminProducts: React.FC = () => {
                  </div>
                  <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Shape</label>
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Case Shape</label>
                         <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.shape} onChange={e => setFormData({...formData, shape: e.target.value as any})}>
-                            <option value="rectangle">Rectangle</option>
                             <option value="round">Round</option>
                             <option value="square">Square</option>
-                            <option value="cat-eye">Cat Eye</option>
-                            <option value="aviator">Aviator</option>
+                            <option value="rectangle">Rectangle</option>
+                            <option value="tonneau">Tonneau</option>
+                            <option value="cushion">Cushion</option>
+                            <option value="octagonal">Octagonal</option>
                             <option value="oval">Oval</option>
-                            <option value="wayfarer">Wayfarer</option>
-                            <option value="none">None (Contact Lens)</option>
+                            <option value="none">Other</option>
                         </select>
                     </div>
                  </div>
@@ -228,12 +228,11 @@ export const AdminProducts: React.FC = () => {
                         </select>
                     </div>
                     <div>
-                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Type</label>
+                        <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Watch Type</label>
                         <select className="w-full p-2.5 border border-slate-700 rounded-lg bg-slate-800 text-slate-100 focus:border-brand-500 outline-none focus:ring-1 focus:ring-brand-500 transition-all" value={formData.type} onChange={e => setFormData({...formData, type: e.target.value as any})}>
-                            <option value="eyeglasses">Eyeglasses</option>
-                            <option value="sunglasses">Sunglasses</option>
-                            <option value="contact-lenses">Contact Lenses</option>
-                            <option value="computer-glasses">Computer Glasses</option>
+                            <option value="luxury-watches">Luxury Watches</option>
+                            <option value="analog-watches">Analog Watches</option>
+                            <option value="digital-watches">Digital Watches</option>
                         </select>
                     </div>
                  </div>

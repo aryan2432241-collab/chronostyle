@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, ScanFace, Mail, Quote, Award, Tag, Eye, Check, Banknote } from 'lucide-react';
+import { ArrowRight, Star, Truck, ShieldCheck, Zap, User, RefreshCcw, Watch, Mail, Quote, Award, Tag, Check, Gem } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
 import { PageTransition, staggerContainer, staggerItem } from '../components/PageTransition';
@@ -57,7 +57,11 @@ export const Home: React.FC = () => {
 
       try {
         const products = await fetchProductsWithCache();
-        setTrendingProducts(products.slice(0, 3));
+        const luxury = products.filter(p => p.type === 'luxury-watches').slice(0, 2);
+        const analog = products.filter(p => p.type === 'analog-watches').slice(0, 2);
+        const digital = products.filter(p => p.type === 'digital-watches').slice(0, 2);
+        const featured = [...luxury, ...analog, ...digital];
+        setTrendingProducts(featured.length > 0 ? featured : products.slice(0, 6));
       } catch (error) {
         setTrendingProducts([]);
       } finally {
@@ -70,7 +74,7 @@ export const Home: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const key = 'optistyle_recent_products';
+    const key = 'chronostyle_recent_products';
     try {
       const saved = typeof window !== 'undefined' ? localStorage.getItem(key) : null;
       if (!saved) {
@@ -118,8 +122,12 @@ export const Home: React.FC = () => {
   const handleRefreshTrending = async () => {
     setRefreshingTrending(true);
     try {
-      const products = await fetchProductsWithCache();
-      setTrendingProducts(products.slice(0, 3));
+      const products = await fetchProductsWithCache(true);
+      const luxury = products.filter(p => p.type === 'luxury-watches').slice(0, 2);
+      const analog = products.filter(p => p.type === 'analog-watches').slice(0, 2);
+      const digital = products.filter(p => p.type === 'digital-watches').slice(0, 2);
+      const featured = [...luxury, ...analog, ...digital];
+      setTrendingProducts(featured.length > 0 ? featured : products.slice(0, 6));
     } catch {
       setTrendingProducts([]);
     } finally {
@@ -147,9 +155,9 @@ export const Home: React.FC = () => {
   return (
     <PageTransition className="w-full">
       <SEO
-        title="OptiStyle | Affordable Eyewear & Online Eye Test in India"
-        description="Shop prescription glasses, computer glasses and sunglasses online with AI-powered style recommendations, vision screening and fast delivery across India."
-        url="https://optistyle.com/"
+        title="ChronoStyle | Luxury, Analog & Digital Watches in India"
+        description="Shop authentic luxury watches, classic analog timepieces, and rugged digital watches online with AI style recommendations and fast insured delivery across India."
+        url="/"
       />
       {/* Hero Section */}
       <section className="relative min-h-[90dvh] flex items-center bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300 py-12 md:py-0">
@@ -157,9 +165,9 @@ export const Home: React.FC = () => {
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
             initial={{ opacity: 0 }}
-            animate={{ opacity: 0.6 }}
+            animate={{ opacity: 0.5 }}
             transition={{ duration: 2 }}
-            className="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-blue-100/50 dark:bg-blue-900/20 rounded-full blur-3xl"
+            className="absolute -top-[20%] -right-[10%] w-[800px] h-[800px] bg-brand-600/10 dark:bg-brand-600/15 rounded-full blur-3xl"
           ></motion.div>
           <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-white dark:from-slate-950 to-transparent"></div>
         </div>
@@ -174,8 +182,8 @@ export const Home: React.FC = () => {
               transition={{ delay: 0.2, duration: 1.0, ease: "easeOut" }}
               className="inline-flex items-center gap-2 bg-white dark:bg-slate-800 px-3 py-1 rounded-full shadow-sm border border-slate-200 dark:border-slate-700 mb-6 md:mb-8"
             >
-              <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-              <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Premium Eyewear</span>
+              <span className="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+              <span className="text-xs font-bold text-slate-600 dark:text-slate-300 uppercase tracking-widest">Luxury • Analog • Digital</span>
             </motion.div>
 
             <motion.h1
@@ -184,7 +192,7 @@ export const Home: React.FC = () => {
               transition={{ delay: 0.4, duration: 1.0, ease: "easeOut" }}
               className="text-4xl xs:text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-4 md:mb-6 leading-[1.1] font-heading tracking-tight"
             >
-              Style Your Vision with <span className="text-brand-600 dark:text-brand-400">OptiStyle</span>
+              Define Every Moment with <span className="text-brand-600 dark:text-brand-400">ChronoStyle</span>
             </motion.h1>
 
             <motion.p
@@ -193,7 +201,7 @@ export const Home: React.FC = () => {
               transition={{ delay: 0.6, duration: 1.0, ease: "easeOut" }}
               className="text-base md:text-lg text-slate-600 dark:text-slate-300 mb-8 md:mb-10 leading-relaxed max-w-lg mx-auto md:mx-0"
             >
-              Affordable. Premium. Fast. The smartest way to buy eyewear in India. Experience premium Italian acetate frames without the premium price tag.
+              Timeless. Precise. Iconic. Explore curated luxury automatics, refined analog classics, and rugged digital watches crafted to elevate every wrist.
             </motion.p>
 
             <motion.div
@@ -204,17 +212,17 @@ export const Home: React.FC = () => {
             >
               <Link
                 to="/shop"
-                className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-white transition-all duration-300 bg-brand-600 rounded-xl shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-brand-600/40 active:scale-95 group w-full xs:w-auto"
+                className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-white transition-all duration-300 bg-slate-950 dark:bg-white dark:text-slate-950 rounded-xl shadow-lg hover:bg-brand-600 dark:hover:bg-brand-600 dark:hover:text-white active:scale-95 group w-full xs:w-auto"
               >
-                Shop Now
+                Shop Watches
                 <ArrowRight className="w-5 h-5 ml-2 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
-                to="/eye-test"
-                className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-slate-900 transition-all duration-300 bg-yellow-400 border-b-[4px] md:border-b-[6px] border-yellow-600 rounded-xl hover:bg-yellow-300 active:border-b-0 active:translate-y-[4px] shadow-xl hover:shadow-yellow-400/30 active:shadow-none w-full xs:w-auto"
+                to="/shop?type=luxury-watches"
+                className="inline-flex items-center justify-center px-8 py-4 text-base md:text-lg font-bold text-slate-950 dark:text-white transition-all duration-300 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 border-b-[3px] border-b-brand-600 rounded-xl hover:border-brand-600 active:translate-y-[2px] shadow-lg w-full xs:w-auto"
               >
-                <Eye className="w-5 h-5 mr-2" />
-                Free Test
+                <Gem className="w-5 h-5 mr-2 text-brand-600" />
+                Luxury Series
               </Link>
             </motion.div>
 
@@ -252,8 +260,8 @@ export const Home: React.FC = () => {
               className="relative z-10 w-full max-w-[280px] xs:max-w-xs md:max-w-md aspect-[3/4] bg-slate-200 dark:bg-slate-800 rounded-[2rem] overflow-hidden shadow-2xl shadow-slate-200 dark:shadow-slate-900/50"
             >
               <Image
-                src="https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=989&auto=format&fit=crop"
-                alt="Man wearing stylish glasses"
+                src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?q=80&w=1000&auto=format&fit=crop"
+                alt="Luxury wristwatch on dark slate"
                 loading="eager"
                 className="w-full h-full object-cover scale-105"
               />
@@ -270,7 +278,7 @@ export const Home: React.FC = () => {
                 >
                   <div className="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md p-4 rounded-xl shadow-lg border border-white/20">
                     <p className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
-                      &quot;The quality is comparable to luxury brands that cost 5x more. OptiStyle is a game changer.&quot;
+                      &quot;The craftsmanship rivals Swiss boutiques that cost 5x more. ChronoStyle is my go-to for timepieces.&quot;
                     </p>
                     <div className="flex items-center gap-2">
                       <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center">
@@ -291,31 +299,31 @@ export const Home: React.FC = () => {
       {/* Categories Grid */}
       <HomeCategoryGrid />
 
-      {/* AI Recommendation Section */}
+      {/* AI Style Recommendation Section */}
       <section className="py-16 md:py-24 bg-gradient-to-br from-slate-900 to-slate-800 text-white relative overflow-hidden">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-500/20 rounded-full blur-3xl opacity-50"></div>
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/20 rounded-full blur-3xl opacity-50"></div>
+          <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-600/15 rounded-full blur-3xl opacity-50"></div>
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-3xl opacity-50"></div>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="flex flex-col md:flex-row items-center gap-12 md:gap-16">
             <div className="w-full md:w-1/2 text-center md:text-left">
               <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full border border-white/20 mb-6 md:mb-8">
-                <ScanFace className="w-4 h-4 text-brand-400" />
-                <span className="text-xs font-bold uppercase tracking-widest text-brand-100">AI-Powered</span>
+                <Watch className="w-4 h-4 text-brand-400" />
+                <span className="text-xs font-bold uppercase tracking-widest text-brand-100">AI Watch Matcher</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 font-heading leading-tight">Find Your Perfect Fit with AI</h2>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 md:mb-6 font-heading leading-tight">Find Your Signature Timepiece</h2>
               <p className="text-base md:text-lg text-slate-300 mb-8 leading-relaxed max-w-xl mx-auto md:mx-0">
-                Not sure which frame suits you? Our advanced AI analyzes your face shape and features to recommend frames that will look stunning on you.
+                Torn between a luxury automatic, a refined analog classic, or a rugged digital watch? Our style matcher pairs your wrist profile and occasion with the ideal case shape and movement.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
                 <Button size="lg" className="w-full sm:w-auto bg-brand-600 text-white hover:bg-brand-700 border-none shadow-lg shadow-brand-600/20 py-4 h-auto text-base" onClick={handleStartFaceScan}>
-                  <ScanFace className="w-5 h-5 mr-2" />
-                  Start Face Scan
+                  <Watch className="w-5 h-5 mr-2" />
+                  Launch Style Matcher
                 </Button>
-                <Link to="/about" className="w-full sm:w-auto">
+                <Link to="/shop?type=luxury-watches" className="w-full sm:w-auto">
                   <Button size="lg" variant="outline" className="w-full sm:w-auto border-slate-600 text-white hover:bg-white/10 hover:border-white py-4 h-auto text-base">
-                    Learn More
+                    Browse Luxury
                   </Button>
                 </Link>
               </div>
@@ -325,40 +333,40 @@ export const Home: React.FC = () => {
             </div>
             <div className="w-full md:w-1/2 mt-8 md:mt-0 hidden md:block">
               <div className="relative aspect-square max-w-[320px] md:max-w-md mx-auto">
-                {/* Abstract Face Scan UI Representation */}
+                {/* Abstract Watch Matcher UI Representation */}
                 <div className="absolute inset-0 border-2 border-dashed border-white/20 rounded-full animate-[spin_10s_linear_infinite] hidden md:block"></div>
                 <div className="absolute inset-4 border border-white/10 rounded-full animate-[spin_15s_linear_infinite_reverse] hidden md:block"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-tr from-brand-600 to-blue-600 rounded-full opacity-20 blur-xl animate-pulse"></div>
-                  <ScanFace className="w-24 h-24 md:w-32 md:h-32 text-white/80" />
+                  <div className="w-48 h-48 md:w-64 md:h-64 bg-gradient-to-tr from-brand-600 to-white/20 rounded-full opacity-20 blur-xl animate-pulse"></div>
+                  <Watch className="w-24 h-24 md:w-32 md:h-32 text-white/80" />
                 </div>
 
                 {/* Floating Cards */}
                 <motion.div
                   animate={{ y: [0, -10, 0] }}
                   transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute top-4 right-0 md:top-10 md:-right-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[140px] md:max-w-[150px] z-20 hidden md:block"
+                  className="absolute top-4 right-0 md:top-10 md:-right-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[160px] z-20 hidden md:block"
                 >
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                    <span className="text-xs font-bold">Match Found</span>
+                    <span className="text-xs font-bold">Best Match</span>
                   </div>
-                  <p className="text-xs font-medium">Rectangular Frames</p>
+                  <p className="text-xs font-medium">Chronograph 40mm</p>
                   <p className="text-[10px] text-slate-500">98% Compatibility</p>
                 </motion.div>
 
                 <motion.div
                   animate={{ y: [0, 10, 0] }}
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                  className="absolute bottom-4 left-0 md:bottom-10 md:-left-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[140px] md:max-w-[150px] z-20 hidden md:block"
+                  className="absolute bottom-4 left-0 md:bottom-10 md:-left-4 bg-white text-slate-900 p-3 md:p-4 rounded-xl shadow-xl max-w-[160px] z-20 hidden md:block"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <ScanFace className="w-3 h-3 text-brand-600" />
-                    <span className="text-xs font-bold">Face Shape</span>
+                    <Watch className="w-3 h-3 text-brand-600" />
+                    <span className="text-xs font-bold">Style Profile</span>
                   </div>
-                  <p className="text-xs font-medium">Oval Face</p>
+                  <p className="text-xs font-medium">Classic &amp; Luxury</p>
                   <div className="w-full bg-slate-100 h-1 mt-2 rounded-full overflow-hidden">
-                    <div className="bg-brand-600 w-[80%] h-full"></div>
+                    <div className="bg-brand-600 w-[85%] h-full"></div>
                   </div>
                 </motion.div>
               </div>
@@ -404,7 +412,7 @@ export const Home: React.FC = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
           >
             {loadingTrending ? (
-              [...Array(3)].map((_, index) => (
+              [...Array(6)].map((_, index) => (
                 <motion.div variants={staggerItem} key={index} className="h-full">
                   <ProductCardSkeleton className="h-full" />
                 </motion.div>
@@ -442,14 +450,14 @@ export const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-4 font-heading">What Our Customers Say</h2>
-            <p className="text-slate-500 dark:text-slate-400">Join the OptiStyle family.</p>
+            <p className="text-slate-500 dark:text-slate-400">Join the ChronoStyle collector community.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              { name: "Rahul Sharma", role: "Software Engineer", text: "I was skeptical about buying glasses online, but OptiStyle changed my mind. The Virtual Try-On was accurate, and the lenses are crystal clear." },
-              { name: "Priya Patel", role: "Fashion Designer", text: "The frame quality matches high-end designer brands I've bought in Europe. Absolutely stunning collection at unbeatable prices." },
-              { name: "Vikram Singh", role: "Student", text: "Got my Blue-Cut glasses in 3 days. My eye strain has reduced significantly. Highly recommend for anyone working on screens." }
+              { name: "Rahul Sharma", role: "Architect", text: "Ordered the Aurelius automatic luxury watch — the sapphire glass and sweeping seconds hand look breathtaking on the wrist." },
+              { name: "Priya Patel", role: "Fashion Designer", text: "The minimalist analog collection has refined dials and genuine leather straps that rival European designer brands." },
+              { name: "Vikram Singh", role: "Fitness Coach", text: "My waterproof digital watch arrived in 3 days. Accurate stopwatch, crisp backlight, and built like a tank for daily workouts." }
             ].map((testimonial, i) => (
               <motion.div
                 key={i}
@@ -484,7 +492,7 @@ export const Home: React.FC = () => {
                     Recently viewed
                   </h2>
                   <p className="text-slate-500 dark:text-slate-400 text-sm">
-                    Pick up where you left off. Frames you recently explored.
+                    Pick up where you left off. Watches you recently explored.
                   </p>
                 </div>
                 <Link
@@ -532,10 +540,10 @@ export const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
             <div>
               <h2 className="text-3xl font-bold text-white mb-3 font-heading">
-                From the OptiStyle blog
+                From the ChronoStyle journal
               </h2>
               <p className="text-slate-300 text-sm max-w-2xl">
-                Practical tips on choosing frames, caring for your lenses, and keeping your eyes healthy in a digital-first world.
+                Expert guides on horology, picking the right case size for your wrist, and maintaining luxury, analog, and digital watches.
               </p>
             </div>
           </div>
@@ -544,31 +552,31 @@ export const Home: React.FC = () => {
             {[
               {
                 id: 'blog_1',
-                tag: 'Frame styling',
-                title: 'How to choose eyeglass frames that match your face shape',
+                tag: 'Buying guide',
+                title: 'Luxury vs Analog vs Digital: choosing the right watch for every occasion',
                 excerpt:
-                  'Round, square or heart-shaped face? Learn simple rules to pick frames that balance your features and feel comfortable all day.',
+                  'From boardroom meetings to weekend trails, discover how to build a versatile three-watch collection that covers every moment.',
               },
               {
                 id: 'blog_2',
-                tag: 'Lens guide',
-                title: 'Blue cut vs anti-glare vs photochromic: which lens is right for you?',
+                tag: 'Horology 101',
+                title: 'Automatic mechanical vs quartz: what powers your timepiece?',
                 excerpt:
-                  'Understand the difference between popular lens upgrades so you invest in the protection that actually fits your lifestyle.',
+                  'Understand the engineering difference between self-winding luxury movements and precision quartz watches before you invest.',
               },
               {
                 id: 'blog_3',
-                tag: 'Eye health',
-                title: 'Screen time, headaches and dry eyes: small changes that make a big difference',
+                tag: 'Watch care',
+                title: 'How to protect sapphire crystal, leather straps, and water resistance',
                 excerpt:
-                  'Simple, science-backed habits to reduce digital eye strain when you work or study on laptops and mobiles all day.',
+                  'Simple daily habits to preserve the finish, accuracy, and resale value of your favorite wristwatches for decades.',
               },
             ].map(post => (
               <article
                 key={post.id}
                 className="bg-slate-800/60 dark:bg-slate-800/40 border border-slate-700 dark:border-slate-800 rounded-2xl p-6 flex flex-col h-full"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-sky-300 mb-2">
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-brand-500 mb-2">
                   {post.tag}
                 </p>
                 <h3 className="text-lg font-bold text-white mb-3">
@@ -577,8 +585,8 @@ export const Home: React.FC = () => {
                 <p className="text-sm text-slate-300 flex-1">
                   {post.excerpt}
                 </p>
-                <span className="mt-4 inline-flex items-center text-xs font-semibold text-sky-300">
-                  Coming soon on OptiStyle Journal
+                <span className="mt-4 inline-flex items-center text-xs font-semibold text-brand-400">
+                  Coming soon on ChronoStyle Journal
                 </span>
               </article>
             ))}
@@ -587,14 +595,14 @@ export const Home: React.FC = () => {
       </section>
 
       {/* Newsletter Section */}
-      <section className="py-24 bg-brand-600 dark:bg-brand-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+      <section className="py-24 bg-slate-950 dark:bg-black text-white relative overflow-hidden border-y border-brand-600/30">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(220,38,38,0.12),transparent_60%)]"></div>
         <div className="max-w-4xl mx-auto px-4 relative z-10 text-center">
-          <Mail className="w-12 h-12 mx-auto mb-6 opacity-80" />
+          <Mail className="w-12 h-12 mx-auto mb-6 text-brand-500" />
           <h2 className="text-3xl md:text-4xl font-bold mb-4 font-heading">Stay in the Loop</h2>
 
-          <p className="text-brand-100 mb-8 max-w-lg mx-auto">
-            Subscribe to our newsletter for exclusive offers, style tips, and new arrival alerts. Get 10% off your first order!
+          <p className="text-slate-300 mb-8 max-w-lg mx-auto">
+            Subscribe to our newsletter for exclusive offers, horology tips, and new watch drops. Get 10% off your first order!
           </p>
           <form className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto" onSubmit={handleSubscribe}>
             <input
@@ -602,15 +610,15 @@ export const Home: React.FC = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
-              className="flex-1 px-6 py-4 rounded-xl bg-white/10 border border-white/20 text-white placeholder-brand-200 focus:outline-none focus:ring-2 focus:ring-white/50 backdrop-blur-sm disabled:opacity-50"
+              className="flex-1 px-6 py-4 rounded-xl bg-white/5 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-600 backdrop-blur-sm disabled:opacity-50"
               required
               disabled={subscribing}
             />
-            <Button size="lg" variant="white" className="text-brand-600 hover:text-brand-700 font-bold shadow-lg" type="submit" loading={subscribing}>
+            <Button size="lg" variant="primary" className="font-bold shadow-lg" type="submit" loading={subscribing}>
               {subscribing ? 'Joining...' : 'Subscribe'}
             </Button>
           </form>
-          <p className="text-brand-200 text-xs mt-4">
+          <p className="text-slate-500 text-xs mt-4">
             Unsubscribe at any time.
           </p>
         </div>
@@ -627,10 +635,10 @@ export const Home: React.FC = () => {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12"
           >
             {[
-              { icon: Tag, title: "Affordable", desc: "Direct-to-consumer model. No middleman markups." },
-              { icon: Award, title: "Premium Quality", desc: "Italian acetate & certified lenses for superior clarity." },
-              { icon: Zap, title: "Fast Delivery", desc: "Priority shipping. Get your glasses in 3-5 days." },
-              { icon: ShieldCheck, title: "Trusted Brand", desc: " happy customers across India." }
+              { icon: Tag, title: "Honest Pricing", desc: "Direct-to-collector model with zero luxury boutique markups." },
+              { icon: Award, title: "Authentic Craftsmanship", desc: "Sapphire crystal, 316L steel & precision movements backed by warranty." },
+              { icon: Zap, title: "Fast Insured Delivery", desc: "Priority insured shipping. Get your timepiece in 3-5 days." },
+              { icon: ShieldCheck, title: "Trusted Watch Store", desc: "Loved by watch enthusiasts across India." }
             ].map((feature, i) => (
               <motion.div variants={staggerItem} key={i} className="flex flex-col items-start p-6 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-100 dark:hover:border-slate-700">
                 <div className="w-12 h-12 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-slate-900/20 dark:shadow-white/10">

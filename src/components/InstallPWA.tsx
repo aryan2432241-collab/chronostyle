@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Rocket, X, Zap, Smartphone, Check, Glasses, Download } from 'lucide-react';
+import { Rocket, X, Zap, Smartphone, Check, Watch, Download } from 'lucide-react';
 
 export const InstallPWA: React.FC = () => {
     const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -84,11 +84,11 @@ export const InstallPWA: React.FC = () => {
                             },
                             default: { duration: 0.5, ease: "backOut" }
                         }}
-                        className="relative w-full max-w-sm bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-[0_0_50px_-12px_rgba(37,99,235,0.5)] pointer-events-auto overflow-hidden"
+                        className="relative w-full max-w-sm bg-slate-950/90 backdrop-blur-xl border border-white/15 rounded-3xl p-6 shadow-[0_0_50px_-12px_rgba(220,38,38,0.45)] pointer-events-auto overflow-hidden"
                     >
-                        {/* Neon Glow Accents */}
-                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-70 blur-[1px]" />
-                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-[2px] bg-gradient-to-r from-transparent via-purple-500 to-transparent opacity-50 blur-[1px]" />
+                        {/* Subtle Crimson & Platinum Glow Accents */}
+                        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[2px] bg-gradient-to-r from-transparent via-brand-600 to-transparent opacity-80 blur-[1px]" />
+                        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-[2px] bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-60 blur-[1px]" />
 
                         <button
                             onClick={handleDismiss}
@@ -105,7 +105,7 @@ export const InstallPWA: React.FC = () => {
                                 className="w-20 h-20 bg-gradient-to-br from-brand-500 to-brand-700 rounded-2xl shadow-xl flex items-center justify-center relative group"
                             >
                                 <div className="absolute inset-0 bg-white/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity" />
-                                <Glasses className="w-10 h-10 text-white drop-shadow-md" />
+                                <Watch className="w-10 h-10 text-white drop-shadow-md" />
                                 {/* Orbiting Dot */}
                                 <div className="absolute -inset-1 rounded-2xl border border-white/20 opacity-50 animate-[spin_10s_linear_infinite]" />
                             </motion.div>
@@ -113,8 +113,8 @@ export const InstallPWA: React.FC = () => {
                             <div className="space-y-2">
                                 <h2 className="text-2xl font-bold text-white tracking-tight font-heading">
                                     Experience <br />
-                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-brand-400">
-                                        OptiStyle
+                                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-brand-500">
+                                        ChronoStyle
                                     </span>
                                 </h2>
                                 <p className="text-slate-400 text-sm leading-relaxed max-w-[260px] mx-auto">
@@ -126,7 +126,7 @@ export const InstallPWA: React.FC = () => {
                                 onClick={handleInstall}
                                 className="w-full group relative flex items-center justify-center gap-3 bg-brand-600 hover:bg-brand-500 text-white font-bold py-4 rounded-full transition-all duration-300 shadow-lg shadow-brand-600/25 overflow-hidden"
                             >
-                                <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/0 via-white/20 to-cyan-500/0 translate-x-[-200%] group-hover:animate-[shimmer_1.5s_infinite]" />
+                                <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 translate-x-[-200%] group-hover:animate-[shimmer_1.5s_infinite]" />
                                 <Download className="w-5 h-5 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform" />
                                 <span>Add to Home Screen</span>
                             </button>

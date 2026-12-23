@@ -1,6 +1,6 @@
 
 ================================================================================
-PROJECT HANDOVER DOCUMENT - OptiStyle
+PROJECT HANDOVER DOCUMENT - chronostyle
 ================================================================================
 
 This document provides a technical overview for developers taking over the project.
@@ -10,7 +10,7 @@ This document provides a technical overview for developers taking over the proje
 ================================================================================
 
 WHAT IT DOES:
-OptiStyle is an e-commerce platform for selling eyewear.
+chronostyle is an e-commerce platform for selling eyewear.
 Core features:
 - Product Catalog & Search
 - Shopping Cart & Checkout

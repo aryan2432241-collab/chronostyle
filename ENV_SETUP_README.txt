@@ -1,6 +1,6 @@
 
 ================================================================================
-OptiStyle - ENVIRONMENT CONFIGURATION GUIDE
+chronostyle - ENVIRONMENT CONFIGURATION GUIDE
 ================================================================================
 
 This guide explains how to configure the application secrets (API Keys, Database Credentials).
@@ -54,7 +54,7 @@ When deploying, you split the variables based on the host.
 
 FRONTEND HOST (e.g., Netlify, Vercel):
    - Add ONLY the variables starting with `VITE_`.
-   - Update `VITE_API_URL` to your live backend address (e.g., https://api.optistyle.com).
+   - Update `VITE_API_URL` to your live backend address (e.g., https://api.chronostyle.com).
 
 BACKEND HOST (e.g., Render, Railway, Heroku):
    - Add ONLY the Backend keys (PORT, FIREBASE_..., RAZORPAY_..., GMAIL_...).

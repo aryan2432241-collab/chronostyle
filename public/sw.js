@@ -1,9 +1,9 @@
 
-const CACHE_NAME = 'optistyle-v1';
+const CACHE_NAME = 'chronostyle-v1';
 const urlsToCache = [
   '/',
   '/index.html',
-  '/optistyle-logo.svg'
+  '/chronostyle-logo.svg'
 ];
 
 self.addEventListener('install', (event) => {

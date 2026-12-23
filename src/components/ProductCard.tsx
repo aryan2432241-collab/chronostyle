@@ -1,6 +1,6 @@
 import React from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { ShoppingBag, Eye, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ShoppingBag, Heart } from 'lucide-react';
 import { Product } from '../types';
 import { LENS_OPTIONS } from '../constants';
 import { useCart } from '../context/CartContext';
@@ -21,7 +21,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   className = '',
   priority = false
 }) => {
-  const navigate = useNavigate();
   const { addToCart } = useCart();
   const isWishlisted = wishlistIds.includes(product.id);
 
@@ -29,15 +28,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     e.preventDefault();
     if (product.stock === 0) return;
 
-    if (product.type === 'contact-lenses') {
-      navigate(`/product/${product.id}`);
-    } else {
-      addToCart(product, LENS_OPTIONS[0], null);
-    }
+    addToCart(product, LENS_OPTIONS[0], null);
   };
 
   return (
-    <div className={`group bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 border-b-[6px] hover:border-b-[6px] hover:border-brand-600 dark:hover:border-brand-500 hover:-translate-y-1 active:border-b-2 active:translate-y-[2px] shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col h-full overflow-hidden ${className}`}>
+    <div className={`group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-b-[4px] hover:border-b-brand-600 dark:hover:border-b-brand-600 hover:-translate-y-1 active:border-b-2 active:translate-y-[2px] shadow-lg hover:shadow-2xl hover:shadow-black/30 transition-all duration-300 flex flex-col h-full overflow-hidden ${className}`}>
       {/* Image Container */}
       <div className="relative aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden">
         <Link to={`/product/${product.id}`} className="block w-full h-full">
@@ -89,12 +84,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             {product.name}
           </h3>
           <p className="text-xs text-slate-500 dark:text-slate-400 capitalize">
-            {product.shape} · {product.category}
+            {(product.type || '').replace('-', ' ')} · {product.shape} · {product.category}
           </p>
         </Link>
 
         <div className="mt-auto flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
-          <span className="font-bold text-lg text-brand-900 dark:text-brand-400">
+          <span className="font-bold text-lg text-slate-950 dark:text-white">
             ₹{product.price}
           </span>
         </div>
@@ -104,16 +99,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           disabled={product.stock === 0}
           className={`mt-4 w-full py-2.5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all ${product.stock === 0
             ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 cursor-not-allowed'
-            : 'bg-slate-900 dark:bg-brand-600/20 dark:text-brand-200 dark:border dark:border-brand-500/30 dark:hover:bg-brand-600 dark:hover:text-white dark:hover:border-transparent text-white hover:bg-brand-600 hover:text-white hover:shadow-lg hover:shadow-brand-500/20 active:scale-95'
+            : 'bg-slate-950 dark:bg-white dark:text-slate-950 text-white hover:bg-brand-600 dark:hover:bg-brand-600 dark:hover:text-white hover:shadow-lg hover:shadow-brand-600/25 active:scale-95'
             } py-3 md:py-2.5 touch-manipulation`}
         >
           {product.stock === 0 ? (
             'Out of Stock'
-          ) : product.type === 'contact-lenses' ? (
-            <>
-              <Eye className="w-4 h-4" />
-              <span>Select Power</span>
-            </>
           ) : (
             <>
               <ShoppingBag className="w-4 h-4" />

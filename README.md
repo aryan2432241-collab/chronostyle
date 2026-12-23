@@ -1,6 +1,6 @@
-# 👓 OptiStyle - Affordable Eyewear Platform
+# 👓 chronostyle - Affordable Eyewear Platform
 
-**OptiStyle** is a modern, full-stack e-commerce platform for affordable eyewear. It features a sleek, responsive frontend built with React and a robust backend powered by Node.js and Express, integrated with Firebase for authentication/database and Razorpay for payments.
+**chronostyle** is a modern, full-stack e-commerce platform for affordable eyewear. It features a sleek, responsive frontend built with React and a robust backend powered by Node.js and Express, integrated with Firebase for authentication/database and Razorpay for payments.
 
 ---
 
@@ -34,7 +34,7 @@ Clone the repository and install dependencies for both frontend and backend:
 
 ```bash
 git clone <repository-url>
-cd optistyle
+cd chronostyle
 npm install
 ```
 
@@ -97,7 +97,7 @@ The backend provides the API and handles database interactions.
 4.  **Start Command:** `npm run start:backend`
 5.  **Environment Variables:** Add all backend variables from your `.env` file (excluding `VITE_` variables).
     - *Note:* For `FIREBASE_SERVICE_ACCOUNT_KEY`, ensure the JSON string is correctly formatted without line breaks if the platform requires it.
-6.  **Deploy:** Once live, copy your backend URL (e.g., `https://optistyle-api.onrender.com`).
+6.  **Deploy:** Once live, copy your backend URL (e.g., `https://chronostyle-api.onrender.com`).
 
 ### 2. Frontend Deployment (Vercel / Netlify)
 The frontend serves the user interface.
@@ -108,14 +108,14 @@ The frontend serves the user interface.
     - **Build Command:** `npm run build`
     - **Output Directory:** `dist`
 4.  **Environment Variables:** Add all `VITE_` variables from your `.env` file.
-    - **Crucial:** Update `VITE_API_URL` to your **deployed backend URL** (e.g., `https://optistyle-api.onrender.com/api`).
+    - **Crucial:** Update `VITE_API_URL` to your **deployed backend URL** (e.g., `https://chronostyle-api.onrender.com/api`).
 5.  **Deploy:** Your site is now live!
 
 ---
 
 ## 👑 Admin & Management Guide
 
-OptiStyle includes a hidden Admin Dashboard for managing the store.
+chronostyle includes a hidden Admin Dashboard for managing the store.
 
 ### 1. How to Access Admin Panel
 By default, all new users are "Customers". To become an Admin:
@@ -164,7 +164,7 @@ By default, all new users are "Customers". To become an Admin:
 - Your `FIREBASE_SERVICE_ACCOUNT_KEY` might be malformatted. Ensure it's a valid JSON string. If using Render, try removing newlines or wrapping it in quotes if necessary.
 
 **Q: API requests fail with CORS errors?**
-- Ensure your Backend `CLIENT_URL` or `CORS_ORIGIN` variable matches your Frontend URL (e.g., `https://your-optistyle.netlify.app`).
+- Ensure your Backend `CLIENT_URL` or `CORS_ORIGIN` variable matches your Frontend URL (e.g., `https://your-chronostyle.netlify.app`).
 
 **Q: Images are not loading?**
 - Check if your Cloudinary or Firebase Storage bucket permissions allow public read access.

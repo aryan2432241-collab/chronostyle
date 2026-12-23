@@ -20,11 +20,11 @@ export default defineConfig(({ mode }) => {
       react(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.ico', 'optistyle-logo.svg', 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png'],
+        includeAssets: ['favicon.ico', 'chronostyle-logo.svg', 'robots.txt', 'sitemap.xml', 'apple-touch-icon.png'],
         manifest: {
-          name: 'OptiStyle India',
-          short_name: 'OptiStyle',
-          description: 'OptiStyle is India\'s trusted online optical store for prescription glasses, computer glasses and sunglasses.',
+          name: 'chronostyle India',
+          short_name: 'chronostyle',
+          description: 'chronostyle is India\'s trusted online optical store for prescription glasses, computer glasses and sunglasses.',
           theme_color: '#2563EB',
           background_color: '#ffffff',
           display: 'standalone',

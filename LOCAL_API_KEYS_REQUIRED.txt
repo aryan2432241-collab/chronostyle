@@ -3,7 +3,7 @@
 LOCAL API KEYS REQUIRED
 ================================================================================
 
-This document lists the specific API keys and configuration values required to run the OptiStyle project on your local machine.
+This document lists the specific API keys and configuration values required to run the chronostyle project on your local machine.
 
 ---
 

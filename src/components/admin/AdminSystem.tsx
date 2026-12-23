@@ -117,7 +117,7 @@ export const AdminSystem: React.FC = () => {
               
               <div className="flex items-center justify-between">
                   <div>
-                      <p className="font-bold text-slate-800 dark:text-white">AI Stylist & Eye Test</p>
+                      <p className="font-bold text-slate-800 dark:text-white">AI Watch Stylist</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">Enable backend AI processing costs.</p>
                   </div>
                   <button onClick={() => toggle('aiEnabled')} className={`w-12 h-6 rounded-full transition-colors relative ${settings.aiEnabled ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-700'}`}>
